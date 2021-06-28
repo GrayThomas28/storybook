@@ -1,0 +1,234 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { styled } from '@storybook/theming';
+
+import { colors, mainTheme } from '../../themes';
+
+<Meta title="Guidelines/Colors" />
+
+<style>{`
+  .sbdocs-wrapper {
+    padding: 8rem 0 12rem;
+    background-color: #F4F5F9;
+  }
+}
+`}</style>
+
+export const Section = styled.section`
+  h1 {
+    font-weight: ${mainTheme.font.weight.medium} !important;
+    margin: 0 0 5rem !important;
+  }
+  h2 {
+    margin: 5rem 0 2rem !important;
+    border: 0 !important;
+  }
+`
+
+export const ColorPalette = styled.ul`
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr));
+  grid-gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 4.5rem 5.5rem;
+  li {
+    margin: 2rem !important;
+    .bg-calm-lavendar {
+      background-color: ${colors.purple.p2};
+    }
+    .bg-copper-blossom {
+      background-color: ${colors.red.r2};
+    }
+    .bg-go-green-print {
+      background-color: ${colors.green.g2};
+    }
+    .bg-dark-grey {
+      background-color: ${colors.grey.g3};
+    }
+    .bg-true-black {
+      background-color: ${colors.black};
+    }
+    div {
+      height: 15rem;
+      margin: 0 0 1.5rem;
+    }
+    p {
+      font-size: ${mainTheme.font.size.constant.textSmall};
+      margin: 0 0 .5rem;
+    }
+  }
+  &.bg-black p {
+    color: ${mainTheme.textColor.white} !important;
+  }
+`
+
+<Section>
+  <h1>Colors</h1>
+  <h2>Themes</h2>
+  <article>
+    <h3>Light</h3>
+    <ColorPalette className="flex flex-wrap bg-white">
+      <li>
+        <div className="bg-primary"></div>
+        <p><strong>Vibrant Lavendar</strong></p>
+        <p>#7876E0</p>
+        <p>rgb(120, 118, 224)</p>
+      </li>
+      <li>
+        <div className="bg-calm-lavendar"></div>
+        <p><strong>Calm Lavendar</strong></p>
+        <p>#7C7CB6</p>
+        <p>rgb(124, 124, 182)</p>
+      </li>
+      <li>
+        <div className="bg-critical"></div>
+        <p><strong>Morning Jolt</strong></p>
+        <p>#EF6749</p>
+        <p>rgb(239, 103, 73)</p>
+      </li>
+      <li>
+        <div className="bg-copper-blossom"></div>
+        <p><strong>Copper Blossom</strong></p>
+        <p>#ECBEAA</p>
+        <p>rgb(236, 190, 170)</p>
+      </li>
+      <li>
+        <div className="bg-success"></div>
+        <p><strong>Go Green</strong></p>
+        <p>#06D6A0</p>
+        <p>rgb(6, 214, 160)</p>
+      </li>
+      <li>
+        <div className="bg-go-green-print"></div>
+        <p><strong>Go Green Print</strong></p>
+        <p>#7ED6A1</p>
+        <p>rgb(126, 214, 161)</p>
+      </li>
+      <li>
+        <div className="bg-tertiary"></div>
+        <p><strong>Yellow</strong></p>
+        <p>#F9D159</p>
+        <p>rgb(249, 209, 89)</p>
+      </li>
+      <li>
+        <div className="bg-true-black"></div>
+        <p><strong>Black</strong></p>
+        <p>#000000</p>
+        <p>rgb(0, 0, 0)</p>
+      </li>
+      <li>
+        <div className="bg-black"></div>
+        <p><strong>Bellwether Black</strong></p>
+        <p>#3B3B3B</p>
+        <p>rgb(59, 59, 59)</p>
+      </li>
+      <li>
+        <div className="bg-dark-grey"></div>
+        <p><strong>Dark Grey</strong></p>
+        <p>#828282</p>
+        <p>rgb(130, 130, 130)</p>
+      </li>
+      <li>
+        <div className="bg-grey"></div>
+        <p><strong>Light Grey</strong></p>
+        <p>#BDBDBD</p>
+        <p>rgb(189, 189, 189)</p>
+      </li>
+      <li>
+        <div className="bg-input"></div>
+        <p><strong>Milky Grey</strong></p>
+        <p>#F4F5F9</p>
+        <p>rgb(244, 245, 249)</p>
+      </li>
+      <li>
+        <div className="bg-white border-grey"></div>
+        <p><strong>White</strong></p>
+        <p>#FFFFFF</p>
+        <p>rgb(255, 255, 255)</p>
+      </li>
+    </ColorPalette>
+  </article>
+  <article>
+    <h3>Light</h3>
+    <ColorPalette className="flex flex-wrap bg-black">
+      <li>
+        <div className="bg-primary"></div>
+        <p><strong>Vibrant Lavendar</strong></p>
+        <p>#7876E0</p>
+        <p>rgb(120, 118, 224)</p>
+      </li>
+      <li>
+        <div className="bg-calm-lavendar"></div>
+        <p><strong>Calm Lavendar</strong></p>
+        <p>#7C7CB6</p>
+        <p>rgb(124, 124, 182)</p>
+      </li>
+      <li>
+        <div className="bg-critical"></div>
+        <p><strong>Morning Jolt</strong></p>
+        <p>#EF6749</p>
+        <p>rgb(239, 103, 73)</p>
+      </li>
+      <li>
+        <div className="bg-copper-blossom"></div>
+        <p><strong>Copper Blossom</strong></p>
+        <p>#ECBEAA</p>
+        <p>rgb(236, 190, 170)</p>
+      </li>
+      <li>
+        <div className="bg-success"></div>
+        <p><strong>Go Green</strong></p>
+        <p>#06D6A0</p>
+        <p>rgb(6, 214, 160)</p>
+      </li>
+      <li>
+        <div className="bg-go-green-print"></div>
+        <p><strong>Go Green Print</strong></p>
+        <p>#7ED6A1</p>
+        <p>rgb(126, 214, 161)</p>
+      </li>
+      <li>
+        <div className="bg-tertiary"></div>
+        <p><strong>Yellow</strong></p>
+        <p>#F9D159</p>
+        <p>rgb(249, 209, 89)</p>
+      </li>
+      <li>
+        <div className="bg-true-black"></div>
+        <p><strong>Black</strong></p>
+        <p>#000000</p>
+        <p>rgb(0, 0, 0)</p>
+      </li>
+      <li>
+        <div className="bg-black border-grey"></div>
+        <p><strong>Bellwether Black</strong></p>
+        <p>#3B3B3B</p>
+        <p>rgb(59, 59, 59)</p>
+      </li>
+      <li>
+        <div className="bg-dark-grey"></div>
+        <p><strong>Dark Grey</strong></p>
+        <p>#828282</p>
+        <p>rgb(130, 130, 130)</p>
+      </li>
+      <li>
+        <div className="bg-grey"></div>
+        <p><strong>Light Grey</strong></p>
+        <p>#BDBDBD</p>
+        <p>rgb(189, 189, 189)</p>
+      </li>
+      <li>
+        <div className="bg-input"></div>
+        <p><strong>Milky Grey</strong></p>
+        <p>#F4F5F9</p>
+        <p>rgb(244, 245, 249)</p>
+      </li>
+      <li>
+        <div className="bg-white"></div>
+        <p><strong>White</strong></p>
+        <p>#FFFFFF</p>
+        <p>rgb(255, 255, 255)</p>
+      </li>
+    </ColorPalette>
+  </article>
+</Section>

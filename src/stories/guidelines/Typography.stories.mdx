@@ -1,0 +1,206 @@
+import { Meta, Preview } from '@storybook/addon-docs/blocks';
+import { styled } from '@storybook/theming';
+
+import { mainTheme } from '../../themes';
+
+<Meta title="Guidelines/Typography" />
+
+<style>{`
+  .sbdocs-wrapper {
+    padding: 8rem 0 12rem;
+    background-color: #F4F5F9;
+  }
+  .sbdocs-preview {
+    margin: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+`}</style>
+
+export const Section = styled.section`
+  > h1 {
+    font-weight: ${mainTheme.font.weight.medium} !important;
+    margin: 0 0 5rem !important;
+  }
+  > h2 {
+    margin: 5rem 0 2rem !important;
+  }
+`
+
+export const FontPreview = styled.div`
+  padding: 3rem 2.5rem;
+  background-color: ${mainTheme.backgroundColor.white};
+  .preview-font-weight {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(min(14rem,100%),1fr));
+    grid-gap: 2px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .preview-font-weight li p {
+    font-size: 4.5rem !important;
+    margin: 2rem 0 !important;
+  }
+`
+
+export const Code = styled.code`
+  display: block;
+  width: 100%;
+  padding: 3rem 2.5rem !important;
+  background-color: #272727 !important;
+  margin: 0 0 4rem !important;
+  color: ${mainTheme.textColor.white} !important;
+  span {
+    font-size: inherit;
+  }
+  .code-blue {
+    color: #66d9ef;
+  }
+  .code-green {
+    color: #a6e22d;
+  }
+  .code-pink {
+    color: #f92772;
+  }
+  .code-purple {
+    color: #ae81ff;
+  }
+  .code-yellow {
+    color: #e6db74;
+  }
+  ul li,
+  p {
+    color: ${mainTheme.textColor.white} !important;
+  }
+  ul li {
+    flex: 1 1 auto;
+    list-style: none;
+  }
+`
+
+<Section>
+  <h1>Typography</h1>
+  <h2>Typeface</h2>
+  <article>
+    <h3>Avenir Next</h3>
+    <FontPreview>
+      <ul className="text-center preview-font-weight">
+        <li><p style={{fontWeight: '200'}}>Aa</p>Light</li>
+        <li><p style={{fontWeight: '400'}}>Aa</p>Regular</li>
+        <li><p style={{fontWeight: '500'}}>Aa</p>Medium</li>
+        <li><p style={{fontWeight: '600'}}>Aa</p>Semibold</li>
+        <li><p style={{fontWeight: '700'}}>Aa</p>Bold</li>
+        <li><p style={{fontWeight: '900'}}>Aa</p>Heavy</li>
+      </ul>
+    </FontPreview>
+    <Code>
+      <ul className="flex text-center">
+        <li>
+          <small className="block">
+            <span className="code-blue">font-weight</span>: <span className="code-purple">200</span>;
+          </small>
+        </li>
+        <li>
+          <small className="block">
+            <span className="code-blue">font-weight</span>: <span className="code-purple">400</span>;
+          </small>
+        </li>
+        <li>
+          <small className="block">
+            <span className="code-blue">font-weight</span>: <span className="code-purple">500</span>;
+          </small>
+        </li>
+        <li>
+          <small className="block">
+            <span className="code-blue">font-weight</span>: <span className="code-purple">600</span>;
+          </small>
+        </li>
+        <li>
+          <small className="block">
+            <span className="code-blue">font-weight</span>: <span className="code-purple">700</span>;
+          </small>
+        </li>
+        <li>
+          <small className="block">
+            <span className="code-blue">font-weight</span>: <span className="code-purple">900</span>;
+          </small>
+        </li>
+      </ul>
+    </Code>
+  </article>
+</Section>
+<Section>
+  <h2>Headings</h2>
+  <article>
+    <h3>H1</h3>
+    <Preview>
+      <h1>Heading 1</h1>
+    </Preview>
+    <Code>
+        <span>&lt;</span><span className="code-pink">h1</span><span>&gt;</span>
+        Heading 1
+        <span>&lt;</span>/<span className="code-pink">h1</span><span>&gt;</span>
+    </Code>
+  </article>
+  <article>
+    <h3>H2</h3>
+    <Preview>
+      <h2>Heading 2</h2>
+    </Preview>
+    <Code>
+      <span>&lt;</span><span className="code-pink">h2</span><span>&gt;</span>
+      Heading 2
+      <span>&lt;</span>/<span className="code-pink">h2</span><span>&gt;</span>
+    </Code>
+  </article>
+  <article>
+    <h3>H3</h3>
+    <Preview>
+      <h3>Heading 3</h3>
+    </Preview>
+    <Code>
+      <span>&lt;</span><span className="code-pink">h3</span><span>&gt;</span>
+      Heading 3
+      <span>&lt;</span>/<span className="code-pink">h3</span><span>&gt;</span>
+    </Code>
+  </article>
+  <article>
+    <h3>H4</h3>
+    <Preview>
+      <h4>Heading 4</h4>
+    </Preview>
+    <Code>
+      <span>&lt;</span><span className="code-pink">h4</span><span>&gt;</span>
+      Heading 4
+      <span>&lt;</span>/<span className="code-pink">h4</span><span>&gt;</span>
+    </Code>
+  </article>
+</Section>
+<Section>
+  <h2>Text</h2>
+  <article>
+    <h3>Text (Regular)</h3>
+    <Preview>
+      <p>Text</p>
+    </Preview>
+    <Code>
+      <span>&lt;</span><span className="code-pink">p</span><span>&gt;</span>
+      <p className="inline-block">Text</p>
+      <span>&lt;</span>/<span className="code-pink">p</span><span>&gt;</span>
+    </Code>
+  </article>
+  <article>
+    <h3>Text (Small)</h3>
+    <Preview>
+      <p><small>Small Text</small></p>
+    </Preview>
+    <Code>
+      <span>&lt;</span><span className="code-pink">p</span><span>&gt;</span>
+      <span>&lt;</span><span className="code-pink">small</span><span>&gt;</span>
+      <p className="inline-block"><small>Small Text</small></p>
+      <span>&lt;</span>/<span className="code-pink">small</span><span>&gt;</span>
+      <span>&lt;</span>/<span className="code-pink">p</span><span>&gt;</span>
+    </Code>
+  </article>
+</Section>

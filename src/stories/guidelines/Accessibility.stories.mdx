@@ -1,0 +1,132 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { styled } from '@storybook/theming';
+
+import { mainTheme } from '../../themes';
+
+<Meta title="Guidelines/Accessibility" />
+
+<style>{`
+  .sbdocs-wrapper {
+    padding: 8rem 0 12rem;
+    background-color: #F4F5F9;
+  }
+  `}</style>
+
+export const Section = styled.section`
+  h1 {
+    font-weight: ${mainTheme.font.weight.medium} !important;
+    margin: 0 0 5rem !important;
+  }
+  h2 {
+    margin: 5rem 0 2rem !important;
+    border: 0 !important;
+  }
+  a {
+    color: ${mainTheme.textColor.primary} !important;
+  }
+`
+
+<Section>
+  <article>
+    <h1 class="text-center">Accessibility</h1>
+    <p>Accessibility is the practice of making a website usable by as many people as possible and giving every single user, regardless of circumstance, the same experience. There are many people with different kinds of disabilities (situational, temporary or permanent), which can be grouped in 5 general types:</p>
+    <ul>
+      <li><strong>Physical</strong> – poor or no motor function</li>
+      <li><strong>Visual</strong> – low-vision, blind, colour blind</li>
+      <li><strong>Hearing</strong> – deaf or hard of hearing</li>
+      <li><strong>Cognitive</strong> – dyslexia, autism, ADHD, etc.</li>
+      <li><strong>Speech</strong> – unable to speak or have a speech impediment</li>
+    </ul>
+    <p>The practice of Web Accessibility also benefits other groups as well, such as those using mobile devices or those with slow network connections. Making a website accessible helps people to perceive, understand, navigate and interact with the site by removing barriers from communication and interaction that might be created by badly designed or poorly developed websites.</p>
+    <p>Accessibility is a key element of user experience and therefore web development, and should not be taken lightly.   This document covers the basics but for further information, Udacity has a great <a class="link-primary" href="https://www.udacity.com/course/web-accessibility--ud891" target="_blank" rel="noopener noreferrer">course</a> that covers everything around Web Accessibility. (Lessons 1, 5 + 6)</p>
+  </article>
+</Section>
+<Section>
+  <h2>ARIA</h2>
+  <article>
+    <h3>What is ARIA?</h3>
+    <p>ARIA is shorthand for <a class="link-primary" href="https://www.w3.org/TR/wai-aria-1.1/" target="_blank" rel="noopener noreferrer">Accessible Rich Internet Applications</a>. ARIA is a set of attributes that can be added to HTML elements which will define ways to make web content and applications accessible to users with disabilities who use assistive technologies (AT). When accessibility issues cannot be managed with native HTML, ARIA can help bridge those gaps by specifying attributes on elements that modify the way that element is translated into the accessibility tree.</p>
+  </article>
+  <article>
+    <h3>When to use ARIA</h3>
+    <p>The first and most important rule of ARIA is: <strong>use native, semantic HTML at all times</strong>, unless it’s absolutely, positively impossible to make an element accessible otherwise. When in doubt, choose native HTML.</p>
+    <p>The second rule of ARIA is: do not change native HTML semantics unless absolutely necessary. In almost all cases, native HTML will work just fine. ARIA does not get added to the DOM, so any objects created in the browser will not automatically become what they are trying to emulate and will require extra work.</p>
+  </article>
+  <article>
+    <h3>ARIA Roles</h3>
+    <p>ARIA allows developers to declare a semantic role for an element that otherwise offers incorrect or no semantics. The role is set using the <code>role</code> attribute and once it is set for an element, it does not change. There are different types of roles:</p>
+    <ul>
+      <li><strong>Document structure roles</strong>: These roles are normally not interactive, but instead provide descriptions for sections within a page. Commonly used examples: document, heading, list, listitem, toolbar. (<a class="link-primary" href="https://www.w3.org/TR/wai-aria/#document_structure_roles" target="_blank" rel="noopener noreferrer">Full list</a>)</li>
+      <li><strong>Landmark roles</strong>: Created for easier navigation, they identify each section of content within a page. Commonly used examples: banner, form, main, navigation, search. (<a class="link-primary" href="https://www.w3.org/TR/wai-aria/#landmark_roles" target="_blank" rel="noopener noreferrer">Full list</a>)</li>
+      <li><strong>Widget roles</strong>: Used when HTML doesn’t define elements - widget roles add semantic meaning to elements and UIs. They act as standalone UI widgets or as part of larger, composite widgets. Commonly used examples: alert, button, checkbox, link, menu, menuitem, tab, combobox, grid (<a class="link-primary" href="https://www.w3.org/TR/wai-aria/#widget_roles" target="_blank" rel="noopener noreferrer">Full list</a>)</li>
+    </ul>
+  </article>
+  <article>
+    <h3>ARIA States and Properties</h3>
+    <p>States and properties can be applied to elements and are used together to support ARIA roles existing on a page. States can change on their own or with user interaction (i.e. <code>aria-checked</code> or <code>aria-disabled</code>), usually with JS. Properties rarely change once they are set (<code>aria-labelledby</code> and <code>aria-describedby</code>). There are four categories of states and properties:</p>
+    <ul>
+      <li><strong>Drag-and-Drop Attributes</strong>: Convey information to AT about drag-and-drop elements, including draggable elements and their drop targets. Commonly used examples: aria-dropeffect and aria-grabbed. (<a class="link-primary" href="https://www.w3.org/TR/wai-aria/#attrs_dragdrop" target="_blank" rel="noopener noreferrer">Full list</a>)</li>
+      <li><strong>Live Region Attributes</strong>: Indicate changes in content for the user’s AT, such as setting whether a message will be read aloud with the flow of the content (i.e. <code>aria-live="polite"</code>) or instead will interrupt the flow of the content and be read aloud immediately (i.e. <code>aria-live="assertive"</code>). These elements don’t need to have focus. Commonly used examples: aria-atomic, aria-busy, aria-live. (<a class="link-primary" href="https://www.w3.org/TR/wai-aria/#attrs_liveregions" target="_blank" rel="noopener noreferrer">Full list</a>)</li>
+      <li><strong>Relationship Attributes</strong>: These attributes add relationships between elements that can’t be determined otherwise. Commonly used examples: aria-describedby and aria-labelledby. (<a class="link-primary" href="https://www.w3.org/TR/wai-aria/#attrs_relationships" target="_blank" rel="noopener noreferrer">Full list</a>)</li>
+      <li><strong>Widget Attributes</strong>: Used for common UI elements that receive input from users while processing those actions and information. Commonly used examples: aria-autocomplete, aria-checked, aria-disabled, aria-required. (<a class="link-primary" href="https://www.w3.org/TR/wai-aria/#attrs_widgets" target="_blank" rel="noopener noreferrer">Full list</a>)</li>
+    </ul>
+  </article>
+  <article>
+    <h3>Descriptive labels</h3>
+    <p>When you need to add more descriptive labels to HTML elements like buttons or links (i.e. Read More, Learn More, etc.), you can use the ARIA attribute <code>aria-label</code> to accomplish this.</p>
+    <p>Use this attribute when you have some kind of visual indication as to the purpose of an element (like a menu icon) but you still need to verify it for anyone who might not be able to access the visual indication.</p>
+  </article>
+  <article>
+    <h3>Alerts</h3>
+    <p>In order for events to get announced to screen readers, ARIA live regions and alert messages must be added to those elements to be detected and read aloud by AT.</p>
+    <p>Include aria-live attributes in the initial page load.</p>
+  </article>
+</Section>
+<Section>
+  <article>
+    <h2>Images</h2>
+    <p>Images, form image buttons, linked images, and image map hotspots need to be given appropriate, equivalent alternative text (alt attributes) to ensure that screen readers don’t skip them entirely.</p>
+    <p>Images that do not convey content, are decorative (for example CSS backgrounds) or contain content that is already conveyed in the text are given empty alt text (<code>alt=""</code>). </p>
+  </article>
+</Section>
+<Section>
+  <article>
+    <h2>CSS</h2>
+    <p>CSS can be used to change the tab order (order in which elements are in the DOM). For example: through float or flexbox - make sure to adjust the tab order if you change the order of elements with CSS, since an incorrect tab order can be extremely confusing for users.</p>
+    <p>Any elements that use <code>display: none;</code> or <code>visibility: hidden;</code> or the HTML 5 <code>hidden</code> attribute will be removed from the accessibility tree which can limit available communication and functionality for users relying on AT.</p>
+    <p>If you have form elements that are mainly created through CSS and therefore give strictly visual feedback (ie. toggle button), make sure to also use ARIA labels to let the user know about the status of the element.</p>
+  </article>
+</Section>
+<Section>
+  <article>
+    <h2>Managing Focus</h2>
+    <p>Focus determines where keyboard events go on the page; it is critical for users who only use their keyboard to navigate a website. Due to the nature of Focus, all interactive ARIA controls must be keyboard accessible. For elements that don’t normally receive keyboard focus, add <code>tabindex="0"</code> to the element to add it to the logical tab order. Be careful to <strong>only add focus behaviour to interactive controls</strong> like buttons, tabs, dropdowns, etc. - there is no need to focus on something if the user can’t interact with it or provide it some sort of input.</p>
+    <p>For elements that are focusable, do not add <code>role="presentation"</code> or <code>aria-hidden="true"</code>. For some users, this will result in them focusing on nothing, causing confusion.</p>
+    <p><code>tabindex="-1"</code> can be used for off-screen content.</p>
+    <p>tabindex greater than 0 jumps to the front of the tab order regardless of where in the DOM it is. If there are multiple elements with a tabindex greater than 0, the order will start from the lowest value that is greater than 0 and then work its way up. <strong>Using a tabindex greater than 0 is discouraged and considered an anti-pattern. If you need to put something earlier in the tab order,  move it up in the DOM.</strong></p>
+    <p>Before adding a tabindex ask yourself: is this something the user is supposed to interact with? If the answer is no, do not add a tabindex.</p>
+  </article>
+</Section>
+<Section>
+  <article>
+    <h2>Cheatsheet</h2>
+    <ul>
+      <li><a class="link-primary" href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Techniques" target="_blank" rel="noopener noreferrer">Using ARIA: Roles, states, and properties</a></li>
+      <li><a class="link-primary" href="https://github.com/filipelinhares/WAI-ARIA-cheatsheet" target="_blank" rel="noopener noreferrer">WAI-ARIA cheatsheet</a></li>
+      <li><a class="link-primary" href="https://codepen.io/matchboxhero/post/aria-cheatsheet" target="_blank" rel="noopener noreferrer">Codepen ARIA Cheatsheet</a></li>
+    </ul>
+  </article>
+</Section>
+<Section>
+  <article>
+    <h2>Resources</h2>
+    <ul>
+      <li><a class="link-primary" href="https://www.w3.org/TR/WCAG20/" target="_blank" rel="noopener noreferrer">Web Content Accessibility Guidelines (WCAG 2.0)</a></li>
+      <li><a class="link-primary" href="https://www.w3.org/TR/wai-aria-1.1/" target="_blank" rel="noopener noreferrer">Accessible Rich Internet Applications (WAI-ARIA) 1.1</a></li>
+      <li><a class="link-primary" href="https://www.w3.org/WAI/standards-guidelines/mobile/" target="_blank" rel="noopener noreferrer">Mobile Accessibility at W3C</a></li>
+      <li><a class="link-primary" href="https://webaim.org/standards/wcag/checklist" target="_blank" rel="noopener noreferrer">WebAIM’s WCAG 2 Checklist</a></li>
+      <li><a class="link-primary" href="https://www.udacity.com/course/web-accessibility--ud891" target="_blank" rel="noopener noreferrer">Udacity: Web Accessibility Course</a></li>
+      <li><a class="link-primary" href="https://www.w3.org/WAI/people-use-web/" target="_blank" rel="noopener noreferrer">How people with disabilities use the web</a></li>
+    </ul>
+  </article>
+</Section>

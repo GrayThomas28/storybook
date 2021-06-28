@@ -1,0 +1,238 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { styled } from '@storybook/theming';
+
+import { colors, mainTheme } from '../../themes';
+
+import bgBellwether from './assets/bg-bellwether.png';
+import bgHalfCircle from './assets/bg-half-circle.svg';
+import Logo from './assets/logo.svg';
+import LogoFigma from './assets/logo-figma.svg';
+import LogoGithub from './assets/logo-github.svg';
+import LogoJira from './assets/logo-jira.svg';
+
+<Meta title="Get Started/Introduction" />
+
+<style>{`
+  .sbdocs-wrapper {
+    padding: 8rem 0 0;
+    background-color: #F4F5F9;
+  }
+`}</style>
+
+export const Section = styled.section`
+  h1 {
+    font-weight: ${mainTheme.font.weight.medium} !important;
+  }
+  h2 {
+    border: 0 !important;
+  }
+`
+
+export const TextBlurb = styled.p`
+  width: 90%;
+  max-width: 45rem;
+  font-size: ${mainTheme.font.size.constant.textLarge};
+  text-align: center;
+  margin: 2rem auto 7.5rem;
+`
+
+export const ContentBox = styled.article`
+  &.content-box-2 {
+    opacity: .8;
+  }
+  &.content-box-bellwether {
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding: 0;
+    transition: filter 1s;
+    &:hover {
+      filter: grayscale(1);
+    }
+    a {
+      align-items: flex-end;
+      padding: 13rem 4rem;
+    }
+    h2 {
+      font-size: ${mainTheme.font.size.desktop.h2};
+      font-weight: ${mainTheme.font.weight.medium};
+      letter-spacing: 1px;
+      color: inherit;
+    }
+  }
+  a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 9rem 4rem;
+    color: inherit;
+  }
+  img,
+  .material-icons-outlined {
+    margin: 0 0 2rem;
+  }
+  h3 {
+    color: inherit;
+  }
+  .btn-circle {
+    img,
+    .material-icons-outlined {
+      margin: 0;
+    }
+  }
+`
+
+export const ContentBoxContainer = styled.article`
+  margin: 0 auto 12rem;
+  .col-4 {
+    padding: 0;
+  }
+  .material-icons-outlined {
+    font-family: 'Material Icons' !important;
+    font-size: ${mainTheme.font.size.desktop.h1};
+  }
+`
+
+export const ColorPalette = styled.ul`
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  h3 {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    z-index: 1;
+    color: ${mainTheme.textColor.white};
+  }
+  li {
+    height: 15rem;
+    margin: 0 !important;
+  }
+  .bg-calm-lavendar {
+    background-color: ${colors.purple.p2};
+  }
+  .bg-copper-blossom {
+    background-color: ${colors.red.r2};
+  }
+  .bg-go-green-print {
+    background-color: ${colors.green.g2};
+  }
+  .bg-dark-grey {
+    background-color: ${colors.grey.g3};
+  }
+`
+
+export const CtaCircleWrap = styled.div`
+  overflow-y: hidden;
+  position: relative;
+  height: 42rem;
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  article {
+    position: relative;
+    width: 90%;
+    max-width: 58rem;
+    text-align: center;
+    margin: 5rem auto 0;
+    h2 {
+      font-size: 4rem;
+    }
+    .btn-primary {
+      color: ${mainTheme.textColor.white};
+    }
+  }
+`
+
+<Section>
+  <div className="flex direction-column align-center justify-center">
+    <img src={Logo} alt="Roasted Logo" />
+    <br />
+    <h1>Welcome to Roasted-Vue</h1>
+  </div>
+  <TextBlurb>Grow your business with the revolutionary Bellwether Roasting System.</TextBlurb>
+  
+  <ContentBoxContainer className="row content-box-container">
+    <div className="col-4">
+      <ContentBox className="bg-primary color-white">
+        <a href="" target="_blank">
+          <span className="material-icons-outlined">code</span>
+          <h3>Components</h3>
+        </a>
+      </ContentBox>
+      <ContentBox className="bg-primary color-white content-box-2">
+        <a href="https://bellwethercoffee.github.io/roasted-styles/#/typography" target="_blank">
+          <span className="material-icons-outlined">text_fields</span>
+          <h3>Typography</h3>
+        </a>
+      </ContentBox>
+    </div>
+    <div className="col-4">
+      <ContentBox className="bg-primary color-white content-box-2">
+        <a href="https://github.com/bellwethercoffee/" target="_blank">
+          <img src={LogoGithub} alt="Logo Github" />
+          <h3>Github</h3>
+        </a>
+      </ContentBox>
+      <ContentBox className="bg-primary color-white">
+        <a href="https://coderroasters.atlassian.net/jira/projects" target="_blank">
+          <img src={LogoJira} alt="Logo Github" />
+          <h3>Jira</h3>
+        </a>
+      </ContentBox>
+    </div>
+    <ContentBox className="col-4 bg-black color-white">
+      <a href="https://bellwethercoffee.github.io/roasted-styles/#/icons" target="_blank">
+        <h3>Icons</h3>
+        <br />
+        <br />
+        <div className="btn-primary btn-white btn-circle">
+          <span className="material-icons-outlined">local_cafe</span>
+        </div>
+        <br />
+        <br />
+        <div className="btn-primary btn-white btn-circle">
+          <span className="material-icons-outlined">local_laundry_service</span>
+        </div>
+      </a>
+    </ContentBox>
+    <ContentBox className="col-12 flex color-white content-box-bellwether" style={{backgroundImage: `url(${bgBellwether})`}}>
+      <a className="col-12" href="https://www.bellwethercoffee.com/" target="_blank">
+        <h2>Visit bellwethercoffee.com</h2>
+      </a>
+    </ContentBox>
+    <ContentBox className="col-4 bg-white">
+      <a href="" target="_blank">
+        <img src={LogoFigma} alt="Logo Figma" />
+        <h3>Figma Files</h3>
+      </a>
+    </ContentBox>
+    <ColorPalette className="col-8 row">
+      <h3>Colors</h3>
+      <li className="col-3 bg-primary"></li>
+      <li className="col-3 bg-calm-lavendar"></li>
+      <li className="col-3 bg-critical"></li>
+      <li className="col-3 bg-copper-blossom"></li>
+      <li className="col-3 bg-success"></li>
+      <li className="col-3 bg-go-green-print"></li>
+      <li className="col-3 bg-tertiary"></li>
+      <li className="col-3 bg-black"></li>
+      <li className="col-3 bg-dark-grey"></li>
+      <li className="col-3 bg-grey"></li>
+      <li className="col-3 bg-input"></li>
+      <li className="col-3 bg-white"></li>
+    </ColorPalette>
+  </ContentBoxContainer>
+  
+  <CtaCircleWrap className="flex align-center" style={{backgroundImage: `url(${bgHalfCircle})`}}>
+    <article className="flex direction-column align-center">
+      <h2>The future is now.</h2>
+      <p>We’re guided by inclusivity and our love for all things coffee. If you believe in a better future for the coffee industry, there is a home for you at Bellwether.</p>
+      <br />
+      <a className="btn-primary" href="https://www.bellwethercoffee.com/careers/" target="_blank">
+        Join Our Team
+      </a>	
+    </article>
+  </CtaCircleWrap>
+</Section>
