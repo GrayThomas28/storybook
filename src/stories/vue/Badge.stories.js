@@ -1,0 +1,63 @@
+import Badge from '../../components/badge/Badge.vue';
+
+export default {
+  title: 'Vue/Badge',
+  component: Badge,
+  argTypes: {
+    /**
+     * Props
+     * */
+    type: {
+      control: {
+        type: 'select',
+        options: ['critical', 'default', 'primary', 'secondary'],
+      }
+    },
+    /**
+     * Slots
+     * */
+    default: {
+      control: 'text',
+      description: 'Badge Text',
+      defaultValue: 'Badge Text',
+    },
+  },
+};
+
+export const Example = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { Badge },
+  template: `<badge v-bind="$props">${ args.default }</badge>`,
+});
+
+export const Import = () => ({
+  template: `
+    <code>
+      <span class="code-pink">import</span> { Badge } <span class="code-pink">from</span> <span class="code-yellow">"..."</span>;
+    </code>
+  `,
+});
+
+export const TypeCritical = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { Badge },
+  template: '<badge type="critical">Badge Critical</badge>',
+});
+
+export const TypeDefault = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { Badge },
+  template: '<badge type="default">Badge Default</badge>',
+});
+
+export const TypePrimary = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { Badge },
+  template: '<badge type="primary">Badge Primary</badge>',
+});
+
+export const TypeSecondary = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { Badge },
+  template: '<badge type="secondary">Badge Secondary</badge>',
+});
