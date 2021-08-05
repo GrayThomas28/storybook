@@ -1,4 +1,4 @@
-import Loader from '../../components/loader/Loader.vue';
+import Loader from '../../components/Loader/Loader.vue';
 
 export default {
   title: 'Vue/Loader',

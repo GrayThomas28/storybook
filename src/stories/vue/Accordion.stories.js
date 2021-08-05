@@ -1,4 +1,4 @@
-import Accordion from '../../components/accordion/Accordion.vue';
+import Accordion from '../../components/Accordion/Accordion.vue';
 
 export default {
   title: 'Vue/Accordion',

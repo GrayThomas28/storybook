@@ -53,7 +53,7 @@
 </style>
 
 <script>
-  import Cta from '../cta/Cta.vue';
+  import Cta from '../Cta/Cta.vue';
   /**
    * Confirm Component.
    * @author Bellwether Coffee <https://www.bellwethercoffee.com/>

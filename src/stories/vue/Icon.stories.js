@@ -1,4 +1,4 @@
-import Icon from '../../components/icon/Icon.vue';
+import Icon from '../../components/Icon/Icon.vue';
 
 export default {
   title: 'Vue/Icon',
@@ -18,7 +18,7 @@ export default {
           'tertiary',
           'white',
         ],
-      }
+      },
     },
     size: {
       control: {

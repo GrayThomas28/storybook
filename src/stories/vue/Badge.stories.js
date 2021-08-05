@@ -1,4 +1,4 @@
-import Badge from '../../components/badge/Badge.vue';
+import Badge from '../../components/Badge/Badge.vue';
 
 export default {
   title: 'Vue/Badge',
@@ -11,7 +11,7 @@ export default {
       control: {
         type: 'select',
         options: ['critical', 'default', 'primary', 'secondary'],
-      }
+      },
     },
     /**
      * Slots

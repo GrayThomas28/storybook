@@ -1,4 +1,4 @@
-import Cta from '../../components/cta/Cta.vue';
+import Cta from '../../components/Cta/Cta.vue';
 
 export default {
   title: 'Vue/Cta',

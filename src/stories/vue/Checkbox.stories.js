@@ -1,4 +1,4 @@
-import Checkbox from '../../components/checkbox/Checkbox.vue';
+import Checkbox from '../../components/Checkbox/Checkbox.vue';
 
 export default {
   title: 'Vue/Checkbox',
@@ -12,7 +12,7 @@ export default {
       description: 'Handles checkbox input value change event',
       table: {
         category: 'Events',
-      }
+      },
     },
     /**
      * Props

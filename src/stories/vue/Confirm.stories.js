@@ -1,4 +1,4 @@
-import Confirm from '../../components/confirm/Confirm.vue';
+import Confirm from '../../components/Confirm/Confirm.vue';
 
 export default {
   title: 'Vue/Confirm',

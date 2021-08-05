@@ -1,4 +1,4 @@
-import Segment from '../../components/segment/Segment.vue';
+import Segment from '../../components/Segment/Segment.vue';
 
 export default {
   title: 'Vue/Segment',

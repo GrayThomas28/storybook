@@ -1,4 +1,4 @@
-import BtnBackToTop from '../../components/btnBackToTop/BtnBackToTop.vue';
+import BtnBackToTop from '../../components/BtnBackToTop/BtnBackToTop.vue';
 
 export default {
   title: 'Vue/BtnBackToTop',
@@ -12,7 +12,7 @@ export default {
       description: 'Scroll to the top of the page',
       table: {
         category: 'Events',
-      }
+      },
     },
     /**
      * Slots

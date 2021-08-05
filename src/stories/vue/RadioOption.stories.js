@@ -1,4 +1,4 @@
-import RadioOption from '../../components/radioOption/RadioOption.vue';
+import RadioOption from '../../components/RadioOption/RadioOption.vue';
 
 export default {
   title: 'Vue/RadioOption',

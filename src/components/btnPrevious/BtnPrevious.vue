@@ -22,7 +22,7 @@
 </style>
 
 <script>
-  import Icon from '../icon/Icon.vue';
+  import Icon from '../Icon/Icon.vue';
   /**
    * BtnPrevious Component.
    * @author Bellwether Coffee <https://www.bellwethercoffee.com/>

@@ -11,7 +11,7 @@ export default {
       control: {
         type: 'select',
         options: ['critical', 'default', 'success', 'tertiary'],
-      }
+      },
     },
     /**
      * Slots

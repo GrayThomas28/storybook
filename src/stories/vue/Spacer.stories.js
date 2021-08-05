@@ -1,4 +1,4 @@
-import Spacer from '../../components/spacer/Spacer.vue';
+import Spacer from '../../components/Spacer/Spacer.vue';
 
 export default {
   title: 'Vue/Spacer',

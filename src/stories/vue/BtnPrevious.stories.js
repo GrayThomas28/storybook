@@ -1,4 +1,4 @@
-import BtnPrevious from '../../components/btnPrevious/BtnPrevious.vue';
+import BtnPrevious from '../../components/BtnPrevious/BtnPrevious.vue';
 
 export default {
   title: 'Vue/BtnPrevious',
@@ -12,7 +12,7 @@ export default {
       description: 'Links to previously visited page',
       table: {
         category: 'Events',
-      }
+      },
     },
     /**
      * Slots

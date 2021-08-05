@@ -1,4 +1,4 @@
-import Modal from '../../components/modal/Modal.vue';
+import Modal from '../../components/Modal/Modal.vue';
 
 export default {
   title: 'Vue/Modal',
@@ -12,7 +12,7 @@ export default {
       description: 'Closes the modal',
       table: {
         category: 'Events',
-      }
+      },
     },
     /**
      * Props
