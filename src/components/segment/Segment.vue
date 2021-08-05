@@ -27,6 +27,7 @@
        * @var {object}|{array}
        */
       options: {
+        type: [Object, Array],
         required: true,
         default() {
           return [];
