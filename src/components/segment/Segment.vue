@@ -1,6 +1,6 @@
 <template>
   <ul class="segment">
-    <slot></slot>
+    <li v-for="(item, tab) in options" :class="getTabCss(tab)" @click="selectTab(tab)">{{item}}</li>
   </ul>
 </template>
 
@@ -12,19 +12,67 @@
    */
   export default {
     name: 'segment',
+    props: {
+      /**
+       * v-model value will hold the selected tab.
+       * @since 1.0.0
+       * @var {mixed}
+       */
+      value: {
+        default: undefined,
+      },
+      /**
+       * List of options available in for segment tabs.
+       * @since 1.0.0
+       * @var {object}|{array}
+       */
+      options: {
+        required: true,
+        default() {
+          return [];
+        }
+      },
+    },
     data() {
       return {
-        selectedTab: 0,
+        /**
+         * Selected tab.
+         * @since 1.0.0
+         * @var {mixed}
+         */
+        selectedTab: this.value,
       }
     },
     methods: {
       /**
-       * Returns selected tab.
+       * Returns the list of css classes to assign to a segment tab.
        * @since 1.0.0
-       * @return {string}
+       * 
+       * @param {mixed} tab
+       * 
+       * @return {array}
        */
-      getSelectedTab( index ) {
-        return this.selectedTab == index ? 'active' : '';
+      getTabCss( tab )
+      {
+        return [
+          'segment-tab',
+          {
+            'active': this.selectedTab === tab,
+          },
+        ];
+      },
+      /**
+       * Selects a tab within the segment and emit events.
+       * @since 1.0.0
+       * 
+       * @param {mixed} tab
+       */
+      selectTab( tab ) {
+        this.selectedTab = tab;
+        this.$emit('input', this.selectedTab);
+        this.$emit('change', this.selectedTab);
+        this.$emit('option', this.options[this.selectedTab]);
+        this.$emit('click');
       },
     },
   };
