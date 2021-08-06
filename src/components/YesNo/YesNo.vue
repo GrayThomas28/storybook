@@ -1,24 +1,18 @@
 <template>
   <div class="yes-no-input">
-    <!-- <label v-for="option in options" :for="getOptionId( option.value )">
+    <label
+      v-for="option in options"
+      :key="option.id"
+      class="radio-option" :for="option"
+    >
       <input v-model="value"
         type="radio"
-        :id="getOptionId( option.value )"
+        :id="option"
         :name="name"
-        :value="option.value"
-        v-on:change="onChange"
-      />
-      <span class="yes-no-label color-primary bold-medium">{{option.text}}</span>
-    </label> -->
-    <label class="radio-option" for="option.value">
-      <input v-model="value"
-        type="radio"
-        id="option.value"
-        name="name"
-        value="option.value"
+        :value="option"
         @change="change"
       />
-      <span class="radio-option-label color-primary bold-medium">text</span>
+      <span class="radio-option-label color-primary bold-medium">{{option}}</span>
     </label>
   </div>
 </template>
@@ -55,48 +49,35 @@
     name: 'yes-no',
     props: {
       /**
+       * Input name.
+       * @since 1.0.0
+       */
+      name: {
+        type: String,
+        required: true,
+        default: undefined,
+      },
+      /**
+       * List of options available.
+       * @since 1.0.0
+       * @var {object}|{array}
+       */
+      options: {
+        type: [Object, Array],
+        required: true,
+        default() {
+          return [];
+        }
+      },
+      /**
        * v-model value.
        * @since 1.0.0
        */
       value: {
         default: undefined,
       },
-      /**
-       * Input name.
-       * @since 1.0.0
-       */
-      name: {
-        type: String,
-        default: undefined,
-      },
-    },
-    computed: {
-      /**
-       * Returns available options.
-       * @since 1.0.0
-       * @return {array}
-       */
-      options() {
-        // let options = [];
-
-        // if ( window.data.yes_no ) {
-        //   for ( let value in window.data.yes_no ) {
-        //     options.push( {value: value, text: window.data.yes_no[value]} );
-        //   }
-        // }
-
-        // return options;
-      },
     },
     methods: {
-      /**
-       * Returns option ID.
-       * @since 1.0.0
-       * @return {string}
-       */
-      // getOptionId( ref ) {
-      //   return this.name + '-' + ref;
-      // },
       /**
        * Handles radio input value change event.
        * @since 1.0.0
@@ -105,10 +86,6 @@
         this.$emit( 'input', this.value );
         this.$emit( 'change' );
       },
-    },
-    mounted() {
-      if ( this.name === undefined )
-        this.name = this.uniqid();
     },
   };
 </script>
