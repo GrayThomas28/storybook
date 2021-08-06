@@ -60,7 +60,8 @@ export const Example = (args, { argTypes }) => ({
   components: { Segment },
   template: `
     <segment
-      v-bind="$props"
+      v-model="value"
+      :options="options"
       @change="change"
       @click="click"
       @input="input"
