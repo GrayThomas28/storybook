@@ -1,4 +1,4 @@
-import Alert from '../../components/alert/Alert.vue';
+import Alert from '../../components/Alert/Alert.vue';
 
 export default {
   title: 'Vue/Alert',
