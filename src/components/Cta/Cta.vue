@@ -13,12 +13,22 @@
   export default {
     name: 'cta',
     props: {
+      /**
+       * CTA appearance style.
+       * @since 1.0.0
+       * @var {string}
+       */
       appearance: {
         type: String,
         validator: function (value) {
           return ['light', 'white', 'outline'].indexOf(value) !== -1;
         },
       },
+      /**
+       * CTA tag (button or a).
+       * @since 1.0.0
+       * @var {string}
+       */
       tag: {
         type: String,
         default: 'button',
@@ -29,6 +39,11 @@
           ].indexOf(value) !== -1;
         },
       },
+      /**
+       * CTA type.
+       * @since 1.0.0
+       * @var {string}
+       */
       type: {
         type: String,
         default: 'primary',
@@ -42,6 +57,11 @@
           ].indexOf(value) !== -1;
         },
       },
+      /**
+       * CTA variation style.
+       * @since 1.0.0
+       * @var {string}
+       */
       variant: {
         type: String,
         validator: function (value) {
@@ -50,6 +70,11 @@
       },
     },
     computed: {
+      /**
+       * Returns css classes.
+       * @since 1.0.0
+       * @return {array}
+       */
       classes() {
         return {
           [`btn-${this.appearance}`]: true,
@@ -59,6 +84,10 @@
       },
     },
     methods: {
+      /**
+       * CTA click.
+       * @since 1.0.0
+       */
       click() {
         this.$emit('click');
       },
