@@ -1,0 +1,250 @@
+<template>
+  <div class="choose">
+    <label
+      v-for="(option, index) in options"
+      :for="name + index"
+      :class="getOptionCss(option)"
+    >
+      <input
+        v-model="selectedOption"
+        type="radio"
+        :id="name + index"
+        :name="name"
+        :value="option.value ? option.value : option"
+        @change="onChange"
+      />
+      <img v-if="isImage( option )" class="choose-option-image" :src="option.url" :alt="option.alt"/>
+      <icon v-else-if="isIcon( option )" class="choose-option-icon">{{option.icon}}</icon>
+      <span v-else-if="isHtml( option )" class="choose-option-html" v-html="option.html"></span>
+      <span v-else-if="isText( option )" class="choose-option-text">{{option.text ? option.text : (option.value ? option.value : option)}}</span>
+    </label>
+  </div>
+</template>
+
+<style>
+  .choose {
+    display: inline-flex;
+    align-items: center;
+  }
+  .choose .choose-option {
+    padding: 10px 25px;
+    cursor: pointer;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+  }
+  .choose .choose-option:hover {
+    opacity: 0.8;
+  }
+  .choose .choose-option input[type="radio"] {
+    display: none;
+  }
+</style>
+
+<script>
+  import Icon from './../Icon/Icon.vue';
+  /**
+   * Choose Component.
+   * This component allows for the visual selection of a value.
+   * Its options allow presenting the value as an Icon, an Image, or Text.
+   * @author Bellwether Coffee <https://www.bellwethercoffee.com/>
+   * @version 1.0.0
+   */
+  export default {
+    name: 'choose',
+    components:
+    {
+      Icon,
+    },
+    props:
+    {
+      /**
+       * v-model value.
+       * @since 1.0.0
+       * @var {mixed}
+       */
+      value: {
+        default: undefined,
+      },
+      /**
+       * Input name, required to make radio group work.
+       * @since 1.0.0
+       * @var {string}
+       */
+      name: {
+        required: true,
+        type: String,
+        default: undefined,
+      },
+      /**
+       * Options.
+       * @since 1.0.0
+       * @var {object}
+       */
+      options: {
+        required: true,
+        type: Array,
+        default() {
+            return [];
+        },
+      },
+      /**
+       * Selected option color type.
+       * @since 1.0.0
+       * @var {string}
+       */
+      type: {
+        type: String,
+        default: 'primary',
+        validator: function (value) {
+          return [
+            'primary',
+            'secondary',
+            'tertiary',
+            'success',
+            'critical',
+            'black',
+          ].indexOf(value) !== -1;
+        },
+      },
+      /**
+       * Unselected option text color type.
+       * @since 1.0.0
+       * @var {string}
+       */
+      textType: {
+        type: String,
+        default: 'default',
+        validator: function (value) {
+          return [
+            'default',
+            'primary',
+            'secondary',
+            'tertiary',
+            'success',
+            'critical',
+          ].indexOf(value) !== -1;
+        },
+      },
+      /**
+       * Unselected options background color type.
+       * @since 1.0.0
+       * @var {string}
+       */
+      bgType: {
+        type: String,
+        default: 'input',
+        validator: function (value) {
+          return [
+            'default',
+            'input',
+          ].indexOf(value) !== -1;
+        },
+      },
+    },
+    data()
+    {
+      return {
+        /**
+         * Selected choose option.
+         * @since 1.0.0
+         * @var {mixed}
+         */
+        selectedOption: this.value,
+      };
+    },
+    methods:
+    {
+      /**
+       * Returns the CSS classes to apply to an option.
+       *
+       * @param {object} option
+       *
+       * @return {array}
+       */
+      getOptionCss(option)
+      {
+        var value = option.value ? option.value : option;
+        var isActive = value === this.selectedOption;
+        return [
+          'choose-option',
+          {
+            'active': isActive,
+            'bg-input': !isActive && this.bgType === 'input',
+            'bg-default': !isActive && this.bgType === 'default',
+            'bg-primary': isActive && this.type === 'primary',
+            'bg-secondary': isActive && this.type === 'secondary',
+            'bg-tertiary': isActive && this.type === 'tertiary',
+            'bg-success': isActive && this.type === 'success',
+            'bg-critical': isActive && this.type === 'critical',
+            'bg-black': isActive && this.type === 'black',
+            'color-default': !isActive && this.textType === 'default',
+            'color-primary': !isActive && this.textType === 'primary',
+            'color-secondary': !isActive && this.textType === 'secondary',
+            'color-tertiary': !isActive && this.textType === 'tertiary',
+            'color-success': !isActive && this.textType === 'success',
+            'color-critical': !isActive && this.textType === 'critical',
+            'color-white': isActive,
+          }
+        ];
+      },
+      /**
+       * On input change, emit events.
+       * @since 1.0.0
+       */
+      onChange()
+      {
+        this.$emit( 'input', this.selectedOption );
+        this.$emit( 'change' );
+      },
+      /**
+       * Returns flag indicating if an option is an image.
+       * @since 1.0.0
+       *
+       * @param {object} option
+       *
+       * @return {bool}
+       */
+      isImage(option)
+      {
+        return option.type && option.type === 'image' && option.url;
+      },
+      /**
+       * Returns flag indicating if an option is an icon.
+       * @since 1.0.0
+       *
+       * @param {object} option
+       *
+       * @return {bool}
+       */
+      isIcon(option)
+      {
+        return option.type && option.type === 'icon' && option.icon;
+      },
+      /**
+       * Returns flag indicating if an option is an HTML string.
+       * @since 1.0.0
+       *
+       * @param {object} option
+       *
+       * @return {bool}
+       */
+      isHtml(option)
+      {
+        return option.type && option.type === 'html' && option.html;
+      },
+      /**
+       * Returns flag indicating if an option is an HTML string.
+       * @since 1.0.0
+       *
+       * @param {object} option
+       *
+       * @return {bool}
+       */
+      isText(option)
+      {
+        return option.type === undefined;
+      },
+    },
+  };
+</script>
