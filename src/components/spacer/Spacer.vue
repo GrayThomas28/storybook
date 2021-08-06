@@ -1,5 +1,5 @@
 <template>
-  <div class="spacer">
+  <div :class="css">
     <slot></slot>
   </div>
 </template>
@@ -22,5 +22,53 @@
    */
   export default {
     name: 'spacer',
+    props: {
+      /**
+       * Flag that indicates if we should include a margin or not.
+       * @since 1.0.0
+       * @var {bool}
+       */
+      noMargin: {
+        type: Boolean,
+        default: false,
+      },
+      /**
+       * Selected option color type.
+       * @since 1.0.0
+       * @var {string}
+       */
+      type: {
+        type: String,
+        default: 'none',
+        validator: function (value) {
+          return [
+            'none',
+            'default',
+            'primary',
+            'secondary',
+            'tertiary',
+            'success',
+            'critical',
+            'black',
+          ].indexOf(value) !== -1;
+        },
+      },
+    },
+    computed: {
+      /**
+       * Returns list of CSS classes to apply to main element.
+       * @since 1.0.0
+       * @return {array}
+       */
+      css() {
+        return [
+          'spacer',
+          'bg-' + this.type,
+          {
+            'no-margin': this.noMargin,
+          },
+        ];
+      },
+    },
   };
 </script>

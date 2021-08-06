@@ -10,7 +10,20 @@ export default {
     default: {
       control: 'text',
       description: 'Spacer Text',
-      defaultValue: 'Spacer Text',
+      defaultValue: '-- Spacer Text --',
+    },
+    noMargin: {
+      control: 'boolean',
+      description: 'No margin flag',
+      defaultValue: false,
+    },
+    type: {
+      description: 'Color type.',
+      defaultValue: 'none',
+      control: {
+        type: 'select',
+        options: ['none', 'default', 'primary', 'secondary', 'tertiary', 'success', 'critical', 'black'],
+      },
     },
   },
 };
@@ -18,7 +31,9 @@ export default {
 export const Example = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { Spacer },
-  template: `<spacer v-bind="$props">${ args.default }</spacer>`,
+  template: `
+    <spacer v-bind="$props">${ args.default }</spacer>
+  `,
 });
 
 export const Import = () => ({
@@ -29,20 +44,9 @@ export const Import = () => ({
   `,
 });
 
-export const SpacerWithText = (args, { argTypes }) => ({
-  props: Object.keys(argTypes),
-  components: { Spacer },
-  template: `<spacer>Spacer with text</spacer>`,
-});
 
-export const SpacerWithoutText = (args, { argTypes }) => ({
+export const SpacerWithoutSlot = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { Spacer },
-  template: `<spacer />`,
-});
-
-export const SpacerWithoutMargin = (args, { argTypes }) => ({
-  props: Object.keys(argTypes),
-  components: { Spacer },
-  template: `<spacer class="no-margin">Spacer withot margin</spacer>`,
+  template: `<spacer type="black"/>`,
 });
