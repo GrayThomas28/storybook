@@ -153,6 +153,17 @@
         selectedOption: this.value,
       };
     },
+    watch:
+    {
+      /**
+       * Watch value changes. Prevent mutating value.
+       * @since 1.0.0
+       */
+      value()
+      {
+        this.selectedOption = this.value;
+      },
+    },
     methods:
     {
       /**
