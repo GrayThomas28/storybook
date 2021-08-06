@@ -5,13 +5,8 @@ export default {
   component: Spacer,
   argTypes: {
     /**
-     * Slots
+     * Props
      * */
-    default: {
-      control: 'text',
-      description: 'Spacer Text',
-      defaultValue: '-- Spacer Text --',
-    },
     noMargin: {
       control: 'boolean',
       description: 'No margin flag',
@@ -24,6 +19,14 @@ export default {
         type: 'select',
         options: ['none', 'default', 'primary', 'secondary', 'tertiary', 'success', 'critical', 'black'],
       },
+    },
+    /**
+     * Slots
+     * */
+    default: {
+      control: 'text',
+      description: 'Spacer Text',
+      defaultValue: '-- Spacer Text --',
     },
   },
 };
