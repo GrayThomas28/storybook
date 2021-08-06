@@ -1,4 +1,5 @@
-# hello-world
+# Roasted-Vue
+Bellwether Coffee shared component library.
 
 ## Project setup
 ```
