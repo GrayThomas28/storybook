@@ -1,6 +1,13 @@
 <template>
   <ul class="segment">
-    <li v-for="(item, tab) in options" :class="getTabCss(tab)" @click="selectTab(tab)">{{item}}</li>
+    <li
+      v-for="(item, tab) in options"
+      :key="item.id"
+      :class="getTabCss(tab)"
+      @click="selectTab(tab)"
+    >
+      {{item}}
+    </li>
   </ul>
 </template>
 

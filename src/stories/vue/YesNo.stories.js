@@ -16,18 +16,33 @@ export default {
     },
     input: {
       action: 'input',
+      description: 'Triggered when an input is selected. Returns selected input for v-model.',
       table: {
-        disable: true,
-      },
+        category: 'Events',
+      }
     },
     /**
      * Props
      * */
-    // cancelLabel: {
-    //   control: 'text',
-    //   description: 'Label for cancel button',
-    //   defaultValue: 'Cancel',
-    // },
+    name: {
+      control: 'text',
+      description: 'Input name',
+      defaultValue: undefined,
+    },
+    options: {
+      description: 'Component options (array or object)',
+      defaultValue: ['Yes', 'No'],
+      control: {
+        type: 'array',
+      },
+    },
+    value: {
+      description: '[v-model] value',
+      defaultValue: undefined,
+      control: {
+        type: 'text'
+      },
+    },
   },
 };
 
@@ -36,9 +51,9 @@ export const Example = (args, { argTypes }) => ({
   components: { YesNo },
   template: `
     <yes-no
-      id="loading_dock"
-      name="loading_dock"
       @change="change"
+      @input="input"
+      v-bind="$props"
     />
   `,
 });

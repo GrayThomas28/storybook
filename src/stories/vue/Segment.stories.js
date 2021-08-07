@@ -5,31 +5,11 @@ export default {
   component: Segment,
   argTypes: {
     /**
-     * v-model prop
-     */
-    value: {
-      description: '[v-model] Selected segment tab {index or object key}.',
-      defaultValue: undefined,
-      control: {
-        type: 'text'
-      },
-    },
-    /**
-     * Props
-     */
-    options: {
-      description: 'Tab options (array or object)',
-      defaultValue: ['Segment 1', 'Segment 2', 'Segment 3'],
-      control: {
-        type: 'array',
-      },
-    },
-    /**
      * Events
      * */
-    input: {
-      action: 'input',
-      description: 'Triggered when a tab is selected. Returns selected tab index or object key, auto-bind for v-model.',
+    click: {
+      action: 'click',
+      description: 'Triggered when a segment is clicked.',
       table: {
         category: 'Events',
       }
@@ -41,6 +21,13 @@ export default {
         category: 'Events',
       }
     },
+    input: {
+      action: 'input',
+      description: 'Triggered when a tab is selected. Returns selected tab index or object key, auto-bind for v-model.',
+      table: {
+        category: 'Events',
+      }
+    },
     option: {
       action: 'option',
       description: 'Triggered when a tab is selected. Returns the selected option.',
@@ -48,12 +35,22 @@ export default {
         category: 'Events',
       }
     },
-    click: {
-      action: 'click',
-      description: 'Triggered when a segment is clicked.',
-      table: {
-        category: 'Events',
-      }
+    /**
+     * Props
+     */
+    options: {
+      description: 'Tab options (array or object)',
+      defaultValue: ['Segment 1', 'Segment 2', 'Segment 3'],
+      control: {
+        type: 'array',
+      },
+    },
+    value: {
+      description: '[v-model] Selected segment tab {index or object key}.',
+      defaultValue: undefined,
+      control: {
+        type: 'text'
+      },
     },
   },
 };
@@ -62,7 +59,14 @@ export const Example = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { Segment },
   template: `
-    <segment v-model="value" :options="options" @input="input" @change="change" @option="option" @click="click"/>
+    <segment
+      v-model="value"
+      :options="options"
+      @change="change"
+      @click="click"
+      @input="input"
+      @option="option"
+    />
   `,
 });
 

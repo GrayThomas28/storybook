@@ -1,4 +1,5 @@
-# hello-world
+# Roasted-Vue
+Bellwether Coffee shared component library.
 
 ## Project setup
 ```
@@ -18,6 +19,11 @@ npm run build
 ### Lints and fixes files
 ```
 npm run lint
+```
+
+### Run Storybook
+```
+npm run storybook
 ```
 
 ### Customize configuration
