@@ -123,6 +123,7 @@
             'tertiary',
             'success',
             'critical',
+            'white',
           ].indexOf(value) !== -1;
         },
       },

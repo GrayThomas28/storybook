@@ -135,7 +135,7 @@ export default {
       defaultValue: 'critical',
       control: {
         type: 'select',
-        options: ['primary', 'secondary', 'tertiary', 'success', 'critical'],
+        options: ['tertiary', 'critical'],
       },
     },
     maxHeight: {

@@ -1,0 +1,121 @@
+import Notificator from '../../components/Notificator/Notificator.vue';
+
+export default {
+  title: 'Vue/Notificator',
+  component: Notificator,
+  argTypes: {
+    /**
+     * v-model prop
+     */
+    value: {
+      description: '[v-model] message queue to notify (array of messages). Refresh page to see messages again.',
+      defaultValue: [
+        'A simple notification message string',
+        {type: 'critical', message: 'Critical object message'},
+        {type: 'tertiary', message: 'Warning message'},
+        {type: 'success', message: 'Success message'},
+        'A message with <b>HTML</b> <u>content</u>.',
+        {type: 'white', message: 'White notification with <b>black</b> text', textType: 'black'},
+      ],
+      control: {
+        type: 'array'
+      },
+    },
+    /**
+     * Props
+     */
+    time: {
+      description: 'Notification display time (in milliseconds)',
+      defaultValue: 3000,
+      control: {
+        type: 'number'
+      },
+    },
+    type: {
+      description: 'Default notification message background color type.',
+      defaultValue: 'primary',
+      control: {
+        type: 'select',
+        options: [
+          'primary',
+          'secondary',
+          'tertiary',
+          'success',
+          'critical',
+          'black',
+          'white'
+        ],
+      },
+    },
+    textType: {
+      description: 'Default notification message text color type.',
+      defaultValue: 'white',
+      control: {
+        type: 'select',
+        options: [
+          'default',
+          'primary',
+          'secondary',
+          'tertiary',
+          'success',
+          'critical',
+          'white',
+        ],
+      },
+    },
+    /**
+     * Events
+     * */
+    input: {
+      action: 'input',
+      description: 'Triggered when a message is shifted from the queue and selected for notification, auto-bind for v-model.',
+      table: {
+        category: 'Events',
+      }
+    },
+    change: {
+      action: 'change',
+      description: 'Event triggered when the queue has changed.',
+      table: {
+        category: 'Events',
+      }
+    },
+    beforeNotify: {
+      action: 'beforeNotify',
+      description: 'Event triggered before the selected message is notified.',
+      table: {
+        category: 'Events',
+      }
+    },
+    afterNotify: {
+      action: 'afterNotify',
+      description: 'Event triggered after the selected message has been notified.',
+      table: {
+        category: 'Events',
+      }
+    },
+    notify: {
+      action: 'notify',
+      description: 'Event triggered when the selected message is being notified.',
+      table: {
+        category: 'Events',
+      }
+    },
+  },
+};
+
+export const Example = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { Notificator },
+  template: `
+    <notificator v-bind="$props" @input="input" @click="click" @change="change" @beforeNotify="beforeNotify" @afterNotify="afterNotify" @notify="notify"/>
+  `,
+});
+
+export const Import = () => ({
+  template: `
+    <code>
+      <span class="code-pink">import</span> { Notificator } <span class="code-pink">from</span> <span class="code-yellow">"..."</span>;
+    </code>
+  `,
+});
