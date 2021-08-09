@@ -1,5 +1,5 @@
 {
-  "name": "roasted-vue",
+  "name": "@bellwethercoffee/roasted-vue",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -53,5 +53,13 @@
     "> 1%",
     "last 2 versions",
     "not dead"
-  ]
+  ],
+  "publishConfig": {
+    "registry":"https://npm.pkg.github.com/bellwethercoffee"
+  },
+  "repository": {
+    "type": "git",
+    "url": "ssh://git@github.com:bellwethercoffee/roasted-vue.git",
+    "directory": "@bellwethercoffee/roasted-vue"
+  }
 }
