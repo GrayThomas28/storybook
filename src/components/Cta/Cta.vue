@@ -1,5 +1,5 @@
 <template>
-  <button :is="tag" :class="classes" @click="click">
+  <button :is="tag" :class="classes" :disabled="disabled" @click="click">
     <slot></slot>
   </button>
 </template>
@@ -67,6 +67,15 @@
         validator: function (value) {
           return ['round', 'circle', 'square'].indexOf(value) !== -1;
         },
+      },
+      /**
+       * Flag that indicates if CTA is disabled.
+       * @since 1.0.0
+       * @var {bool}
+       */
+      disabled: {
+        type: Boolean,
+        default: false,
       },
     },
     computed: {

@@ -1,0 +1,93 @@
+import RoastProfileCard from '../../../components/Roasting/RoastProfileCard.vue';
+
+export default {
+  title: 'Vue/Roasting/RoastProfileCard',
+  component: RoastProfileCard,
+  argTypes: {
+    /**
+     * Props
+     */
+    roastProfile: {
+      description: 'Roast profile data object.',
+      defaultValue: {
+        _id: 123,
+        name: 'Medium',
+        bean: {
+          name: 'Cafe 1980',
+        },
+      },
+      control: {
+        type: 'object',
+      },
+    },
+    type: {
+      description: 'Background color type.',
+      defaultValue: 'black',
+      control: {
+        type: 'select',
+        options: [
+          'primary',
+          'secondary',
+          'tertiary',
+          'success',
+          'critical',
+          'black',
+        ],
+      },
+    },
+    ctaType: {
+      description: 'CTA button color type.',
+      defaultValue: 'primary',
+      control: {
+        type: 'select',
+        options: [
+          'primary',
+          'secondary',
+          'tertiary',
+          'success',
+          'critical',
+        ],
+      },
+    },
+    showStartRoast: {
+      description: 'Flag that indicates if the card should display the "Start roast" cta.',
+      defaultValue: true,
+      control: {
+        type: 'boolean',
+      },
+    },
+    isHidden: {
+      description: 'Flag that indicates if the card should display as hidden.',
+      defaultValue: false,
+      control: {
+        type: 'boolean',
+      },
+    },
+    /**
+     * Events
+     * */
+    roast: {
+      action: 'roast',
+      description: 'Triggered when the "Start roast" button is clicked.',
+      table: {
+        category: 'Events',
+      }
+    },
+  },
+};
+
+export const Example = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { RoastProfileCard },
+  template: `
+    <roast-profile-card v-bind="$props" @roast="roast"/>
+  `,
+});
+
+export const Import = () => ({
+  template: `
+    <code>
+      <span class="code-pink">import</span> { RoastProfileCard } <span class="code-pink">from</span> <span class="code-yellow">".../Roasting"</span>;
+    </code>
+  `,
+});

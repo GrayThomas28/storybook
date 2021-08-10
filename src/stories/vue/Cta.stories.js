@@ -40,6 +40,13 @@ export default {
         options: ['default', 'round', 'circle', 'square'],
       },
     },
+    disabled: {
+      description: 'Flag that indicates if the CTA is disabled or not.',
+      defaultValue: false,
+      control: {
+        type: 'boolean',
+      },
+    },
     /**
      * Slots
      * */
