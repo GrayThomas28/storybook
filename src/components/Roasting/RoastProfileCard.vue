@@ -4,7 +4,11 @@
       <icon size="xl">hide_source</icon>
     </div>
     <div class="roast-profile-card-attachment">
-      <!-- @todo StoreAttachment -->
+      <store-attachment
+        :attachment="beanCover"
+        height="100px"
+        class="rounded-top"
+      />
     </div>
     <div class="roast-profile-card-info">
       <h4 v-if="beanName">{{beanName}}</h4>
@@ -49,6 +53,7 @@
 <script>
   import Cta from './../Cta/Cta.vue';
   import Icon from './../Icon/Icon.vue';
+  import StoreAttachment from './../Store/StoreAttachment.vue';
   /**
    * Roast profile card display component.
    * 
@@ -60,6 +65,7 @@
     components: {
       Cta,
       Icon,
+      StoreAttachment,
     },
     props: {
       /**

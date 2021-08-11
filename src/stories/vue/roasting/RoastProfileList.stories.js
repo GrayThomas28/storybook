@@ -25,6 +25,12 @@ export default {
           name: 'Medium',
           bean: {
             name: 'Cafe 1980',
+            cover: {
+              mime: 'image/jpg',
+              type: 'image',
+              subtype: 'jpg',
+              url: 'https://cdn.shopify.com/s/files/1/0049/7644/3503/articles/farm-to-cup1_1200x.progressive.jpg',
+            }
           },
         },
         {
@@ -32,6 +38,12 @@ export default {
           name: 'Expreso',
           bean: {
             name: 'Cafe 2020',
+            cover: {
+              mime: 'image/jpg',
+              type: 'image',
+              subtype: 'jpg',
+              url: 'https://static.reuters.com/resources/r/?m=02&d=20190703&t=2&i=1404056642&r=LYNXNPEF6210U&w=800',
+            }
           },
         }
       ],

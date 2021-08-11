@@ -14,6 +14,12 @@ export default {
         name: 'Medium',
         bean: {
           name: 'Cafe 1980',
+          cover: {
+            mime: 'image/jpg',
+            type: 'image',
+            subtype: 'jpg',
+            url: 'https://cdn.shopify.com/s/files/1/0049/7644/3503/articles/farm-to-cup1_1200x.progressive.jpg',
+          }
         },
       },
       control: {
