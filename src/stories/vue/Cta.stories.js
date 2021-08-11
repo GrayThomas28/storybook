@@ -133,3 +133,14 @@ export const Tag = (args, { argTypes }) => ({
     </div>
   `,
 });
+
+export const Disabled = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { Cta },
+  template: `
+    <div class="flex align-start justify-space-around">
+      <cta>default</cta>
+      <cta disabled>disabled</cta>
+    </div>
+  `,
+});
