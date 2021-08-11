@@ -26,7 +26,69 @@ export const Section = styled.section`
   }
 `
 
+export const Code = styled.code`
+  display: block;
+  width: 100%;
+  padding: 3rem 2.5rem !important;
+  background-color: #272727 !important;
+  margin: 0 0 4rem !important;
+  color: ${mainTheme.textColor.white} !important;
+  span {
+    font-size: inherit;
+  }
+  .code-blue {
+    color: #66d9ef;
+  }
+  .code-green {
+    color: #a6e22d;
+  }
+  .code-pink {
+    color: #f92772;
+  }
+  .code-purple {
+    color: #ae81ff;
+  }
+  .code-yellow {
+    color: #e6db74;
+  }
+  ul li,
+  p {
+    color: ${mainTheme.textColor.white} !important;
+  }
+  ul li {
+    flex: 1 1 auto;
+    list-style: none;
+  }
+`
+
 <Section>
   <h1>Usage</h1>
-  <p>TO DO</p>
+
+  <h2>Install</h2>
+  <p>Install Private GitHub Package using <strong>npm</strong> (<a href="https://coderroasters.atlassian.net/wiki/spaces/SEP/pages/1390936069/NPM+-+GitHub+Private+Packages" target="_blank">Need help?</a>):</p>
+  <Code>
+    <span>npm install @bellwethercoffee/roasted-vue</span>
+  </Code>
+
+  <h2>Components Usage</h2>
+  <p>This is a basic example of the use of the <strong>Icon</strong> component. Click any of the components in the sidebar to see how they look, and for detailed usage instructions. Each component page contains documentation of its properties, as well as code examples for how to use it.</p>
+  <p>Experiment with different properties by clicking <strong>Canvas</strong> at the top of each component page and then change the properties under <strong>Controls</strong> in the bottom panel.</p>
+  <Code>
+    <span className="block">
+      <span className="code-pink">import</span> Icon <span className="code-pink">from </span>
+      <span className="code-yellow">'@bellwethercoffee/roasted-vue'</span>;
+    </span>
+    <br/>
+    <span className="block">
+      <span>&lt;</span><span className="code-pink">template</span><span>&gt;</span>
+    </span>
+      <span>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span>&lt;</span><span className="code-pink">icon</span><span>&gt;</span>
+        arrow_upward
+        <span>&lt;</span>/<span className="code-pink">icon</span><span>&gt;</span>
+      </span>
+    <span className="block">
+      <span>&lt;</span>/<span className="code-pink">template</span><span>&gt;</span>
+    </span>
+  </Code>
 </Section>
