@@ -108,7 +108,7 @@ export const Example = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { Notificator },
   template: `
-    <notificator v-bind="$props" @input="input" @click="click" @change="change" @beforeNotify="beforeNotify" @afterNotify="afterNotify" @notify="notify"/>
+    <notificator v-bind="$props" @input="input" @change="change" @beforeNotify="beforeNotify" @afterNotify="afterNotify" @notify="notify"/>
   `,
 });
 

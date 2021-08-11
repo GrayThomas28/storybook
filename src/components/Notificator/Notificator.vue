@@ -201,8 +201,8 @@
       messageBackgroundColor()
       {
         return this.message && typeof this.message === 'object' && this.message.type
-            ? 'bg-' + this.message.type
-            : 'bg-' + this.type;
+          ? 'bg-' + this.message.type
+          : 'bg-' + this.type;
       },
       /**
        * Returns the notification text color class.
@@ -213,8 +213,8 @@
       messageTextColor()
       {
         return this.message && typeof this.message === 'object' && this.message.textType
-            ? 'color-' + this.message.textType
-            : 'color-' + this.textType;
+          ? 'color-' + this.message.textType
+          : 'color-' + this.textType;
       },
       /**
        * Returns the message to display.
@@ -260,15 +260,15 @@
        */
       notify: function()
       {
-        if ( this.isShowing || this.value === undefined && this.value.length === 0 )
+        if (this.isShowing || this.value === undefined && this.value.length === 0)
           return;
         this.isShowing = true;
         this.isActive = true;
         this.message = this.value.shift();
-        this.$emit( 'input', this.value );
-        this.$emit( 'change' );
-        this.$emit( 'beforeNotify', this.message );
-        setTimeout( this.activate, this.animationTime );
+        this.$emit('input', this.value);
+        this.$emit('change');
+        this.$emit('beforeNotify', this.message);
+        setTimeout(this.activate, this.animationTime);
       },
       /**
        * Activates component and shows message.
@@ -276,8 +276,8 @@
        */
       activate: function()
       {
-        this.$emit( 'notify', this.message );
-        setTimeout( this.deactivate, this.time );
+        this.$emit('notify', this.message);
+        setTimeout(this.deactivate, this.time);
       },
       /**
        * Deactivates component and triggers hide animation.
@@ -286,7 +286,7 @@
       deactivate: function()
       {
         this.isActive = false;
-        setTimeout( this.next, this.animationTime );
+        setTimeout(this.next, this.animationTime);
       },
       /**
        * Checks if we have another message to notify, notifies or ends.
@@ -294,9 +294,9 @@
        */
       next: function()
       {
-        this.$emit( 'afterNotify', this.message );
+        this.$emit('afterNotify', this.message);
         this.isShowing = false;
-        if ( this.value !== undefined && this.value.length )
+        if (this.value !== undefined && this.value.length)
           this.notify();
       },
     },
