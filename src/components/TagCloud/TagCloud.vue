@@ -1,15 +1,15 @@
 <template>
   <div class="tags tag-cloud-control">
     <label
-      v-for="(option, tag) in options"
+      v-for="option in options"
       :key="option.id"
-      :class="getTagCss(tag)"
+      :class="cssOption( option )"
       :for="name + '-' + option"
-      @click="selectTag(tag)"
+      v-on:click="onChange( isNaN( option ) ? option : parseInt( option ) )"
     >
       <input
         type="checkbox"
-        :id="name + '-' + option"
+        :id="name"
         :name="name"
         :value="option"
       />
@@ -57,10 +57,10 @@
   }
 
   /* Admin Styles */
-  .tag.admin {
+  .tag.admin:not(.active) {
     background-color: #fff;
   }
-  .tag.admin:hover {
+  .tag.admin:not(.active):hover {
     background-color: #e5e5e5;
   }
 </style>
@@ -96,10 +96,10 @@
       /**
        * List of options available.
        * @since 1.0.0
-       * @var {object}|{array}
+       * @var {array}|{object}
        */
       options: {
-        type: [Object],
+        type: [Array],
         required: true,
         default() {
           return [];
@@ -115,40 +115,71 @@
     },
     data() {
       return {
-        /**
-         * Selected tag.
-         * @since 1.0.0
-         * @var {mixed}
-         */
-        selectedTag: this.value,
+        css: {},
+      }
+    },
+    watch: {
+      value() {
+        this.setCss();
       }
     },
     methods: {
+      setCss() {
+        var css = {};
+
+        for ( var option in this.options ) {
+          var isActive = this.value && this.value.find( function( value ) {
+            return option == value;
+          } ) !== undefined;
+
+          css[option] = 'tag' + ( isActive ? ' active' : '' );
+        }
+
+        this.css = css;
+      },
       /**
-       * Returns the list of css classes to assign to a segment tag.
+       * Handles checkbox input value change event.
        * @since 1.0.0
-       * @param {mixed} tag
+       * @param {string} option
+       */
+      onChange( option ) {
+        if ( this.value === undefined || this.value === null ) {
+          this.value = [];
+        }
+
+        var index = this.value.findIndex( function( value ) {
+          return option == value;
+        } );
+
+        if ( index >= 0 ) {
+          this.value.splice( index, 1 );
+        } else {
+          this.value.push( option );
+        }
+
+        this.$emit( 'input', this.value );
+        this.$emit( 'change' );
+      },
+      /**
+       * Returns list of CSS classes to attach to a tag option.
+       * @since 1.0.0
+       * @param {string} option
        * @return {array}
        */
-      getTagCss( tag ) {
+      cssOption( option ) {
         return [
           'tag',
-          { 'active': this.selectedTag === tag, },
-          { 'admin': this.adminStyles, },
+          {
+            'active': this.value && this.value.find( function( value ) {
+              return option == value;
+            } ) !== undefined,
+            'admin': this.adminStyles,
+          }
         ];
       },
-      /**
-       * Selects a tag within the segment and emit events.
-       * @since 1.0.0
-       * @param {mixed} tag
-       */
-      selectTag( tag ) {
-        this.selectedTag = tag;
-        this.$emit('input', this.selectedTag);
-        this.$emit('change', this.selectedTag);
-        this.$emit('option', this.options[this.selectedTag]);
-        this.$emit('click');
-      },
+    },
+    mounted() {
+      this.setCss();
     },
   };
 </script>
