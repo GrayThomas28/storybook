@@ -11,7 +11,7 @@ npm install @bellwethercoffee/roasted-vue
 
 ## Usage
 
-See [documentation](TO DO: ADD LINK).
+See [documentation](https://bellwethercoffee.github.io/roasted-vue/).
 
 ## Development
 
@@ -37,7 +37,11 @@ This component library is built with Storybook. To run Storybook, run command:
 npm run storybook
 ```
 
+To publish changes to the Storybook documentation, run command:
+```
+npm run build-storybook -- -o ./docs
+```
+
 ## License
 
 2021 (c) Bellwether Coffee.
-
