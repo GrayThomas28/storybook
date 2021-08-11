@@ -31,9 +31,9 @@ export default {
     },
     options: {
       description: 'Component options (array or object)',
-      defaultValue: ['Yes', 'No'],
+      defaultValue: {'yes': 'Yes', 'no': 'No'},
       control: {
-        type: 'array',
+        type: 'object',
       },
     },
     value: {

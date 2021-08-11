@@ -1,15 +1,15 @@
 <template>
   <div class="yes-no-input">
     <label
-      v-for="option in options"
+      v-for="(option, key) in options"
       :key="option.id"
       class="radio-option" :for="option"
     >
-      <input v-model="value"
+      <input v-model="selectedYesNo"
         type="radio"
         :id="option"
         :name="name"
-        :value="option"
+        :value="key"
         @change="change"
       />
       <span class="radio-option-label color-primary bold-medium">{{option}}</span>
@@ -49,6 +49,13 @@
     name: 'yes-no',
     props: {
       /**
+       * v-model value.
+       * @since 1.0.0
+       */
+      value: {
+        default: undefined,
+      },
+      /**
        * Input name.
        * @since 1.0.0
        */
@@ -66,15 +73,27 @@
         type: [Object, Array],
         required: true,
         default() {
-          return [];
+          return {'yes': 'Yes', 'no': 'No'};
         }
       },
+    },
+    data() {
+      return {
+        /**
+         * yes or no selected value.
+         * @since 1.0.0
+         * @var {string}
+         */
+        selectedYesNo: this.value,
+      }
+    },
+    watch: {
       /**
-       * v-model value.
+       * Watchs parent changes on v-model.
        * @since 1.0.0
        */
-      value: {
-        default: undefined,
+      value() {
+        this.selectedYesNo = this.value;
       },
     },
     methods: {
@@ -83,7 +102,7 @@
        * @since 1.0.0
        */
       change() {
-        this.$emit( 'input', this.value );
+        this.$emit( 'input', this.selectedYesNo );
         this.$emit( 'change' );
       },
     },
