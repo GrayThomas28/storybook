@@ -6,7 +6,7 @@
       :id="name"
       :name="name"
       :value="val"
-      @change="change"
+      @change="onChange"
     />
     <span class="checkbox-label">
       <slot></slot>
@@ -65,8 +65,9 @@
        * Handles checkbox input value change event.
        * @since 1.0.0
        */
-      change() {
-        this.$emit( 'change', this.checkboxValue );
+      onChange() {
+        this.$emit( 'input', this.checkboxValue );
+        this.$emit( 'change' );
       },
     },
   };

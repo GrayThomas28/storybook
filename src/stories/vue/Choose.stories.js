@@ -62,7 +62,7 @@ export default {
     },
     /**
      * Events
-     * */
+     */
     input: {
       action: 'input',
       description: 'Triggered when an option is selected. Returns the selected option value, auto-bind for v-model.',

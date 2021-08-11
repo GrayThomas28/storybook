@@ -1,0 +1,133 @@
+import RoastProfileList from '../../../components/Roasting/RoastProfileList.vue';
+
+export default {
+  title: 'Vue/Roasting/RoastProfileList',
+  component: RoastProfileList,
+  argTypes: {
+    /**
+     * v-model prop
+     */
+    value: {
+      description: '[v-model] Selected roast profile IDs.',
+      defaultValue: [],
+      control: {
+        type: 'array'
+      },
+    },
+    /**
+     * Props
+     */
+    roastProfiles: {
+      description: 'Roast profiles array.',
+      defaultValue: [
+        {
+          _id: 123,
+          name: 'Medium',
+          bean: {
+            name: 'Cafe 1980',
+          },
+        },
+        {
+          _id: 456,
+          name: 'Expreso',
+          bean: {
+            name: 'Cafe 2020',
+          },
+        }
+      ],
+      control: {
+        type: 'array',
+      },
+    },
+    type: {
+      description: 'Background color type.',
+      defaultValue: 'black',
+      control: {
+        type: 'select',
+        options: [
+          'primary',
+          'secondary',
+          'tertiary',
+          'success',
+          'critical',
+          'black',
+        ],
+      },
+    },
+    ctaType: {
+      description: 'CTA button color type.',
+      defaultValue: 'primary',
+      control: {
+        type: 'select',
+        options: [
+          'primary',
+          'secondary',
+          'tertiary',
+          'success',
+          'critical',
+        ],
+      },
+    },
+    showStartRoast: {
+      description: 'Flag that indicates if the cards should display the "Start roast" cta.',
+      defaultValue: true,
+      control: {
+        type: 'boolean',
+      },
+    },
+    enableSelection: {
+      description: 'Flag that indicates if roast profiles can be selected and binded to v-model.',
+      defaultValue: false,
+      control: {
+        type: 'boolean',
+      },
+    },
+    showSelectionAsHidden: {
+      description: 'Flag that indicates if the selected roast profiles should display as hidden.',
+      defaultValue: true,
+      control: {
+        type: 'boolean',
+      },
+    },
+    /**
+     * Events
+     * */
+    roast: {
+      action: 'roast',
+      description: 'Triggered when the "Start roast" button is clicked.',
+      table: {
+        category: 'Events',
+      }
+    },
+    input: {
+      action: 'input',
+      description: 'Triggered when an enableSelection is true and a roast profile is selected. Returns the selected roast profile IDs, auto-bind for v-model.',
+      table: {
+        category: 'Events',
+      }
+    },
+    change: {
+      action: 'change',
+      description: 'Event triggered when the roast profiles selection has changed.',
+      table: {
+        category: 'Events',
+      }
+    },
+  },
+};
+
+export const Example = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { RoastProfileList },
+  template: `
+    <roast-profile-list v-bind="$props" @roast="roast" @input="input" @change="change"/>
+  `,
+});
+
+export const Import = () => ({
+  template: `
+    <code>
+      <span class="code-pink">import</span> { RoastProfileList } <span class="code-pink">from</span> <span class="code-yellow">".../Roasting"</span>;
+    </code>
+  `,
+});

@@ -1,5 +1,8 @@
 <template>
   <div v-if="isValid" :id="domId" :class="css">
+    <div v-if="isHidden" class="roast-profile-card-hidden-icon flex justify-center align-center">
+      <icon size="xl">hide_source</icon>
+    </div>
     <div class="roast-profile-card-attachment">
       <!-- @todo StoreAttachment -->
     </div>
@@ -12,7 +15,7 @@
           appearance="white"
           :type="ctaType"
           :disabled="isHidden"
-          @click="roast"
+          @click="onRoast"
         >
           Start Roast
         </cta>
@@ -22,6 +25,14 @@
 </template>
 
 <style>
+  .roast-profile-card {
+    position: relative;
+  }
+  .roast-profile-card .roast-profile-card-hidden-icon {
+    position: absolute;
+    width: 100%;
+    height: calc(100%);
+  }
   .roast-profile-card h4,
   .roast-profile-card h6 {
     margin: 0;
@@ -37,6 +48,7 @@
 
 <script>
   import Cta from './../Cta/Cta.vue';
+  import Icon from './../Icon/Icon.vue';
   /**
    * Roast profile card display component.
    * 
@@ -47,6 +59,7 @@
     name: 'roast-profile-card',
     components: {
       Cta,
+      Icon,
     },
     props: {
       /**
@@ -179,7 +192,7 @@
        * Emits roast event.
        * @since 1.0.0
        */
-      roast() {
+      onRoast() {
         this.$emit('roast', this.roastProfile._id);
       },
     },
