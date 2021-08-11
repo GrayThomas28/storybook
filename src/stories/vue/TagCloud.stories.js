@@ -48,7 +48,7 @@ export default {
     name: {
       control: 'text',
       description: 'Input name',
-      defaultValue: undefined,
+      defaultValue: 'tag-cloud-name',
     },
     options: {
       description: 'Tag options (array or object)',
@@ -87,7 +87,7 @@ export const Example = (args, { argTypes }) => ({
       @option="option"
     >
       ${ args.default }
-    </tag>
+    </tag-cloud>
   `,
 });
 
@@ -96,5 +96,18 @@ export const Import = () => ({
     <code>
       <span class="code-pink">import</span> { TagCloud } <span class="code-pink">from</span> <span class="code-yellow">"..."</span>;
     </code>
+  `,
+});
+
+export const AdminStyles = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { TagCloud },
+  template: `
+    <tag-cloud
+      v-bind="$props"
+      adminStyles
+    >
+      ${ args.default }
+    </tag-cloud>
   `,
 });
