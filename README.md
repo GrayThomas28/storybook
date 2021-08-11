@@ -1,30 +1,43 @@
 # Roasted-Vue
+
 Bellwether Coffee shared component library.
 
-## Project setup
+## Install
+
+Install Private GitHub Package using `npm` ([Need help?](https://coderroasters.atlassian.net/wiki/spaces/SEP/pages/1390936069/NPM+-+GitHub+Private+Packages)):
+```
+npm install @bellwethercoffee/roasted-vue
+```
+
+## Usage
+
+See [documentation](TO DO: ADD LINK).
+
+## Development
+
+### Requirements
+
+This package compiles styles using nodeJs. Make sure to install it on your computer for development.
+
+
+Once installed, download the dependencies using the command:
 ```
 npm install
 ```
 
-### Compiles and hot-reloads for development
+Update the dependencies using the command:
 ```
-npm run serve
-```
-
-### Compiles and minifies for production
-```
-npm run build
+npm update
 ```
 
-### Lints and fixes files
-```
-npm run lint
-```
+### Storybook
 
-### Run Storybook
+This component library is built with Storybook. To run Storybook, run command:
 ```
 npm run storybook
 ```
 
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+## License
+
+2021 (c) Bellwether Coffee.
+
