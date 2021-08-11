@@ -1,11 +1,12 @@
 <template>
   <div class="tags tag-cloud-control">
     <label
-      v-for="option in options"
-      :key="option.id"
+      v-for="(label, option, index) in options"
+      :key="index"
       :class="cssOption( option )"
       :for="name + '-' + option"
       v-on:click="onChange( isNaN( option ) ? option : parseInt( option ) )"
+      v-tooltip="typeof label === 'object' ? label.hint : undefined"
     >
       <input
         type="checkbox"
@@ -13,7 +14,10 @@
         :name="name"
         :value="option"
       />
-      <span class="tag-label">{{option}}</span>
+      <span
+        class="tag-label"
+        v-html="typeof label === 'object' ? label.label : label"
+      />
       <slot></slot>
     </label>
   </div>
@@ -99,7 +103,7 @@
        * @var {array}|{object}
        */
       options: {
-        type: [Array],
+        type: [ Array, Object ],
         required: true,
         default() {
           return [];
