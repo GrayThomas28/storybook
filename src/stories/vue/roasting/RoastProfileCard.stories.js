@@ -69,6 +69,20 @@ export default {
         type: 'boolean',
       },
     },
+    attachmentHeight: {
+      description: 'Bean cover image attachment height.',
+      defaultValue: '120px',
+      control: {
+        type: 'text',
+      },
+    },
+    attachmentSize: {
+      description: 'Bean cover attachment resolution size.',
+      defaultValue: '',
+      control: {
+        type: 'text',
+      },
+    },
     /**
      * Events
      * */

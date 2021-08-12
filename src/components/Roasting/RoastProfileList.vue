@@ -19,6 +19,8 @@
         :type="type"
         :cta-type="ctaType"
         :is-hidden="enableSelection && showSelectionAsHidden && isRoastProfileHidden(roastProfile._id)"
+        :attachment-height="attachmentHeight"
+        :attachment-size="attachmentSize"
         @roast="onRoast"
       />
     </div>
@@ -136,6 +138,24 @@
             'critical',
           ].indexOf(value) !== -1;
         },
+      },
+      /**
+       * Cards attachment height.
+       * @since 1.0.0
+       * @var {string}
+       */
+      attachmentHeight: {
+        type: String,
+        default: '120px',
+      },
+      /**
+       * Cards attachment resolution size.
+       * @since 1.0.0
+       * @var {string}
+       */
+      attachmentSize: {
+        type: String,
+        default: undefined,
       },
     },
     data() {

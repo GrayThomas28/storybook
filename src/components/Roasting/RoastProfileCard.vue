@@ -6,7 +6,8 @@
     <div class="roast-profile-card-attachment">
       <store-attachment
         :attachment="beanCover"
-        height="100px"
+        :height="attachmentHeight"
+        :size="attachmentSize"
         class="rounded-top"
       />
     </div>
@@ -134,6 +135,24 @@
             'critical',
           ].indexOf(value) !== -1;
         },
+      },
+      /**
+       * Attachment height.
+       * @since 1.0.0
+       * @var {string}
+       */
+      attachmentHeight: {
+        type: String,
+        default: '120px',
+      },
+      /**
+       * Attachment resolution size.
+       * @since 1.0.0
+       * @var {string}
+       */
+      attachmentSize: {
+        type: String,
+        default: undefined,
       },
     },
     computed: {
