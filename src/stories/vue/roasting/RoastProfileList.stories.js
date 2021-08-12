@@ -23,7 +23,7 @@ export default {
         {
           _id: 123,
           name: 'Medium',
-          bean: {
+          beanData: {
             name: 'Cafe 1980',
             cover: {
               mime: 'image/jpg',
@@ -36,7 +36,7 @@ export default {
         {
           _id: 456,
           name: 'Expreso',
-          bean: {
+          beanData: {
             name: 'Cafe 2020',
             cover: {
               mime: 'image/jpg',

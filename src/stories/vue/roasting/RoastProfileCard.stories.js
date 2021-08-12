@@ -12,7 +12,7 @@ export default {
       defaultValue: {
         _id: 123,
         name: 'Medium',
-        bean: {
+        beanData: {
           name: 'Cafe 1980',
           cover: {
             mime: 'image/jpg',

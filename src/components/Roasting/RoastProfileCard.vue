@@ -180,7 +180,7 @@
        */
       beanName()
       {
-        return this.roastProfile.bean && this.roastProfile.bean.name ? this.roastProfile.bean.name : undefined;
+        return this.roastProfile.beanData && this.roastProfile.beanData.name ? this.roastProfile.beanData.name : undefined;
       },
       /**
        * Returns bean cover attachment.
@@ -190,7 +190,7 @@
        */
       beanCover()
       {
-        return this.roastProfile.bean && this.roastProfile.bean.cover ? this.roastProfile.bean.cover : undefined;
+        return this.roastProfile.beanData && this.roastProfile.beanData.cover ? this.roastProfile.beanData.cover : undefined;
       },
     },
     methods: {
