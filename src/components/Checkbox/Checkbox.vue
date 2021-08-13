@@ -4,6 +4,7 @@
       ref="input"
       type="checkbox"
       :id="name"
+      :class="css"
       :name="name"
       :value="val"
       @change="onChange"
@@ -39,11 +40,32 @@
         required: true,
       },
       /**
+       * Flag that indicates if the checkbox size should be small or not.
+       * @since 1.0.0
+       * @var {bool}
+       */
+      small: {
+        type: Boolean,
+        default: false,
+      },
+      /**
        * Checkbox value.
        * @since 1.0.0
        */
       val: {
         default: 'yes',
+      },
+    },
+    computed: {
+      /**
+       * Returns list of CSS classes to apply to main element.
+       * @since 1.0.0
+       * @return {array}
+       */
+      css() {
+        return [ {
+          'input-small': this.small,
+        }, ];
       },
     },
     data() {

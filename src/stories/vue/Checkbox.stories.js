@@ -14,12 +14,24 @@ export default {
         category: 'Events',
       },
     },
+    input: {
+      action: 'input',
+      table: {
+        disable: true,
+      },
+    },
     /**
      * Props
      * */
     name: {
       control: 'text',
       description: 'Input Name',
+    },
+    small: {
+      defaultValue: false,
+      control: {
+        type: 'boolean',
+      },
     },
     val: {
       control: 'text',
@@ -56,5 +68,15 @@ export const Import = () => ({
     <code>
       <span class="code-pink">import</span> { Checkbox } <span class="code-pink">from</span> <span class="code-yellow">"..."</span>;
     </code>
+  `,
+});
+
+export const CheckboxSmall = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { Checkbox },
+  template: `
+    <checkbox small>
+      Label
+    </checkbox>
   `,
 });
