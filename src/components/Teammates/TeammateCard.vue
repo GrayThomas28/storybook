@@ -1,6 +1,6 @@
 <template>
   <div :class="css" @click="onClick">
-    <div class="col-2 col-sm-1">
+    <div class="col-2 col-sm-1 flex justify-center">
       <div :class="initialsCss">{{initials}}</div>
     </div>
     <div class="col-10 col-sm-11">
@@ -19,11 +19,12 @@
 <style>
   .teammate-card-component {
     cursor: pointer;
-    padding: 5px 0;
+    padding: 15px 0;
   }
   .teammate-card-component .teammate-card-initials {
     width: 45px;
     height: 45px;
+    font-size: 20px;
   }
   .teammate-card-component .teammate-card-info {
     height: calc(100%);

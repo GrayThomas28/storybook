@@ -1,0 +1,220 @@
+<template>
+  <div class="teammate-list-component teammate-list">
+    <div :class="headerCss">
+      <div class="col-2 col-sm-1">
+        <div class="teammate-list-count flex justify-center"><strong>{{teammateCount}}</strong></div>
+      </div>
+      <div class="col-10 col-sm-11">
+        <strong>Teammates</strong>
+      </div>
+    </div>
+    <teammate-card
+      v-for="(teammate, index) in teammates"
+      :teammate="teammate"
+      :type="type"
+      :text-type="textType"
+      :initials-type="getInitiaslType()"
+      initials-text-type="white"
+      :show-id="showId"
+      :show-email="showEmail"
+      :show-roles="showRoles"
+      @click="onClick"
+    />
+  </div>
+</template>
+
+<style>
+  .teammate-list-component .teammate-list-header {
+    padding: 20px 0;
+  }
+</style>
+
+<script>
+  import TeammateCard from './TeammateCard';
+  /**
+   * Teammate list display component.
+   * 
+   * @author Bellwether Coffee <https://www.bellwethercoffee.com/>
+   * @version 1.0.0
+   */
+  export default {
+    name: 'teammate-list',
+    components: {
+      TeammateCard,
+    },
+    props: {
+      /**
+       * Array of teammate model object.
+       * @since 1.0.0
+       * @var {array}
+       */
+      teammates: {
+        type: Array,
+        default() {
+          return [];
+        },
+      },
+      /**
+       * Component color type.
+       * @since 1.0.0
+       * @var {string}
+       */
+      type: {
+        type: String,
+        default: 'white',
+        validator: function (value) {
+          return [
+            'input',
+            'primary',
+            'secondary',
+            'tertiary',
+            'success',
+            'critical',
+            'black',
+            'white',
+          ].indexOf(value) !== -1;
+        },
+      },
+      /**
+       * Text color type.
+       * @since 1.0.0
+       * @var {string}
+       */
+      textType: {
+        type: String,
+        default: 'default',
+        validator: function (value) {
+          return [
+            'default',
+            'primary',
+            'secondary',
+            'tertiary',
+            'success',
+            'critical',
+            'black',
+            'white',
+          ].indexOf(value) !== -1;
+        },
+      },
+      /**
+       * List of initials background color type.
+       * @since 1.0.0
+       * @var {string}
+       */
+      initialsTypes: {
+        type: Array,
+        default(){
+          return [
+            'tertiary',
+            'secondary',
+            'success'
+          ];
+        },
+      },
+      /**
+       * Flag that indicates if id should be visible.
+       * @since 1.0.0
+       * @var {bool}
+       */
+      showId: {
+        type: Boolean,
+        default: false,
+      },
+      /**
+       * Flag that indicates if email should be visible.
+       * @since 1.0.0
+       * @var {bool}
+       */
+      showEmail: {
+        type: Boolean,
+        default: false,
+      },
+      /**
+       * Flag that indicates if roles should be visible.
+       * @since 1.0.0
+       * @var {bool}
+       */
+      showRoles: {
+        type: Boolean,
+        default: false,
+      },
+    },
+    data() {
+      return {
+        /**
+         * Initial type index.
+         * @since 1.0.0
+         * @var {int}
+         */
+        initialsTypeIndex: 0,
+      };
+    },
+    computed:
+    {
+      /**
+       * Returns teammates count.
+       * @since 1.0.0
+       * 
+       * @return {number}
+       */
+      teammateCount() {
+        return this.teammates.length;
+      },
+      /**
+       * Returns list of CSS classes to apply to header.
+       * @since 1.0.0
+       * 
+       * @return {array}
+       */
+      headerCss() {
+        return [
+          'teammate-list-header border-soft border-bottom row',
+          'bg-' + this.type,
+          'color-' + this.textType,
+        ];
+      },
+    },
+    watch: {
+      /**
+       * Reset initials type index on teammates changes.
+       * @since 1.0.0
+       */
+      teammates() {
+        this.initialsTypeIndex = 0;
+      },
+    },
+    methods: {
+      /**
+       * Returns initials type based on passed index.
+       * @since 1.0.0
+       * 
+       * @param {number} index
+       * 
+       * @return {string}
+       */
+      getInitiaslType() {
+        var type = 'tertiary';
+        if (this.initialsTypes.length === 0) {
+          type = 'tertiary';
+        } else if (this.initialsTypeIndex < this.initialsTypes.length) {
+          type = this.initialsTypes[this.initialsTypeIndex];
+          this.initialsTypeIndex ++;
+        } else {
+          type = this.initialsTypes[0];
+          this.initialsTypeIndex = 1;
+        }
+        return type;
+      },
+      /**
+       * Listens to click event an emits teammate id.
+       * @since 1.0.0
+       * 
+       * @param {number} teammateId
+       */
+      onClick(teammateId) {
+        this.$emit('click', teammateId);
+        this.$emit('select', teammateId);
+      },
+    },
+  }
+</script>  
