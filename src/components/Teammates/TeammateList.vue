@@ -13,7 +13,7 @@
       :teammate="teammate"
       :type="type"
       :text-type="textType"
-      :initials-type="getInitiaslType()"
+      :initials-type="getInitiaslType(index)"
       initials-text-type="white"
       :show-id="showId"
       :show-email="showEmail"
@@ -97,7 +97,7 @@
         },
       },
       /**
-       * List of initials background color type.
+       * List of initials background color type. Up to 3.
        * @since 1.0.0
        * @var {string}
        */
@@ -109,6 +109,9 @@
             'secondary',
             'success'
           ];
+        },
+        validator: function (value) {
+          return value.length <= 3;
         },
       },
       /**
@@ -192,18 +195,16 @@
        * 
        * @return {string}
        */
-      getInitiaslType() {
-        var type = 'tertiary';
-        if (this.initialsTypes.length === 0) {
-          type = 'tertiary';
-        } else if (this.initialsTypeIndex < this.initialsTypes.length) {
-          type = this.initialsTypes[this.initialsTypeIndex];
-          this.initialsTypeIndex ++;
-        } else {
-          type = this.initialsTypes[0];
-          this.initialsTypeIndex = 1;
-        }
-        return type;
+      getInitiaslType(index) {
+        index++;
+        if (this.initialsTypes.length === 3 && index % 3 === 0 ) {
+          return this.initialsTypes[2];
+        } else if (this.initialsTypes.length >= 2 && index % 2 === 0 ) {
+          return this.initialsTypes[1];
+        } else if (this.initialsTypes.length >= 1 ) {
+          return this.initialsTypes[0];
+        } 
+        return 'tertiary';
       },
       /**
        * Listens to click event an emits teammate id.
