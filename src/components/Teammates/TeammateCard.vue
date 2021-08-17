@@ -1,9 +1,9 @@
 <template>
   <div :class="css" @click="onClick">
-    <div class="col-2 col-sm-1 flex justify-center">
+    <div class="col-3 col-sm-1 flex justify-center">
       <div :class="initialsCss">{{initials}}</div>
     </div>
-    <div class="col-10 col-sm-11">
+    <div class="col-9 col-sm-11">
       <div :class="infoCss">
         <div>
           <strong>{{teammate.fullname}}</strong>

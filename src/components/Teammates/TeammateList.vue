@@ -1,10 +1,10 @@
 <template>
   <div class="teammate-list-component teammate-list">
     <div :class="headerCss">
-      <div class="col-2 col-sm-1">
+      <div class="col-3 col-sm-1">
         <div class="teammate-list-count flex justify-center"><strong>{{teammateCount}}</strong></div>
       </div>
-      <div class="col-10 col-sm-11">
+      <div class="col-9 col-sm-11">
         <strong>Teammates</strong>
       </div>
     </div>
