@@ -109,12 +109,17 @@
         default: 'black',
         validator: function (value) {
           return [
+            'black',
+            'blue',
+            'critical',
+            'dark-grey',
+            'grey',
             'primary',
             'secondary',
-            'tertiary',
             'success',
-            'critical',
-            'black',
+            'tertiary',
+            'true-black',
+            'white',
           ].indexOf(value) !== -1;
         },
       },
