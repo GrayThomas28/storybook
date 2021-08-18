@@ -75,7 +75,8 @@
             'round',
             'no-radius',
             'circle',
-            'square'
+            'square',
+            'border-thick',
           ].indexOf(value) !== -1;
         },
       },

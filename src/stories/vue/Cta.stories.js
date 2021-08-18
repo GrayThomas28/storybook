@@ -49,7 +49,14 @@ export default {
     variant: {
       control: {
         type: 'select',
-        options: ['default', 'round', 'no-radius', 'circle', 'square'],
+        options: [
+          'default',
+          'round',
+          'no-radius',
+          'circle',
+          'square',
+          'border-thick',
+        ],
       },
     },
     disabled: {
@@ -126,17 +133,24 @@ export const Variant = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { Cta },
   template: `
-    <div class="flex align-start justify-space-around">
-      <cta>default</cta>
-      <cta variant="round">round</cta>
-      <cta variant="no-radius">no-radius</cta>
-      <div>
-        <cta variant="circle">+</cta>
-        <small>circle</small>
+    <div>
+      <div class="flex align-start justify-space-around">
+        <cta>default</cta>
+        <cta variant="round">round</cta>
+        <cta variant="no-radius">no-radius</cta>
       </div>
-      <div>
-        <cta variant="square">+</cta>
-        <small>square</small>
+      <br />
+      <br />
+      <div class="flex align-start justify-space-around">
+        <div>
+          <cta variant="circle">+</cta>
+          <small>circle</small>
+        </div>
+        <div>
+          <cta variant="square">+</cta>
+          <small>square</small>
+        </div>
+        <cta appearance="outline" variant="border-thick">border-thick</cta>
       </div>
     </div>
   `,
