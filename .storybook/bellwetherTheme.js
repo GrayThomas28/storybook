@@ -6,7 +6,7 @@ export default create({
   base: 'light',
 
   colorPrimary: mainTheme.textColor.primary,
-  colorSecondary: mainTheme.textColor.primary,
+  colorSecondary: mainTheme.textColor.white,
 
   // UI
   appBg: mainTheme.backgroundColor.light,
@@ -25,7 +25,7 @@ export default create({
   // Toolbar default and active colors
   barTextColor: mainTheme.textColor.onDark,
   barSelectedColor: mainTheme.textColor.onDark,
-  barBg: mainTheme.backgroundColor.primary,
+  barBg: mainTheme.backgroundColor.trueBlack,
 
   // Form colors
   inputBg: mainTheme.backgroundColor.input,
