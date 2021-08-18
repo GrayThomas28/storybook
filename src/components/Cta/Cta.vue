@@ -49,11 +49,17 @@
         default: 'primary',
         validator: function (value) {
           return [
+            'black',
+            'blue',
+            'critical',
+            'dark-grey',
+            'grey',
+            'plain',
             'primary',
             'secondary',
-            'tertiary',
             'success',
-            'critical'
+            'tertiary',
+            'true-black',
           ].indexOf(value) !== -1;
         },
       },
@@ -65,7 +71,12 @@
       variant: {
         type: String,
         validator: function (value) {
-          return ['round', 'circle', 'square'].indexOf(value) !== -1;
+          return [
+            'round',
+            'no-radius',
+            'circle',
+            'square'
+          ].indexOf(value) !== -1;
         },
       },
       /**

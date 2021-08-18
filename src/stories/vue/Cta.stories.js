@@ -31,13 +31,25 @@ export default {
     type: {
       control: {
         type: 'select',
-        options: ['primary', 'secondary', 'tertiary', 'success', 'critical'],
+        options: [
+          'black',
+          'blue',
+          'critical',
+          'dark-grey',
+          'grey',
+          'plain',
+          'primary',
+          'secondary',
+          'success',
+          'tertiary',
+          'true-black',
+        ],
       },
     },
     variant: {
       control: {
         type: 'select',
-        options: ['default', 'round', 'circle', 'square'],
+        options: ['default', 'round', 'no-radius', 'circle', 'square'],
       },
     },
     disabled: {
@@ -76,12 +88,23 @@ export const Type = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { Cta },
   template: `
-    <div class="flex justify-space-around">
-      <cta>primary (default)</cta>
-      <cta type="secondary">secondary</cta>
-      <cta type="tertiary">tertiary</cta>
-      <cta type="success">success</cta>
-      <cta type="critical">critical</cta>
+    <div>
+      <div class="flex flex-wrap justify-space-around">
+        <cta type="black">black</cta>
+        <cta type="blue">blue</cta>
+        <cta type="critical">critical</cta>
+        <cta type="dark-grey">dark-grey</cta>
+        <cta type="grey">grey</cta>
+        <cta type="plain">plain</cta>
+      </div>
+      <br />
+      <div class="flex flex-wrap justify-space-around">
+        <cta>primary (default)</cta>
+        <cta type="secondary">secondary</cta>
+        <cta type="success">success</cta>
+        <cta type="tertiary">tertiary</cta>
+        <cta type="true-black">true-black</cta>
+      </div>
     </div>
   `,
 });
@@ -106,6 +129,7 @@ export const Variant = (args, { argTypes }) => ({
     <div class="flex align-start justify-space-around">
       <cta>default</cta>
       <cta variant="round">round</cta>
+      <cta variant="no-radius">no-radius</cta>
       <div>
         <cta variant="circle">+</cta>
         <small>circle</small>
