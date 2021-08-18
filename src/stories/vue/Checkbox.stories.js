@@ -27,10 +27,14 @@ export default {
       control: 'text',
       description: 'Input Name',
     },
-    small: {
-      defaultValue: false,
+    size: {
       control: {
-        type: 'boolean',
+        type: 'select',
+        defaultValue: 'default',
+        options: [
+          'default',
+          'small',
+        ],
       },
     },
     val: {
@@ -75,7 +79,7 @@ export const CheckboxSmall = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { Checkbox },
   template: `
-    <checkbox small>
+    <checkbox size="small">
       Label
     </checkbox>
   `,
