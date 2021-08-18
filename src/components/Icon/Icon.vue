@@ -21,14 +21,19 @@
        */
       color: {
         type: String,
-        default: 'default',
+        default: 'black',
         validator: function (value) {
           return [
+            'black',
+            'blue',
             'critical',
-            'default',
+            'dark-grey',
             'grey',
             'primary',
+            'secondary',
+            'success',
             'tertiary',
+            'true-black',
             'white',
           ].indexOf(value) !== -1;
         },
@@ -56,7 +61,7 @@
       classes() {
         return [
           'material-icons-outlined',
-          'icon-' + this.color,
+          'color-' + this.color,
           'icon-' + this.size,
         ];
       },
