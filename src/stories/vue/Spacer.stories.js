@@ -17,7 +17,20 @@ export default {
       defaultValue: 'none',
       control: {
         type: 'select',
-        options: ['none', 'default', 'primary', 'secondary', 'tertiary', 'success', 'critical', 'black'],
+        options: [
+          'black',
+          'blue',
+          'critical',
+          'dark-grey',
+          'default',
+          'grey',
+          'none',
+          'primary',
+          'secondary',
+          'success',
+          'tertiary',
+          'true-black',
+        ],
       },
     },
     /**
