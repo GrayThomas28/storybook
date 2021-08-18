@@ -1,8 +1,5 @@
 <template>
-  <button
-    :class="classes"
-    @click="scrollToTop()"
-  >
+  <button :class="classes" @click="scrollToTop()">
     <icon class="icon-small">arrow_upward</icon>
     <span class="btn-text">
       <slot>Back to top</slot>

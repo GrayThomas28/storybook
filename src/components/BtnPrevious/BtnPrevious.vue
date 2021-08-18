@@ -1,8 +1,5 @@
 <template>
-  <a
-    class="btn-primary btn-white btn-previous"
-    @click="goToPreviousPage()"
-  >
+  <a :class="classes" @click="goToPreviousPage()">
     <icon class="icon-small">arrow_back</icon>
     <span class="btn-text">
       <slot>Previous</slot>
@@ -32,6 +29,45 @@
     name: 'btn-previous',
     components: {
       Icon,
+    },
+    props: {
+      /**
+       * CTA type.
+       * @since 1.0.0
+       * @var {string}
+       */
+      type: {
+        type: String,
+        default: 'primary',
+        validator: function (value) {
+          return [
+            'black',
+            'blue',
+            'critical',
+            'dark-grey',
+            'grey',
+            'plain',
+            'primary',
+            'secondary',
+            'success',
+            'tertiary',
+            'true-black',
+          ].indexOf(value) !== -1;
+        },
+      },
+    },
+    computed: {
+      /**
+       * Returns css classes.
+       * @since 1.0.0
+       * @return {array}
+       */
+      classes() {
+        return [
+          'btn-white btn-previous',
+          'btn-' + this.type,
+        ];
+      },
     },
     methods: {
       /**
