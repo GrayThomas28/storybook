@@ -3,7 +3,7 @@
     <p class="confirm-question"><slot></slot></p>
     <div class="ctas">
       <cta type="critical" @click="cancel">{{cancelLabel}}</cta>
-      <cta type="primary" @click="confirm">{{confirmLabel}}</cta>
+      <cta :type="confirmType" @click="confirm">{{confirmLabel}}</cta>
     </div>
   </div>
 </template>
@@ -82,6 +82,30 @@
       confirmLabel: {
         type: String,
         default: 'Ok',
+      },
+      /**
+       * Confirm CTA type.
+       * @since 1.0.0
+       * @var {string}
+       */
+      confirmType: {
+        type: String,
+        default: 'primary',
+        validator: function (value) {
+          return [
+            'black',
+            'blue',
+            'critical',
+            'dark-grey',
+            'grey',
+            'plain',
+            'primary',
+            'secondary',
+            'success',
+            'tertiary',
+            'true-black',
+          ].indexOf(value) !== -1;
+        },
       },
       /**
        * v-model flag that indicates if confirmation should be visible or not.
