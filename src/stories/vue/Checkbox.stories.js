@@ -37,6 +37,24 @@ export default {
         ],
       },
     },
+    type: {
+      control: {
+        type: 'select',
+        options: [
+          'black',
+          'blue',
+          'critical',
+          'dark-grey',
+          'grey',
+          'primary',
+          'secondary',
+          'success',
+          'tertiary',
+          'true-black',
+          'white',
+        ],
+      },
+    },
     val: {
       control: 'text',
       description: 'Input Value',
@@ -72,6 +90,31 @@ export const Import = () => ({
     <code>
       <span class="code-pink">import</span> { Checkbox } <span class="code-pink">from</span> <span class="code-yellow">"..."</span>;
     </code>
+  `,
+});
+
+export const CheckboxType = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { Checkbox },
+  template: `
+    <div>
+      <div class="flex flex-wrap justify-space-between">
+        <checkbox type="black">black</checkbox>
+        <checkbox type="blue">blue</checkbox>
+        <checkbox type="critical">critical</checkbox>
+        <checkbox type="dark-grey">dark-grey</checkbox>
+        <checkbox type="grey">grey</checkbox>
+        <checkbox type="primary">primary</checkbox>
+      </div>
+      <br />
+      <div class="flex flex-wrap justify-space-between">
+        <checkbox type="secondary">secondary</checkbox>
+        <checkbox type="success">success</checkbox>
+        <checkbox type="tertiary">tertiary</checkbox>
+        <checkbox type="true-black">true-black</checkbox>
+        <checkbox type="white">white</checkbox>
+      </div>
+    </div>
   `,
 });
 

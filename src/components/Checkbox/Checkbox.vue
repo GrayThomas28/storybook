@@ -55,6 +55,30 @@
         },
       },
       /**
+       * Checkbox type.
+       * @since 1.0.0
+       * @var {string}
+       */
+      type: {
+        type: String,
+        default: 'primary',
+        validator: function (value) {
+          return [
+            'black',
+            'blue',
+            'critical',
+            'dark-grey',
+            'grey',
+            'primary',
+            'secondary',
+            'success',
+            'tertiary',
+            'true-black',
+            'white',
+          ].indexOf(value) !== -1;
+        },
+      },
+      /**
        * Checkbox value.
        * @since 1.0.0
        */
@@ -71,6 +95,7 @@
       css() {
         return [ {
           'input-small': this.size === 'small',
+          [`input-${this.type}`]: true,
         }, ];
       },
     },
