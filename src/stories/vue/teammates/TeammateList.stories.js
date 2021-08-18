@@ -57,14 +57,19 @@ export default {
       control: {
         type: 'select',
         options: [
-          'white',
           'input',
+          'soft',
           'primary',
           'secondary',
           'tertiary',
           'success',
           'critical',
           'black',
+          'white',
+          'grey',
+          'blue',
+          'dark-grey',
+          'true-black',
         ],
       },
     },
@@ -82,6 +87,10 @@ export default {
           'critical',
           'black',
           'white',
+          'grey',
+          'blue',
+          'dark-grey',
+          'true-black',
         ],
       },
     },
@@ -90,10 +99,33 @@ export default {
       defaultValue: [
         'tertiary',
         'secondary',
-        'success'
+        'blue'
       ],
       control: {
         type: 'array',
+      },
+    },
+    countType: {
+      description: 'Teammates count background color type.',
+      defaultValue: 'soft',
+      control: {
+        type: 'select',
+        options: [
+          'default',
+          'input',
+          'soft',
+          'primary',
+          'secondary',
+          'tertiary',
+          'success',
+          'critical',
+          'black',
+          'white',
+          'grey',
+          'blue',
+          'dark-grey',
+          'true-black',
+        ],
       },
     },
     showId: {

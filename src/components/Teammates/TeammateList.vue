@@ -2,9 +2,13 @@
   <div class="teammate-list-component teammate-list">
     <div :class="headerCss">
       <div class="col-3 col-sm-1">
-        <div class="teammate-list-count flex justify-center"><strong>{{teammateCount}}</strong></div>
+        <div class="teammate-list-count-wrapper flex justify-center">
+          <div :class="'teammate-list-count inline-flex align-center justify-center rounded-circle bg-' + countType">
+            <strong>{{teammateCount}}</strong>
+          </div>
+        </div>
       </div>
-      <div class="col-9 col-sm-11">
+      <div class="col-9 col-sm-11 flex align-center">
         <strong>Teammates</strong>
       </div>
     </div>
@@ -25,7 +29,11 @@
 
 <style>
   .teammate-list-component .teammate-list-header {
-    padding: 20px 0;
+    padding: 10px 0;
+  }
+  .teammate-list-component .teammate-list-count {
+    width: 45px;
+    height: 45px;
   }
 </style>
 
@@ -65,6 +73,7 @@
         validator: function (value) {
           return [
             'input',
+            'soft',
             'primary',
             'secondary',
             'tertiary',
@@ -72,6 +81,10 @@
             'critical',
             'black',
             'white',
+            'grey',
+            'blue',
+            'dark-grey',
+            'true-black',
           ].indexOf(value) !== -1;
         },
       },
@@ -93,6 +106,10 @@
             'critical',
             'black',
             'white',
+            'grey',
+            'blue',
+            'dark-grey',
+            'true-black',
           ].indexOf(value) !== -1;
         },
       },
@@ -107,11 +124,38 @@
           return [
             'tertiary',
             'secondary',
-            'success'
+            'blue',
           ];
         },
         validator: function (value) {
           return value.length <= 3;
+        },
+      },
+      /**
+       * List of initials background color type. Up to 3.
+       * @since 1.0.0
+       * @var {string}
+       */
+      countType: {
+        type: String,
+        default: 'soft',
+        validator: function (value) {
+          return [
+            'default',
+            'input',
+            'soft',
+            'primary',
+            'secondary',
+            'tertiary',
+            'success',
+            'critical',
+            'black',
+            'white',
+            'grey',
+            'blue',
+            'dark-grey',
+            'true-black',
+          ].indexOf(value) !== -1;
         },
       },
       /**

@@ -64,6 +64,7 @@
         validator: function (value) {
           return [
             'input',
+            'soft',
             'primary',
             'secondary',
             'tertiary',
@@ -71,6 +72,10 @@
             'critical',
             'black',
             'white',
+            'grey',
+            'blue',
+            'dark-grey',
+            'true-black',
           ].indexOf(value) !== -1;
         },
       },
@@ -92,6 +97,10 @@
             'critical',
             'black',
             'white',
+            'grey',
+            'blue',
+            'dark-grey',
+            'true-black',
           ].indexOf(value) !== -1;
         },
       },
@@ -105,6 +114,8 @@
         default: 'tertiary',
         validator: function (value) {
           return [
+            'input',
+            'soft',
             'primary',
             'secondary',
             'tertiary',
@@ -112,6 +123,10 @@
             'critical',
             'black',
             'white',
+            'grey',
+            'blue',
+            'dark-grey',
+            'true-black',
           ].indexOf(value) !== -1;
         },
       },
@@ -125,6 +140,7 @@
         default: 'white',
         validator: function (value) {
           return [
+            'default',
             'primary',
             'secondary',
             'tertiary',
@@ -132,6 +148,10 @@
             'critical',
             'black',
             'white',
+            'grey',
+            'blue',
+            'dark-grey',
+            'true-black',
           ].indexOf(value) !== -1;
         },
       },
