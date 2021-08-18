@@ -23,10 +23,16 @@
         default: 'default',
         validator: function (value) {
           return [
+            'blue',
             'critical',
+            'dark-grey',
             'default',
+            'grey',
+            'input',
             'primary',
             'secondary',
+            'tertiary',
+            'true-black',
           ].indexOf(value) !== -1;
         },
       },
