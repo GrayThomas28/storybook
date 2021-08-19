@@ -113,12 +113,17 @@
         default: 'black',
         validator: function (value) {
           return [
+            'black',
+            'blue',
+            'critical',
+            'dark-grey',
+            'grey',
             'primary',
             'secondary',
-            'tertiary',
             'success',
-            'critical',
-            'black',
+            'tertiary',
+            'true-black',
+            'white',
           ].indexOf(value) !== -1;
         },
       },
@@ -129,14 +134,20 @@
        */
       ctaType: {
         type: String,
-        default: 'primary',
+        default: 'plain',
         validator: function (value) {
           return [
+            'black',
+            'blue',
+            'critical',
+            'dark-grey',
+            'grey',
+            'plain',
             'primary',
             'secondary',
-            'tertiary',
             'success',
-            'critical',
+            'tertiary',
+            'true-black',
           ].indexOf(value) !== -1;
         },
       },
