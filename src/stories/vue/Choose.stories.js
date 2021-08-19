@@ -41,7 +41,19 @@ export default {
       defaultValue: 'primary',
       control: {
         type: 'select',
-        options: ['primary', 'secondary', 'tertiary', 'success', 'critical', 'black'],
+        options: [
+          'black',
+          'blue',
+          'critical',
+          'dark-grey',
+          'grey',
+          'primary',
+          'secondary',
+          'success',
+          'tertiary',
+          'true-black',
+          'white',
+        ],
       },
     },
     textType: {
@@ -49,7 +61,19 @@ export default {
       defaultValue: 'default',
       control: {
         type: 'select',
-        options: ['default', 'primary', 'secondary', 'tertiary', 'success', 'critical'],
+        options: [
+          'blue',
+          'critical',
+          'dark-grey',
+          'default',
+          'grey',
+          'primary',
+          'secondary',
+          'success',
+          'tertiary',
+          'true-black',
+          'white',
+        ],
       },
     },
     bgType: {
@@ -57,7 +81,20 @@ export default {
       defaultValue: 'input',
       control: {
         type: 'select',
-        options: ['input', 'default'],
+        options: [
+          'black',
+          'blue',
+          'critical',
+          'dark-grey',
+          'default',
+          'grey',
+          'input',
+          'primary',
+          'secondary',
+          'success',
+          'tertiary',
+          'true-black',
+        ],
       },
     },
     /**
@@ -85,6 +122,14 @@ export const Example = (args, { argTypes }) => ({
   components: { Choose },
   template: `
     <choose v-bind="$props" @input="input" @change="change"/>
+  `,
+});
+
+export const Import = () => ({
+  template: `
+    <code>
+      <span class="code-pink">import</span> { Choose } <span class="code-pink">from</span> <span class="code-yellow">"..."</span>;
+    </code>
   `,
 });
 
@@ -119,13 +164,5 @@ export const ExampleWithHtmlContent = (args, { argTypes }) => ({
     <choose name="choose-with-html" :options="[
       {type: 'html', html: 'html', value: 'html'},
     ]" @input="input" @change="change"/>
-  `,
-});
-
-export const Import = () => ({
-  template: `
-    <code>
-      <span class="code-pink">import</span> { Choose } <span class="code-pink">from</span> <span class="code-yellow">"..."</span>;
-    </code>
   `,
 });
