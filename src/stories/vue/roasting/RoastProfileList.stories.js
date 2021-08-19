@@ -80,6 +80,24 @@ export default {
         ],
       },
     },
+    checkboxType: {
+      control: {
+        type: 'select',
+        options: [
+          'black',
+          'blue',
+          'critical',
+          'dark-grey',
+          'grey',
+          'primary',
+          'secondary',
+          'success',
+          'tertiary',
+          'true-black',
+          'white',
+        ],
+      },
+    },
     showStartRoast: {
       description: 'Flag that indicates if the cards should display the "Start roast" cta.',
       defaultValue: true,

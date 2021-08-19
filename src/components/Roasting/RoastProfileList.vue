@@ -12,6 +12,7 @@
         name="roast-profile-list"
         :val="roastProfile._id"
         @change="onChange"
+        :type="checkboxType"
       />
       <roast-profile-card
         :roast-profile="roastProfile"
@@ -136,6 +137,30 @@
             'tertiary',
             'success',
             'critical',
+          ].indexOf(value) !== -1;
+        },
+      },
+      /**
+       * Checkbox type.
+       * @since 1.0.0
+       * @var {string}
+       */
+      checkboxType: {
+        type: String,
+        default: 'primary',
+        validator: function (value) {
+          return [
+            'black',
+            'blue',
+            'critical',
+            'dark-grey',
+            'grey',
+            'primary',
+            'secondary',
+            'success',
+            'tertiary',
+            'true-black',
+            'white',
           ].indexOf(value) !== -1;
         },
       },
