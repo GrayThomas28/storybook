@@ -46,17 +46,42 @@ export default {
         ],
       },
     },
+    ctaAppearance: {
+      control: {
+        type: 'select',
+        options: ['default', 'light', 'white', 'outline'],
+      },
+    },
     ctaType: {
       description: 'CTA button color type.',
-      defaultValue: 'primary',
+      defaultValue: 'plain',
       control: {
         type: 'select',
         options: [
+          'black',
+          'blue',
+          'critical',
+          'dark-grey',
+          'grey',
+          'plain',
           'primary',
           'secondary',
-          'tertiary',
           'success',
-          'critical',
+          'tertiary',
+          'true-black',
+        ],
+      },
+    },
+    ctaVariant: {
+      control: {
+        type: 'select',
+        options: [
+          'default',
+          'round',
+          'no-radius',
+          'circle',
+          'square',
+          'border-thick',
         ],
       },
     },
