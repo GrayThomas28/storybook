@@ -17,8 +17,9 @@
       <div class="roast-profile-card-actions flex justify-end">
         <cta
           v-if="showStartRoast"
-          appearance="white"
+          :appearance="ctaAppearance"
           :type="ctaType"
+          :variant="ctaVariant"
           :disabled="isHidden"
           @click="onRoast"
         >
@@ -109,12 +110,33 @@
         default: 'black',
         validator: function (value) {
           return [
+            'black',
+            'blue',
+            'critical',
+            'dark-grey',
+            'grey',
             'primary',
             'secondary',
-            'tertiary',
             'success',
-            'critical',
-            'black',
+            'tertiary',
+            'true-black',
+            'white',
+          ].indexOf(value) !== -1;
+        },
+      },
+      /**
+       * CTA appearance style.
+       * @since 1.0.0
+       * @var {string}
+       */
+      ctaAppearance: {
+        type: String,
+        default: 'white',
+        validator: function (value) {
+          return [
+            'light',
+            'white',
+            'outline'
           ].indexOf(value) !== -1;
         },
       },
@@ -125,14 +147,39 @@
        */
       ctaType: {
         type: String,
-        default: 'primary',
+        default: 'plain',
         validator: function (value) {
           return [
+            'black',
+            'blue',
+            'critical',
+            'dark-grey',
+            'grey',
+            'plain',
             'primary',
             'secondary',
-            'tertiary',
             'success',
-            'critical',
+            'tertiary',
+            'true-black',
+          ].indexOf(value) !== -1;
+        },
+      },
+      /**
+       * CTA variation style.
+       * @since 1.0.0
+       * @var {string}
+       */
+      ctaVariant: {
+        type: String,
+        default: 'default',
+        validator: function (value) {
+          return [
+            'default',
+            'round',
+            'no-radius',
+            'circle',
+            'square',
+            'border-thick',
           ].indexOf(value) !== -1;
         },
       },

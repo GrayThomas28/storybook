@@ -40,6 +40,24 @@ export default {
       description: 'Label for confirm button',
       defaultValue: 'Ok',
     },
+    confirmType: {
+      control: {
+        type: 'select',
+        options: [
+          'black',
+          'blue',
+          'critical',
+          'dark-grey',
+          'grey',
+          'plain',
+          'primary',
+          'secondary',
+          'success',
+          'tertiary',
+          'true-black',
+        ],
+      },
+    },
     value: { 
       control: {
         type: 'boolean',

@@ -82,6 +82,7 @@ export const mainTheme = {
     secondary: colors.red.r1,
     success: colors.green.g1,
     tertiary: colors.yellow,
+    trueBlack: colors.black,
     white: colors.white,
   },
 

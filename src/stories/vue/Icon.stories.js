@@ -11,11 +11,16 @@ export default {
       control: {
         type: 'select',
         options: [
+          'black',
+          'blue',
           'critical',
-          'default',
+          'dark-grey',
           'grey',
           'primary',
+          'secondary',
+          'success',
           'tertiary',
+          'true-black',
           'white',
         ],
       },
@@ -454,12 +459,20 @@ export const Color = (args, { argTypes }) => ({
   template: `
     <ul class="preview-list">
       <li>
-        <p><small>default</small></p>
+        <p><small>color="black" (default)</small></p>
         <icon>local_cafe</icon>
+      </li>
+      <li>
+        <p><small>color="blue"</small></p>
+        <icon color="blue">local_cafe</icon>
       </li>
       <li>
         <p><small>color="critical"</small></p>
         <icon color="critical">local_cafe</icon>
+      </li>
+      <li>
+        <p><small>color="dark-grey"</small></p>
+        <icon color="dark-grey">local_cafe</icon>
       </li>
       <li>
         <p><small>color="grey"</small></p>
@@ -470,10 +483,22 @@ export const Color = (args, { argTypes }) => ({
         <icon color="primary">local_cafe</icon>
       </li>
       <li>
+        <p><small>color="secondary"</small></p>
+        <icon color="secondary">local_cafe</icon>
+      </li>
+      <li>
+        <p><small>color="success"</small></p>
+        <icon color="success">local_cafe</icon>
+      </li>
+      <li>
         <p><small>color="tertiary"</small></p>
         <icon color="tertiary">local_cafe</icon>
       </li>
-      <li class="bg-black">
+      <li>
+        <p><small>color="true-black"</small></p>
+        <icon color="true-black">local_cafe</icon>
+      </li>
+      <li class="bg-true-black">
         <p class="color-white"><small>color="white"</small></p>
         <icon color="white">local_cafe</icon>
       </li>

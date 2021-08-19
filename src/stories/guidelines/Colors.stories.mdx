@@ -42,12 +42,6 @@ export const ColorPalette = styled.ul`
     .bg-go-green-print {
       background-color: ${colors.green.g2};
     }
-    .bg-dark-grey {
-      background-color: ${colors.grey.g3};
-    }
-    .bg-true-black {
-      background-color: ${colors.black};
-    }
     div {
       height: 15rem;
       margin: 0 0 1.5rem;
@@ -57,7 +51,7 @@ export const ColorPalette = styled.ul`
       margin: 0 0 .5rem;
     }
   }
-  &.bg-black p {
+  &.bg-true-black p {
     color: ${mainTheme.textColor.white} !important;
   }
 `
@@ -83,8 +77,8 @@ export const ColorPalette = styled.ul`
       <li>
         <div className="bg-critical"></div>
         <p><strong>Morning Jolt</strong></p>
-        <p>#EF6749</p>
-        <p>rgb(239, 103, 73)</p>
+        <p>#E56754</p>
+        <p>rgb(229, 103, 84)</p>
       </li>
       <li>
         <div className="bg-copper-blossom"></div>
@@ -107,8 +101,14 @@ export const ColorPalette = styled.ul`
       <li>
         <div className="bg-tertiary"></div>
         <p><strong>Yellow</strong></p>
-        <p>#F9D159</p>
-        <p>rgb(249, 209, 89)</p>
+        <p>#F3BE5C</p>
+        <p>rgb(243, 190, 92)</p>
+      </li>
+      <li>
+        <div className="bg-blue"></div>
+        <p><strong>Blue</strong></p>
+        <p>#00BCFE</p>
+        <p>rgb(0, 186, 254)</p>
       </li>
       <li>
         <div className="bg-true-black"></div>
@@ -125,8 +125,8 @@ export const ColorPalette = styled.ul`
       <li>
         <div className="bg-dark-grey"></div>
         <p><strong>Dark Grey</strong></p>
-        <p>#828282</p>
-        <p>rgb(130, 130, 130)</p>
+        <p>#525157</p>
+        <p>rgb(82, 81, 87)</p>
       </li>
       <li>
         <div className="bg-grey"></div>
@@ -150,7 +150,7 @@ export const ColorPalette = styled.ul`
   </article>
   <article>
     <h3>Dark</h3>
-    <ColorPalette className="flex flex-wrap bg-black">
+    <ColorPalette className="flex flex-wrap bg-true-black">
       <li>
         <div className="bg-primary"></div>
         <p><strong>Vibrant Lavendar</strong></p>
@@ -166,8 +166,8 @@ export const ColorPalette = styled.ul`
       <li>
         <div className="bg-critical"></div>
         <p><strong>Morning Jolt</strong></p>
-        <p>#EF6749</p>
-        <p>rgb(239, 103, 73)</p>
+        <p>#E56754</p>
+        <p>rgb(229, 103, 84)</p>
       </li>
       <li>
         <div className="bg-copper-blossom"></div>
@@ -190,17 +190,23 @@ export const ColorPalette = styled.ul`
       <li>
         <div className="bg-tertiary"></div>
         <p><strong>Yellow</strong></p>
-        <p>#F9D159</p>
-        <p>rgb(249, 209, 89)</p>
+        <p>#F3BE5C</p>
+        <p>rgb(243, 190, 92)</p>
       </li>
       <li>
-        <div className="bg-true-black"></div>
+        <div className="bg-blue"></div>
+        <p><strong>Blue</strong></p>
+        <p>#00BCFE</p>
+        <p>rgb(0, 186, 254)</p>
+      </li>
+      <li>
+        <div className="bg-true-black border-grey"></div>
         <p><strong>Black</strong></p>
         <p>#000000</p>
         <p>rgb(0, 0, 0)</p>
       </li>
       <li>
-        <div className="bg-black border-grey"></div>
+        <div className="bg-black"></div>
         <p><strong>Bellwether Black</strong></p>
         <p>#3B3B3B</p>
         <p>rgb(59, 59, 59)</p>
@@ -208,8 +214,8 @@ export const ColorPalette = styled.ul`
       <li>
         <div className="bg-dark-grey"></div>
         <p><strong>Dark Grey</strong></p>
-        <p>#828282</p>
-        <p>rgb(130, 130, 130)</p>
+        <p>#525157</p>
+        <p>rgb(82, 81, 87)</p>
       </li>
       <li>
         <div className="bg-grey"></div>

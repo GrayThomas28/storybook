@@ -37,13 +37,17 @@ export default {
       control: {
         type: 'select',
         options: [
+          'black',
+          'blue',
+          'critical',
+          'dark-grey',
+          'grey',
           'primary',
           'secondary',
-          'tertiary',
           'success',
-          'critical',
-          'black',
-          'white'
+          'tertiary',
+          'true-black',
+          'white',
         ],
       },
     },
@@ -117,5 +121,126 @@ export const Import = () => ({
     <code>
       <span class="code-pink">import</span> { Notificator } <span class="code-pink">from</span> <span class="code-yellow">"..."</span>;
     </code>
+  `,
+});
+
+export const TypeBlack = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { Notificator },
+  template: `
+    <notificator
+      :value="[{type: 'black', message: 'Notification Message'}]"
+      style="position: static; width: 100%;"
+    />
+  `,
+});
+
+export const TypeBlue = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { Notificator },
+  template: `
+    <notificator
+      :value="[{type: 'blue', message: 'Notification Message'}]"
+      style="position: static; width: 100%;"
+    />
+  `,
+});
+
+export const TypeCritical = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { Notificator },
+  template: `
+    <notificator
+      :value="[{type: 'critical', message: 'Notification Message'}]"
+      style="position: static; width: 100%;"
+    />
+  `,
+});
+
+export const TypeDarkGrey = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { Notificator },
+  template: `
+    <notificator
+      :value="[{type: 'dark-grey', message: 'Notification Message'}]"
+      style="position: static; width: 100%;"
+    />
+  `,
+});
+
+export const TypeGrey = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { Notificator },
+  template: `
+    <notificator
+      :value="[{type: 'grey', message: 'Notification Message'}]"
+      style="position: static; width: 100%;"
+    />
+  `,
+});
+
+export const TypePrimary = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { Notificator },
+  template: `
+    <notificator
+      :value="[{type: 'primary', message: 'Notification Message'}]"
+      style="position: static; width: 100%;"
+    />
+  `,
+});
+
+export const TypeSecondary = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { Notificator },
+  template: `
+    <notificator
+      :value="[{type: 'secondary', message: 'Notification Message'}]"
+      style="position: static; width: 100%;"
+    />
+  `,
+});
+
+export const TypeSuccess = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { Notificator },
+  template: `
+    <notificator
+      :value="[{type: 'success', message: 'Notification Message'}]"
+      style="position: static; width: 100%;"
+    />
+  `,
+});
+
+export const TypeTertiary = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { Notificator },
+  template: `
+    <notificator
+      :value="[{type: 'tertiary', message: 'Notification Message'}]"
+      style="position: static; width: 100%;"
+    />
+  `,
+});
+
+export const TypeTrueBlack = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { Notificator },
+  template: `
+    <notificator
+      :value="[{type: 'true-black', message: 'Notification Message'}]"
+      style="position: static; width: 100%;"
+    />
+  `,
+});
+
+export const TypeWhite = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { Notificator },
+  template: `
+    <notificator
+      :value="[{type: 'white', message: 'Notification Message'}]"
+      style="position: static; width: 100%;"
+    />
   `,
 });

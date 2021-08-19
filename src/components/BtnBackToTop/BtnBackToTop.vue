@@ -1,8 +1,5 @@
 <template>
-  <button
-    class="btn-primary btn-white btn-back-to-top"
-    @click="scrollToTop()"
-  >
+  <button :class="classes" @click="scrollToTop()">
     <icon class="icon-small">arrow_upward</icon>
     <span class="btn-text">
       <slot>Back to top</slot>
@@ -37,6 +34,45 @@
     name: 'btn-back-to-top',
     components: {
       Icon,
+    },
+    props: {
+      /**
+       * CTA type.
+       * @since 1.0.0
+       * @var {string}
+       */
+      type: {
+        type: String,
+        default: 'primary',
+        validator: function (value) {
+          return [
+            'black',
+            'blue',
+            'critical',
+            'dark-grey',
+            'grey',
+            'plain',
+            'primary',
+            'secondary',
+            'success',
+            'tertiary',
+            'true-black',
+          ].indexOf(value) !== -1;
+        },
+      },
+    },
+    computed: {
+      /**
+       * Returns css classes.
+       * @since 1.0.0
+       * @return {array}
+       */
+      classes() {
+        return [
+          'btn-white btn-back-to-top',
+          'btn-' + this.type,
+        ];
+      },
     },
     methods: {
       /**

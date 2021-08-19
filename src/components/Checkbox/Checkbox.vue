@@ -40,13 +40,43 @@
         required: true,
       },
       /**
-       * Flag that indicates if the checkbox size should be small or not.
+       * Handles checkbox size (default | small).
        * @since 1.0.0
        * @var {bool}
        */
-      small: {
-        type: Boolean,
-        default: false,
+      size: {
+        type: String,
+        default: 'default',
+        validator: function (value) {
+          return [
+            'default',
+            'small',
+          ].indexOf(value) !== -1;
+        },
+      },
+      /**
+       * Checkbox type.
+       * @since 1.0.0
+       * @var {string}
+       */
+      type: {
+        type: String,
+        default: 'primary',
+        validator: function (value) {
+          return [
+            'black',
+            'blue',
+            'critical',
+            'dark-grey',
+            'grey',
+            'primary',
+            'secondary',
+            'success',
+            'tertiary',
+            'true-black',
+            'white',
+          ].indexOf(value) !== -1;
+        },
       },
       /**
        * Checkbox value.
@@ -64,7 +94,8 @@
        */
       css() {
         return [ {
-          'input-small': this.small,
+          'input-small': this.size === 'small',
+          [`input-${this.type}`]: true,
         }, ];
       },
     },

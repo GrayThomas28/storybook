@@ -42,14 +42,18 @@
         default: 'none',
         validator: function (value) {
           return [
-            'none',
+            'black',
+            'blue',
+            'critical',
+            'dark-grey',
             'default',
+            'grey',
+            'none',
             'primary',
             'secondary',
-            'tertiary',
             'success',
-            'critical',
-            'black',
+            'tertiary',
+            'true-black',
           ].indexOf(value) !== -1;
         },
       },

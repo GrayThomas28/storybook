@@ -12,7 +12,7 @@ export const parameters = {
       },
       {
         name: 'Dark',
-        value: mainTheme.backgroundColor.black,
+        value: mainTheme.backgroundColor.trueBlack,
       },
       {
         name: 'Light Grey',
