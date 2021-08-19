@@ -43,6 +43,9 @@
       margin: 1.5rem auto 0;
     }
   }
+  .notificator .bg-white {
+    color: #3b3b3b;
+  }
   .notificator .woocommerce-error,
   .notificator .woocommerce-info {
     margin: 0 !important;
@@ -118,12 +121,16 @@
         default: 'primary',
         validator: function (value) {
           return [
+            'black',
+            'blue',
+            'critical',
+            'dark-grey',
+            'grey',
             'primary',
             'secondary',
-            'tertiary',
             'success',
-            'critical',
-            'black',
+            'tertiary',
+            'true-black',
             'white',
           ].indexOf(value) !== -1;
         },
