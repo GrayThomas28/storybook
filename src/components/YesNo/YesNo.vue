@@ -8,11 +8,12 @@
       <input v-model="selectedYesNo"
         type="radio"
         :id="option"
+        :class="css"
         :name="name"
         :value="key"
         @change="change"
       />
-      <span class="radio-option-label color-primary bold-medium">{{option}}</span>
+      <span class="radio-option-label bold-medium">{{option}}</span>
     </label>
   </div>
 </template>
@@ -76,6 +77,30 @@
           return {'yes': 'Yes', 'no': 'No'};
         }
       },
+      /**
+       * Radio Option type.
+       * @since 1.0.0
+       * @var {string}
+       */
+      type: {
+        type: String,
+        default: 'primary',
+        validator: function (value) {
+          return [
+            'black',
+            'blue',
+            'critical',
+            'dark-grey',
+            'grey',
+            'primary',
+            'secondary',
+            'success',
+            'tertiary',
+            'true-black',
+            'white',
+          ].indexOf(value) !== -1;
+        },
+      },
     },
     data() {
       return {
@@ -86,6 +111,18 @@
          */
         selectedYesNo: this.value,
       }
+    },
+    computed: {
+      /**
+       * Returns list of CSS classes to apply to the radio options.
+       * @since 1.0.0
+       * @return {array}
+       */
+      css() {
+        return {
+          [`input-${this.type}`]: true,
+        };
+      },
     },
     watch: {
       /**
