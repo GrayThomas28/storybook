@@ -1,5 +1,5 @@
 import { mainTheme } from '../src/themes';
-import '../node_modules/@bellwethercoffee/roasted-styles/dist/css/styles.css';
+import '@bellwethercoffee/roasted-styles';
 
 export const parameters = {
   actions: { argTypesRegex: "^on[A-Z].*" },
