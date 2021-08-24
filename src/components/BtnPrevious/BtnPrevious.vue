@@ -1,5 +1,5 @@
 <template>
-  <a :class="classes" @click="goToPreviousPage()">
+  <a v-show="showButton" :class="classes" @click="goToPreviousPage()">
     <icon class="icon-small">arrow_back</icon>
     <span class="btn-text">
       <slot>Previous</slot>
@@ -56,6 +56,11 @@
         },
       },
     },
+    data() {
+      return {
+        showButton: false,
+      };
+    },
     computed: {
       /**
        * Returns css classes.
@@ -78,6 +83,16 @@
         window.history.back();
         this.$emit('goToPreviousPage');
       },
+    },
+    beforeMount() {
+      /**
+       * Only show previous button if previous page is from the same domain
+       * @since 1.0.0
+       */
+      if( window.history.length > 1
+        && document.referrer.indexOf( window.location.host ) !== -1 ) {
+        this.showButton = true;
+      }
     },
   };
 </script>
