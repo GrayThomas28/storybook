@@ -2,6 +2,7 @@
   <div class="choose">
     <label
       v-for="(option, index) in options"
+      v-bind:key="option.key"
       :for="name + index"
       :class="getOptionCss(option)"
     >

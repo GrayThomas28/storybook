@@ -3,7 +3,9 @@
     id="roast-profile-list"
     class="roast-profile-list"
   >
-    <div v-for="(roastProfile, index) in roastProfiles"
+    <div
+      v-for="roastProfile in roastProfiles"
+      v-bind:key="roastProfile.key"
       class="roast-profile-card-wrapper flex align-center"
     >
       <checkbox
