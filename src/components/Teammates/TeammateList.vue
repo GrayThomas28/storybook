@@ -14,6 +14,7 @@
     </div>
     <teammate-card
       v-for="(teammate, index) in teammates"
+      v-bind:key="teammate.key"
       :teammate="teammate"
       :type="type"
       :text-type="textType"
