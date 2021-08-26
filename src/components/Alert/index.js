@@ -1,5 +1,5 @@
 import Alert from './Alert';
 
-export {
+export default {
   Alert
 }

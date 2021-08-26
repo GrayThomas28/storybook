@@ -1,5 +1,5 @@
 import Accordion from './Accordion';
 
-export {
+export default {
   Accordion
 }
