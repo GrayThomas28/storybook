@@ -1,5 +1,1 @@
-import YesNo from './YesNo';
-
-export {
-  YesNo
-}
+export { default as YesNo } from './YesNo';

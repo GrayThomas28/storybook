@@ -1,5 +1,1 @@
-import StoreAttachment from './StoreAttachment';
-
-export {
-  StoreAttachment
-}
+export { default as StoreAttachment } from './StoreAttachment';

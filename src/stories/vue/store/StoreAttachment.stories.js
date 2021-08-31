@@ -71,6 +71,14 @@ export const Example = (args, { argTypes }) => ({
   `,
 });
 
+export const Import = () => ({
+  template: `
+    <code>
+      <span class="code-pink">import</span> <span class="code-yellow">{</span> StoreAttachment <span class="code-yellow">}</span> <span class="code-pink">from</span> <span class="code-yellow">'@bellwethercoffee/roasted-vue'</span>;
+    </code>
+  `,
+});
+
 export const ExampleVideoAttachment = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { StoreAttachment },
@@ -89,13 +97,5 @@ export const ExampleWithSlot = (args, { argTypes }) => ({
   components: { StoreAttachment },
   template: `
     <store-attachment v-bind="$props"><div class="flex align-center justify-center" style="height:calc(100%)"><button type="button" class="btn-critical">Click me</button></div></store-attachment>
-  `,
-});
-
-export const Import = () => ({
-  template: `
-    <code>
-      <span class="code-pink">import</span> { StoreAttachment } <span class="code-pink">from</span> <span class="code-yellow">".../Store"</span>;
-    </code>
   `,
 });

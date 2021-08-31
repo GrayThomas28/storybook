@@ -1,5 +1,1 @@
-import Segment from './Segment';
-
-export {
-  Segment
-}
+export { default as Segment } from './Segment';

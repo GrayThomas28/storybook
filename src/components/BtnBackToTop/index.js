@@ -1,5 +1,1 @@
-import BtnBackToTop from './BtnBackToTop';
-
-export {
-  BtnBackToTop
-}
+export { default as BtnBackToTop } from './BtnBackToTop';

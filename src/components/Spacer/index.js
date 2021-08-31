@@ -1,5 +1,1 @@
-import Spacer from './Spacer';
-
-export {
-  Spacer
-}
+export { default as Spacer } from './Spacer';
