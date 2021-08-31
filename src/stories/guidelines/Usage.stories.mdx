@@ -71,11 +71,11 @@ export const Code = styled.code`
   </Code>
 
   <h2>Components Usage</h2>
-  <p>This is a basic example of the use of the <strong>Icon</strong> component. Click any of the components in the sidebar to see how they look, and for detailed usage instructions. Each component page contains documentation of its properties, as well as code examples for how to use it.</p>
+  <p>This is a basic example of the use of the <strong>Alert</strong> and <strong>Icon</strong> components. Click any of the components in the sidebar to see how they look, and for detailed usage instructions. Each component page contains documentation of its properties, as well as code examples for how to use it.</p>
   <p>Experiment with different properties by clicking <strong>Canvas</strong> at the top of each component page and then change the properties under <strong>Controls</strong> in the bottom panel.</p>
   <Code>
     <span className="block">
-      <span className="code-pink">import</span> Icon <span className="code-pink">from </span>
+      <span className="code-pink">import</span> <span className="code-yellow">&#123;</span> Alert, Icon <span className="code-yellow">&#125;</span> <span className="code-pink">from </span>
       <span className="code-yellow">'@bellwethercoffee/roasted-vue'</span>;
     </span>
     <br/>
@@ -83,9 +83,11 @@ export const Code = styled.code`
       <span>&lt;</span><span className="code-pink">template</span><span>&gt;</span>
     </span>
       <span>
-        &nbsp;&nbsp;&nbsp;&nbsp;<span>&lt;</span><span className="code-pink">icon</span><span>&gt;</span>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span>&lt;</span><span className="code-pink">alert</span><span>&gt;</span><span className="code-pink">icon</span><span>&gt;</span>
         arrow_upward
         <span>&lt;</span>/<span className="code-pink">icon</span><span>&gt;</span>
+        &nbsp; Alert message
+        <span>&lt;</span>/<span className="code-pink">alert</span><span>&gt;</span>
       </span>
     <span className="block">
       <span>&lt;</span>/<span className="code-pink">template</span><span>&gt;</span>

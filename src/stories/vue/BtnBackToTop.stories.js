@@ -61,7 +61,7 @@ export const Example = (args, { argTypes }) => ({
 export const Import = () => ({
   template: `
     <code>
-      <span class="code-pink">import</span> { BtnBackToTop } <span class="code-pink">from</span> <span class="code-yellow">"..."</span>;
+      <span class="code-pink">import</span> <span class="code-yellow">{</span> BtnBackToTop <span class="code-yellow">}</span> <span class="code-pink">from</span> <span class="code-yellow">'@bellwethercoffee/roasted-vue'</span>;
     </code>
   `,
 });
