@@ -1,5 +1,1 @@
-import Confirm from './Confirm';
-
-export {
-  Confirm
-}
+export { default as Confirm } from './Confirm';

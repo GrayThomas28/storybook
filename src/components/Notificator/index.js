@@ -1,5 +1,1 @@
-import Notificator from './Notificator';
-
-export {
-  Notificator
-}
+export { default as Notificator } from './Notificator';

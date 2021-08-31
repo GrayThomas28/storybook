@@ -1,5 +1,1 @@
-import Cta from './Cta';
-
-export {
-  Cta
-}
+export { default as Cta } from './Cta';

@@ -1,5 +1,1 @@
-import Choose from './Choose';
-
-export {
-  Choose
-}
+export { default as Choose } from './Choose';

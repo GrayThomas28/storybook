@@ -1,5 +1,1 @@
-import TagCloud from './TagCloud';
-
-export {
-  TagCloud
-}
+export { default as TagCloud } from './TagCloud';

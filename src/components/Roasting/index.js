@@ -1,7 +1,2 @@
-import RoastProfileCard from './RoastProfileCard'
-import RoastProfileList from './RoastProfileList'
-
-export {
-  RoastProfileCard,
-  RoastProfileList
-}
+export { default as RoastProfileCard } from './RoastProfileCard';
+export { default as RoastProfileList } from './RoastProfileList';

@@ -1,5 +1,1 @@
-import Alert from './Alert';
-
-export default {
-  Alert
-}
+export { default as Alert } from './Alert';

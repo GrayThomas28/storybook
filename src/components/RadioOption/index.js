@@ -1,5 +1,1 @@
-import RadioOption from './RadioOption';
-
-export {
-  RadioOption
-}
+export { default as RadioOption } from './RadioOption';

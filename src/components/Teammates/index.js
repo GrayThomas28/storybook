@@ -1,7 +1,2 @@
-import TeammateCard from './TeammateCard';
-import TeammateList from './TeammateList';
-
-export {
-  TeammateCard,
-  TeammateList
-}
+export { default as TeammateCard } from './TeammateCard';
+export { default as TeammateList } from './TeammateList';

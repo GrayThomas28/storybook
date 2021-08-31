@@ -1,5 +1,1 @@
-import BtnPrevious from './BtnPrevious';
-
-export {
-  BtnPrevious
-}
+export { default as BtnPrevious } from './BtnPrevious';
