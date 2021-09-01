@@ -99,3 +99,15 @@ export const ExampleWithSlot = (args, { argTypes }) => ({
     <store-attachment v-bind="$props"><div class="flex align-center justify-center" style="height:calc(100%)"><button type="button" class="btn-critical">Click me</button></div></store-attachment>
   `,
 });
+
+export const ExampleWithFallback = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { StoreAttachment },
+  template: `
+    <store-attachment
+      height="350px"
+      attachment=""
+      fallbackUrl="https://via.placeholder.com/150"
+    />
+  `,
+});

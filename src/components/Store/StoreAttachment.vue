@@ -86,7 +86,7 @@
       {
         return this.attachment && this.attachment.url
           ? this.attachment.url
-          : this.fallbackImage;
+          : this.fallbackUrl;
       },
       /**
        * Returns the attachment type.
@@ -159,7 +159,7 @@
       {
         var styles = {};
         if (!this.isVideo)
-          styles.backgroundImage = `url(${this.attachmentUrl ? this.attachmentUrl : this.fallbackImage})`;
+          styles.backgroundImage = `url(${this.attachmentUrl ? this.attachmentUrl : this.fallbackUrl})`;
         if ( this.height )
           styles.height = this.height;
         return styles;
