@@ -113,6 +113,13 @@ export default {
         type: 'text',
       },
     },
+    fallbackUrl: {
+      description: 'Fallback url if the attachment is invalid.',
+      defaultValue: undefined,
+      control: {
+        type: 'text',
+      },
+    },
     /**
      * Events
      * */
