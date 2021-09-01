@@ -1,6 +1,6 @@
 {
   "name": "@bellwethercoffee/roasted-vue",
-  "version": "0.1.9",
+  "version": "0.9.1",
   "main": "src/index.js",
   "module": "src/index.js",
   "private": false,
@@ -31,7 +31,6 @@
     "@storybook/addons": "^6.2.9",
     "@storybook/theming": "^6.2.9",
     "@storybook/vue": "^6.2.9",
-    "storybook-mobile": "^0.1.31",
     "@vue/cli-plugin-babel": "~4.5.0",
     "@vue/cli-plugin-eslint": "~4.5.0",
     "@vue/cli-service": "~4.5.0",
@@ -40,6 +39,7 @@
     "css-loader": "^3.6.0",
     "eslint": "^6.7.2",
     "eslint-plugin-vue": "^6.2.2",
+    "storybook-mobile": "^0.1.31",
     "styled-components": "^5.3.0",
     "vue-loader": "^15.9.7",
     "vue-template-compiler": "^2.6.11"
