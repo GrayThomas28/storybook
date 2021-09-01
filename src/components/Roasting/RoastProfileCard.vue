@@ -8,6 +8,7 @@
         :attachment="beanCover"
         :height="attachmentHeight"
         :size="attachmentSize"
+        :fallbackUrl="fallbackUrl"
         class="rounded-top"
       />
     </div>
@@ -198,6 +199,15 @@
        * @var {string}
        */
       attachmentSize: {
+        type: String,
+        default: undefined,
+      },
+      /**
+       * Fallback url if the attachment is invalid.
+       * @since 1.0.0
+       * @var {string}
+       */
+      fallbackUrl: {
         type: String,
         default: undefined,
       },
