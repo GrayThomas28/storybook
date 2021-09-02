@@ -1,5 +1,5 @@
 <template>
-  <button :is="tag" :class="classes" :disabled="disabled" @click="click">
+  <button :is="tag" :class="classes" :disabled="disabled" @click.prevent="click">
     <slot></slot>
   </button>
 </template>
