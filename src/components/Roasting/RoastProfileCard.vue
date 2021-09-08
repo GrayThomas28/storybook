@@ -14,7 +14,23 @@
     </div>
     <div class="roast-profile-card-info">
       <h4 v-if="beanName">{{beanName}}</h4>
-      <h6><small>{{roastProfile.name}}</small></h6>
+      <div class="flex align-center">
+        <ul class="flex roast-level" :class="'level-' + roastLevel">
+          <li
+            class="border-white border-strong rounded-circle level-1"
+            :class="[roastLevel === 2 ? 'half' : null, roastLevel > 2 ? 'full' : null]"
+          ></li>
+          <li
+            class="border-white border-strong rounded-circle level-2"
+            :class="[roastLevel === 4 ? 'half' : null, roastLevel > 4 ? 'full' : null]"
+          ></li>
+          <li
+            class="border-white border-strong rounded-circle level-3"
+            :class="[roastLevel === 6 ? 'half' : null, roastLevel > 6 ? 'full' : null]"
+          ></li>
+        </ul>
+        <h6><small>{{roastProfile.name}}</small></h6>
+      </div>
       <div class="roast-profile-card-actions flex justify-end">
         <cta
           v-if="showStartRoast"
@@ -40,7 +56,9 @@
     width: 100%;
     height: calc(100%);
   }
-  .roast-profile-card h4,
+  .roast-profile-card h4 {
+    margin: 0 0 1.2rem;
+  }
   .roast-profile-card h6 {
     margin: 0;
     padding: 0;
@@ -50,6 +68,28 @@
   }
   .roast-profile-card.is-hidden {
     opacity: 0.4;
+  }
+  .roast-level li {
+    overflow: hidden;
+    width: 1.6rem;
+    height: 1.6rem;
+    margin: 0 .5rem 0 0;
+  }
+  .roast-level li:last-child {
+    margin: 0 1.6rem 0 0;
+  }
+  .roast-level li:before {
+    display: block;
+    width: 100%;
+    height: 100%;
+    content: '';
+  }
+  .roast-level li.half:before,
+  .roast-level li.full:before {
+    background-color: #fff;
+  }
+  .roast-level li.half:before {
+    transform: translateX(-50%);
   }
 </style>
 
@@ -81,6 +121,19 @@
         type: Object,
         default() {
           return {};
+        },
+      },
+      /**
+       * Roast level of profile, number must be between 1-7.
+       * @since 1.0.0
+       * @var {string}
+       */
+      roastLevel: {
+        type: Number,
+        required: true,
+        default: 1,
+        validator: function (value) {
+          return [ 1, 2, 3, 4, 5, 6, 7 ].indexOf(value) !== -1;
         },
       },
       /**
