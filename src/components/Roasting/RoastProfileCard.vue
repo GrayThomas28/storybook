@@ -38,7 +38,7 @@
           :type="ctaType"
           :variant="ctaVariant"
           :disabled="isHidden"
-          @click="onRoast"
+          @click.stop="onRoast"
         >
           Start Roast
         </cta>
