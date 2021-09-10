@@ -12,6 +12,7 @@
    */
   export default {
     name: 'cta',
+    inheritAttrs: false,
     props: {
       /**
        * CTA appearance style.
