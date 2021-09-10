@@ -1,5 +1,5 @@
 <template>
-  <button :is="tag" :class="classes" :disabled="disabled" @click.prevent="click">
+  <button :is="tag" :class="classes" :disabled="disabled" @click.stop="click">
     <slot></slot>
   </button>
 </template>
@@ -108,9 +108,11 @@
       /**
        * CTA click.
        * @since 1.0.0
+       * 
+       * @param {object} event
        */
-      click() {
-        this.$emit('click');
+      click(event) {
+        this.$emit('click', event);
       },
     },
   };
