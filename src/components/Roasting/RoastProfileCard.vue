@@ -40,7 +40,7 @@
           :disabled="isHidden"
           @click.stop="onRoast"
         >
-          Start Roast
+          <slot></slot>
         </cta>
       </div>
     </div>

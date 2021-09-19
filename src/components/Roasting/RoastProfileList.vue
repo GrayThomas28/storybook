@@ -25,7 +25,7 @@
         :attachment-height="attachmentHeight"
         :attachment-size="attachmentSize"
         @roast="onRoast"
-      />
+      ><slot></slot></roast-profile-card>
     </div>
   </div>
 </template>
