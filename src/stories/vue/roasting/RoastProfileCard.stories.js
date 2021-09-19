@@ -128,8 +128,16 @@ export default {
       },
     },
     /**
+     * Slots
+     */
+    default: {
+      control: 'text',
+      description: 'Start to roast button label',
+      defaultValue: 'Start Roast',
+    },
+    /**
      * Events
-     * */
+     */
     roast: {
       action: 'roast',
       description: 'Triggered when the "Start roast" button is clicked.',
@@ -144,7 +152,7 @@ export const Example = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { RoastProfileCard },
   template: `
-    <roast-profile-card v-bind="$props" @roast="roast"/>
+    <roast-profile-card v-bind="$props" @roast="roast">${ args.default }</roast-profile-card>
   `,
 });
 

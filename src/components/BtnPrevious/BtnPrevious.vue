@@ -55,6 +55,16 @@
           ].indexOf(value) !== -1;
         },
       },
+      /**
+       * Flag that indicates if the document referrer will be used to go back instead
+       * of the browser's history. This is useful if the previous page needs to load again.
+       * @since 1.0.0
+       * @var {bool}
+       */
+      referrer: {
+        type: Boolean,
+        default: false,
+      },
     },
     data() {
       return {
@@ -80,8 +90,12 @@
        * @since 1.0.0
        */
       goToPreviousPage() {
-        window.history.back();
-        this.$emit('goToPreviousPage');
+        if (this.referrer && 'referrer' in document) {
+          window.location = document.referrer;
+        } else {
+          window.history.back();
+        }
+        this.$emit('back');
       },
     },
     beforeMount() {

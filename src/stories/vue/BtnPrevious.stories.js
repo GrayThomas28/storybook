@@ -7,8 +7,8 @@ export default {
     /**
      * Events
      * */
-    goToPreviousPage: {
-      action: 'goToPreviousPage',
+    back: {
+      action: 'back',
       description: 'Links to previously visited page',
       table: {
         category: 'Events',
@@ -35,6 +35,13 @@ export default {
         ],
       },
     },
+    referrer: {
+      description: 'Flag that indicates if the document referrer will be used to go back instead of the browser\'s history. This is useful if the previous page needs to load again.',
+      defaultValue: false,
+      control: {
+        type: 'boolean',
+      },
+    },
     /**
      * Slots
      * */
@@ -52,7 +59,7 @@ export const Example = (args, { argTypes }) => ({
   template: `
     <btn-previous
       v-bind="$props"
-      @goToPreviousPage="goToPreviousPage"
+      @back="back"
     >
       ${ args.default }
     </btn-previous>
