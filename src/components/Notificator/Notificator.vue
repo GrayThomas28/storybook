@@ -121,17 +121,12 @@
         default: 'primary',
         validator: function (value) {
           return [
-            'black',
-            'blue',
+            'alternative',
             'critical',
-            'dark-grey',
-            'grey',
             'primary',
             'secondary',
             'success',
             'tertiary',
-            'true-black',
-            'white',
           ].indexOf(value) !== -1;
         },
       },
@@ -151,7 +146,6 @@
             'tertiary',
             'success',
             'critical',
-            'white',
           ].indexOf(value) !== -1;
         },
       },
