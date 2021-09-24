@@ -21,17 +21,12 @@ export default {
       control: {
         type: 'select',
         options: [
-          'black',
-          'blue',
+          'alternative',
           'critical',
-          'dark-grey',
-          'grey',
-          'plain',
           'primary',
           'secondary',
           'success',
           'tertiary',
-          'true-black',
         ],
       },
     },
@@ -72,20 +67,15 @@ export const Type = (args, { argTypes }) => ({
   template: `
     <div>
       <div class="flex flex-wrap justify-space-around">
-        <btn-back-to-top type="black" style="position: static;">black</btn-back-to-top>
-        <btn-back-to-top type="blue" style="position: static;">blue</btn-back-to-top>
+        <btn-back-to-top type="alternative" style="position: static;">alternative</btn-back-to-top>
         <btn-back-to-top type="critical" style="position: static;">critical</btn-back-to-top>
-        <btn-back-to-top type="dark-grey" style="position: static;">dark-grey</btn-back-to-top>
-        <btn-back-to-top type="grey" style="position: static;">grey</btn-back-to-top>
-        <btn-back-to-top type="plain" style="position: static;">plain</btn-back-to-top>
+        <btn-back-to-top style="position: static;">primary</btn-back-to-top>
       </div>
       <br />
       <div class="flex flex-wrap justify-space-around">
-        <btn-back-to-top style="position: static;">primary (default)</btn-back-to-top>
         <btn-back-to-top type="secondary" style="position: static;">secondary</btn-back-to-top>
         <btn-back-to-top type="success" style="position: static;">success</btn-back-to-top>
         <btn-back-to-top type="tertiary" style="position: static;">tertiary</btn-back-to-top>
-        <btn-back-to-top type="true-black" style="position: static;">true-black</btn-back-to-top>
       </div>
     </div>
   `,
