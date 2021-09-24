@@ -20,19 +20,13 @@
        */
       type: {
         type: String,
-        default: 'default',
+        default: 'success',
         validator: function (value) {
           return [
-            'blue',
+            'alternative',
             'critical',
-            'dark-grey',
-            'default',
-            'grey',
-            'input',
-            'primary',
-            'secondary',
+            'success',
             'tertiary',
-            'true-black',
           ].indexOf(value) !== -1;
         },
       },
