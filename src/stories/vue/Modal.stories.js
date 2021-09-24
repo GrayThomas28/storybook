@@ -30,7 +30,7 @@ export default {
       description: 'Modal Content',
       defaultValue: `
         <p>Text</p>
-        <button class="btn-primary">Button</button>
+        <button class="btn-secondary">Button</button>
       `,
     },
     title: {
