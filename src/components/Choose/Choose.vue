@@ -15,7 +15,7 @@
         @change="onChange"
       />
       <img v-if="isImage( option )" class="choose-option-image" :src="option.url" :alt="option.alt"/>
-      <icon v-else-if="isIcon( option )" class="choose-option-icon">{{option.icon}}</icon>
+      <icon v-else-if="isIcon( option )" :name="option.icon" class="choose-option-icon">1</icon>
       <span v-else-if="isHtml( option )" class="choose-option-html" v-html="option.html"></span>
       <span v-else-if="isText( option )" class="choose-option-text">{{option.text ? option.text : (option.value ? option.value : option)}}</span>
     </label>
@@ -33,6 +33,9 @@
     align-self: stretch;
     display: flex;
     align-items: center;
+  }
+  .choose .choose-option-icon {
+    color: inherit;
   }
   .choose .choose-option:hover {
     opacity: 0.8;
@@ -99,17 +102,14 @@
         default: 'primary',
         validator: function (value) {
           return [
-            'black',
-            'blue',
+            'alternative',
             'critical',
-            'dark-grey',
-            'grey',
+            'dark',
+            'light',
             'primary',
             'secondary',
             'success',
             'tertiary',
-            'true-black',
-            'white',
           ].indexOf(value) !== -1;
         },
       },
@@ -123,18 +123,14 @@
         default: 'default',
         validator: function (value) {
           return [
-            'black',
-            'blue',
             'critical',
-            'dark-grey',
+            'dark',
             'default',
-            'grey',
+            'light',
             'primary',
             'secondary',
             'success',
             'tertiary',
-            'true-black',
-            'white',
           ].indexOf(value) !== -1;
         },
       },
@@ -148,18 +144,15 @@
         default: 'input',
         validator: function (value) {
           return [
-            'black',
-            'blue',
+            'alternative',
             'critical',
-            'dark-grey',
+            'dark',
             'default',
-            'grey',
-            'input',
+            'light',
             'primary',
             'secondary',
             'success',
             'tertiary',
-            'true-black',
           ].indexOf(value) !== -1;
         },
       },
@@ -204,29 +197,22 @@
           {
             'active': isActive,
             'bg-default': !isActive && this.bgType === 'default',
-            'bg-input': !isActive && this.bgType === 'input',
-            'bg-black': (isActive && this.type === 'black') || (!isActive && this.bgType === 'black'),
-            'bg-blue': (isActive && this.type === 'blue') || (!isActive && this.bgType === 'blue'),
+            'bg-alternative': (isActive && this.type === 'alternative') || (!isActive && this.bgType === 'alternative'),
             'bg-critical': (isActive && this.type === 'critical') || (!isActive && this.bgType === 'critical'),
-            'bg-dark-grey': (isActive && this.type === 'dark-grey') || (!isActive && this.bgType === 'dark-grey'),
-            'bg-grey': (isActive && this.type === 'grey') || (!isActive && this.bgType === 'grey'),
+            'bg-dark': (isActive && this.type === 'dark') || (!isActive && this.bgType === 'dark'),
+            'bg-light': (isActive && this.type === 'light') || (!isActive && this.bgType === 'light'),
             'bg-primary': (isActive && this.type === 'primary') || (!isActive && this.bgType === 'primary'),
             'bg-secondary': (isActive && this.type === 'secondary') || (!isActive && this.bgType === 'secondary'),
             'bg-success': (isActive && this.type === 'success') || (!isActive && this.bgType === 'success'),
             'bg-tertiary': (isActive && this.type === 'tertiary') || (!isActive && this.bgType === 'tertiary'),
-            'bg-true-black': (isActive && this.type === 'true-black') || (!isActive && this.bgType === 'true-black'),
-            'bg-white': isActive && this.type === 'white',
-            'color-blue': !isActive && this.textType === 'blue',
             'color-critical': !isActive && this.textType === 'critical',
-            'color-dark-grey': !isActive && this.textType === 'dark-grey',
+            'color-dark': !isActive && this.textType === 'dark',
             'color-default': !isActive && this.textType === 'default',
-            'color-grey': !isActive && this.textType === 'grey',
+            'color-light': !isActive && this.textType === 'light',
             'color-primary': !isActive && this.textType === 'primary',
-            'color-secondary': !isActive && this.textType === 'secondary',
+            'color-secondary': isActive && this.type != 'light' && this.type != 'secondary' || !isActive && this.textType === 'secondary',
             'color-success': !isActive && this.textType === 'success',
             'color-tertiary': !isActive && this.textType === 'tertiary',
-            'color-true-black': !isActive && this.textType === 'true-black',
-            'color-white': isActive || !isActive && this.textType === 'white',
           }
         ];
       },
