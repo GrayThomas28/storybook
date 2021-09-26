@@ -1,17 +1,13 @@
 <template>
-  <div class="teammate-list-component teammate-list">
-    <div :class="headerCss">
-      <div class="col-3 col-sm-1">
-        <div class="teammate-list-count-wrapper flex justify-center">
-          <div :class="'teammate-list-count inline-flex align-center justify-center rounded-circle bg-' + countType">
-            <strong>{{teammateCount}}</strong>
-          </div>
-        </div>
-      </div>
-      <div class="col-9 col-sm-11 flex align-center">
+  <ul class="teammate-list-component teammate-list">
+    <li :class="headerCss">
+      <strong :class="'teammate-list-count inline-flex align-center justify-center bg-' + countType">
+        {{teammateCount}}
+      </strong>
+      <small class="flex align-center justify-end col">
         <strong><slot></slot></strong>
-      </div>
-    </div>
+      </small>
+    </li>
     <teammate-card
       v-for="(teammate, index) in teammates"
       v-bind:key="teammate.key"
@@ -25,16 +21,19 @@
       :show-roles="showRoles"
       @click="onClick"
     />
-  </div>
+  </ul>
 </template>
 
 <style>
   .teammate-list-component .teammate-list-header {
-    padding: 10px 0;
+    padding: 2.4rem 1.6rem;
   }
   .teammate-list-component .teammate-list-count {
-    width: 45px;
-    height: 45px;
+    flex: 0 0 4.8rem;
+    width: 4.8rem;
+    height: 4.8rem;
+    font-size: 2rem;
+    border-radius: 100%;
   }
 </style>
 
@@ -64,7 +63,7 @@
         },
       },
       /**
-       * Component color type.
+       * Component background color type.
        * @since 1.0.0
        * @var {string}
        */
@@ -100,7 +99,6 @@
             'success',
             'critical',
             'tertiary',
-            'alternative',
             'default',
             'light',
             'dark',
@@ -116,15 +114,9 @@
         type: Array,
         default(){
           return [
-            'primary',
-            'secondary',
-            'success',
+            'alternative',
             'critical',
             'tertiary',
-            'alternative',
-            'default',
-            'light',
-            'dark',
           ];
         },
         validator: function (value) {
@@ -132,7 +124,7 @@
         },
       },
       /**
-       * List of initials background color type. Up to 3.
+       * Count background type.
        * @since 1.0.0
        * @var {string}
        */
