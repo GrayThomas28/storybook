@@ -40,8 +40,8 @@
   }
   .collapse.active {
     background-color: white;
-    border-color: #7876E0;
-    box-shadow: 0 0 4px 1px lighten(#7876E0, 20%);
+    border-color: #000;
+    box-shadow: 0 0 4px 1px lighten(#000, 20%);
   }
   .collapse.active .collapse-body {
     padding-top: 20px;
