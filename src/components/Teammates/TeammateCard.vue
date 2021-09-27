@@ -10,7 +10,7 @@
           <span v-if="showId && teammate.id" class="teammate-card-info-id">- <small><i>ID:{{teammate.id}}</i></small></span>
         </div>
         <div v-if="showEmail && teammate.email" class="teammate-card-info-email">{{teammate.email}}</div>
-        <div v-if="showRoles && teammate.roles" class="teammate-card-info-roles">{{teammate.roles.join(', ')}}</div>
+        <div v-if="showRoles && teammate.roles" class="teammate-card-info-roles">{{roles}}</div>
       </div>
     </div>
   </div>
@@ -25,6 +25,9 @@
     width: 45px;
     height: 45px;
     font-size: 20px;
+    color: rgba(1,1,1,0.35);
+    font-weight: bold;
+    text-transform: uppercase;
   }
   .teammate-card-component .teammate-card-info {
     height: calc(100%);
@@ -60,22 +63,18 @@
        */
       type: {
         type: String,
-        default: 'white',
+        default: 'default',
         validator: function (value) {
           return [
-            'input',
-            'soft',
             'primary',
             'secondary',
-            'tertiary',
             'success',
             'critical',
-            'black',
-            'white',
-            'grey',
-            'blue',
-            'dark-grey',
-            'true-black',
+            'tertiary',
+            'alternative',
+            'default',
+            'light',
+            'dark',
           ].indexOf(value) !== -1;
         },
       },
@@ -89,18 +88,14 @@
         default: 'default',
         validator: function (value) {
           return [
-            'default',
             'primary',
             'secondary',
-            'tertiary',
             'success',
             'critical',
-            'black',
-            'white',
-            'grey',
-            'blue',
-            'dark-grey',
-            'true-black',
+            'tertiary',
+            'light',
+            'dark',
+            'default',
           ].indexOf(value) !== -1;
         },
       },
@@ -114,44 +109,15 @@
         default: 'tertiary',
         validator: function (value) {
           return [
-            'input',
-            'soft',
             'primary',
             'secondary',
-            'tertiary',
             'success',
             'critical',
-            'black',
-            'white',
-            'grey',
-            'blue',
-            'dark-grey',
-            'true-black',
-          ].indexOf(value) !== -1;
-        },
-      },
-      /**
-       * Initials text color type.
-       * @since 1.0.0
-       * @var {string}
-       */
-      initialsTextType: {
-        type: String,
-        default: 'white',
-        validator: function (value) {
-          return [
+            'tertiary',
+            'alternative',
             'default',
-            'primary',
-            'secondary',
-            'tertiary',
-            'success',
-            'critical',
-            'black',
-            'white',
-            'grey',
-            'blue',
-            'dark-grey',
-            'true-black',
+            'light',
+            'dark',
           ].indexOf(value) !== -1;
         },
       },
@@ -180,7 +146,7 @@
        */
       showRoles: {
         type: Boolean,
-        default: false,
+        default: true,
       },
     },
     computed:
@@ -217,7 +183,6 @@
         return [
           'teammate-card-initials',
           'bg-' + this.initialsType,
-          'color-' + this.initialsTextType,
           'rounded-circle',
           'inline-flex',
           'justify-center',
@@ -238,6 +203,19 @@
           'justify-center',
           'direction-column',
         ];
+      },
+      /**
+       * Returns teammate roles.
+       * @since 1.0.0
+       * 
+       * @return {string}
+       */
+      roles() {
+        return this.teammate.roles && this.teammate.roles.length
+          ? this.teammate.roles.map((role) => {
+            return role.display_name ? role.display_name : role.name;
+          }).join(', ')
+          : undefined;
       },
     },
     methods: {
