@@ -1,6 +1,6 @@
 {
   "name": "@bellwethercoffee/roasted-vue",
-  "version": "0.9.6",
+  "version": "0.9.7",
   "main": "src/index.js",
   "module": "src/index.js",
   "private": false,
@@ -18,19 +18,19 @@
     "!/src/components/.DS_Store"
   ],
   "dependencies": {
-    "@bellwethercoffee/roasted-styles": "^1.1.2",
-    "core-js": "^3.17.1",
+    "@bellwethercoffee/roasted-styles": "^1.2.2",
+    "core-js": "^3.18.1",
     "vue": "^2.6.14"
   },
   "devDependencies": {
-    "@babel/core": "^7.15.0",
-    "@storybook/addon-a11y": "^6.3.7",
-    "@storybook/addon-actions": "^6.3.7",
-    "@storybook/addon-essentials": "^6.3.7",
-    "@storybook/addon-links": "^6.3.7",
-    "@storybook/addons": "^6.3.7",
-    "@storybook/theming": "^6.3.7",
-    "@storybook/vue": "^6.3.7",
+    "@babel/core": "^7.15.5",
+    "@storybook/addon-a11y": "^6.3.8",
+    "@storybook/addon-actions": "^6.3.8",
+    "@storybook/addon-essentials": "^6.3.8",
+    "@storybook/addon-links": "^6.3.8",
+    "@storybook/addons": "^6.3.8",
+    "@storybook/theming": "^6.3.8",
+    "@storybook/vue": "^6.3.8",
     "@vue/cli-plugin-babel": "~4.5.0",
     "@vue/cli-plugin-eslint": "~4.5.0",
     "@vue/cli-service": "~4.5.0",

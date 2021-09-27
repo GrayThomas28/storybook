@@ -9,7 +9,7 @@
         </div>
       </div>
       <div class="col-9 col-sm-11 flex align-center">
-        <strong>Teammates</strong>
+        <strong><slot></slot></strong>
       </div>
     </div>
     <teammate-card
@@ -70,22 +70,18 @@
        */
       type: {
         type: String,
-        default: 'white',
+        default: 'default',
         validator: function (value) {
           return [
-            'input',
-            'soft',
             'primary',
             'secondary',
-            'tertiary',
             'success',
             'critical',
-            'black',
-            'white',
-            'grey',
-            'blue',
-            'dark-grey',
-            'true-black',
+            'tertiary',
+            'alternative',
+            'default',
+            'light',
+            'dark',
           ].indexOf(value) !== -1;
         },
       },
@@ -99,18 +95,15 @@
         default: 'default',
         validator: function (value) {
           return [
-            'default',
             'primary',
             'secondary',
-            'tertiary',
             'success',
             'critical',
-            'black',
-            'white',
-            'grey',
-            'blue',
-            'dark-grey',
-            'true-black',
+            'tertiary',
+            'alternative',
+            'default',
+            'light',
+            'dark',
           ].indexOf(value) !== -1;
         },
       },
@@ -123,9 +116,15 @@
         type: Array,
         default(){
           return [
-            'tertiary',
+            'primary',
             'secondary',
-            'blue',
+            'success',
+            'critical',
+            'tertiary',
+            'alternative',
+            'default',
+            'light',
+            'dark',
           ];
         },
         validator: function (value) {
@@ -139,23 +138,18 @@
        */
       countType: {
         type: String,
-        default: 'soft',
+        default: 'light',
         validator: function (value) {
           return [
-            'default',
-            'input',
-            'soft',
             'primary',
             'secondary',
-            'tertiary',
             'success',
             'critical',
-            'black',
-            'white',
-            'grey',
-            'blue',
-            'dark-grey',
-            'true-black',
+            'tertiary',
+            'alternative',
+            'default',
+            'light',
+            'dark',
           ].indexOf(value) !== -1;
         },
       },
@@ -184,7 +178,7 @@
        */
       showRoles: {
         type: Boolean,
-        default: false,
+        default: true,
       },
     },
     data() {

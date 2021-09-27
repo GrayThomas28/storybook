@@ -17,7 +17,7 @@ export default {
           fullname: 'Joe Doe',
           email: 'joe@test.doe',
           pin: '1234',
-          roles: ['Teammate', 'Operator'],
+          roles: [{display_name: 'Teammate'},{name: 'Operator'}],
         },
         {
           id: 456,
@@ -26,7 +26,7 @@ export default {
           fullname: 'Natalie Tron',
           email: 'natalie@test.tron',
           pin: '1234',
-          roles: ['Teammate', 'Operator'],
+          roles: [{display_name: 'Teammate'},{name: 'Operator'}],
         },
         {
           id: 901,
@@ -35,7 +35,7 @@ export default {
           fullname: 'Otto Octavio',
           email: 'otto@test.octavio',
           pin: '1234',
-          roles: ['Teammate', 'Operator'],
+          roles: [{display_name: 'Teammate'},{name: 'Operator'}],
         },
         {
           id: 789,
@@ -44,7 +44,7 @@ export default {
           fullname: 'Xavier Rains',
           email: 'xavier@test.rains',
           pin: '1234',
-          roles: ['Teammate', 'Operator'],
+          roles: [{display_name: 'Teammate'},{name: 'Operator'}],
         },
       ],
       control: {
@@ -53,23 +53,19 @@ export default {
     },
     type: {
       description: 'Background color type.',
-      defaultValue: 'white',
+      defaultValue: 'default',
       control: {
         type: 'select',
         options: [
-          'input',
-          'soft',
           'primary',
           'secondary',
-          'tertiary',
           'success',
           'critical',
-          'black',
-          'white',
-          'grey',
-          'blue',
-          'dark-grey',
-          'true-black',
+          'tertiary',
+          'alternative',
+          'default',
+          'light',
+          'dark',
         ],
       },
     },
@@ -79,18 +75,15 @@ export default {
       control: {
         type: 'select',
         options: [
-          'default',
           'primary',
           'secondary',
-          'tertiary',
           'success',
           'critical',
-          'black',
-          'white',
-          'grey',
-          'blue',
-          'dark-grey',
-          'true-black',
+          'tertiary',
+          'alternative',
+          'default',
+          'light',
+          'dark',
         ],
       },
     },
@@ -98,8 +91,8 @@ export default {
       description: 'List of color types to apply to initials.',
       defaultValue: [
         'tertiary',
-        'secondary',
-        'blue'
+        'critical',
+        'alternative',
       ],
       control: {
         type: 'array',
@@ -107,24 +100,19 @@ export default {
     },
     countType: {
       description: 'Teammates count background color type.',
-      defaultValue: 'soft',
+      defaultValue: 'light',
       control: {
         type: 'select',
         options: [
-          'default',
-          'input',
-          'soft',
           'primary',
           'secondary',
-          'tertiary',
           'success',
           'critical',
-          'black',
-          'white',
-          'grey',
-          'blue',
-          'dark-grey',
-          'true-black',
+          'tertiary',
+          'alternative',
+          'default',
+          'light',
+          'dark',
         ],
       },
     },
@@ -144,10 +132,18 @@ export default {
     },
     showRoles: {
       description: 'Flag that indicates if roles should be visible.',
-      defaultValue: false,
+      defaultValue: true,
       control: {
         type: 'boolean',
       },
+    },
+    /**
+     * Slots
+     */
+    default: {
+      control: 'text',
+      description: 'Teammates text',
+      defaultValue: 'Teammates',
     },
     /**
      * Events
@@ -173,7 +169,7 @@ export const Example = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { TeammateList },
   template: `
-    <teammate-list v-bind="$props" @click="click" @select="select"/>
+    <teammate-list v-bind="$props" @click="click" @select="select">${ args.default }</teammate-list>
   `,
 });
 
