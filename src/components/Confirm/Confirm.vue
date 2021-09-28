@@ -2,8 +2,8 @@
   <div v-show="showConfirm" :class="css">
     <p ref="question" class="confirm-question"><slot></slot></p>
     <div class="ctas">
-      <cta type="critical" @click="cancel">{{cancelLabel}}</cta>
-      <cta :type="confirmType" @click="confirm">{{confirmLabel}}</cta>
+      <cta type="critical" @click.prevent="cancel">{{cancelLabel}}</cta>
+      <cta :type="confirmType" @click.prevent="confirm">{{confirmLabel}}</cta>
     </div>
   </div>
 </template>
@@ -64,6 +64,7 @@
    */
   export default {
     name: 'confirm',
+    inheritAttrs: false,
     components: {
       Cta,
     },
