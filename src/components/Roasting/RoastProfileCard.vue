@@ -17,26 +17,24 @@
       <div class="flex align-center">
         <ul class="flex roast-level" :class="'level-' + roastLevel">
           <li
-            class="border-white border-strong rounded-circle level-1"
+            class="border-primary border-strong level-1"
             :class="[roastLevel === 2 ? 'half' : null, roastLevel > 2 ? 'full' : null]"
           ></li>
           <li
-            class="border-white border-strong rounded-circle level-2"
+            class="border-primary border-strong level-2"
             :class="[roastLevel === 4 ? 'half' : null, roastLevel > 4 ? 'full' : null]"
           ></li>
           <li
-            class="border-white border-strong rounded-circle level-3"
+            class="border-primary border-strong level-3"
             :class="[roastLevel === 6 ? 'half' : null, roastLevel > 6 ? 'full' : null]"
           ></li>
         </ul>
-        <h6><small>{{roastProfile.name}}</small></h6>
+        <h6>{{roastProfile.name}}</h6>
       </div>
       <div class="roast-profile-card-actions flex justify-end">
         <cta
           v-if="showStartRoast"
-          :appearance="ctaAppearance"
           :type="ctaType"
-          :variant="ctaVariant"
           :disabled="isHidden"
           @click.stop="onRoast"
         >
@@ -64,7 +62,7 @@
     padding: 0;
   }
   .roast-profile-card .roast-profile-card-info {
-    padding: 20px;
+    padding: 2rem;
   }
   .roast-profile-card.is-hidden {
     opacity: 0.4;
@@ -74,6 +72,7 @@
     width: 1.6rem;
     height: 1.6rem;
     margin: 0 .5rem 0 0;
+    border-radius: 100%;
   }
   .roast-level li:last-child {
     margin: 0 1.6rem 0 0;
@@ -86,10 +85,25 @@
   }
   .roast-level li.half:before,
   .roast-level li.full:before {
-    background-color: #fff;
+    background-color: #000;
   }
   .roast-level li.half:before {
     transform: translateX(-50%);
+  }
+
+  /* Roaster Theme */
+  .roaster-theme .roast-profile-card {
+    border-radius: 4px;
+  }
+  .roaster-theme .roast-profile-card .roast-profile-card-attachment {
+    height: 12rem;
+  }
+  .roaster-theme .roast-profile-card .roast-profile-card-info {
+    padding: 2.4rem;
+  }
+  .roaster-theme .roast-level li.half:before,
+  .roaster-theme .roast-level li.full:before {
+    background-color: #fff;
   }
 </style>
 
@@ -164,33 +178,14 @@
         default: 'black',
         validator: function (value) {
           return [
-            'black',
-            'blue',
+            'alternative',
             'critical',
-            'dark-grey',
-            'grey',
+            'dark',
+            'light',
             'primary',
             'secondary',
             'success',
             'tertiary',
-            'true-black',
-            'white',
-          ].indexOf(value) !== -1;
-        },
-      },
-      /**
-       * CTA appearance style.
-       * @since 1.0.0
-       * @var {string}
-       */
-      ctaAppearance: {
-        type: String,
-        default: 'white',
-        validator: function (value) {
-          return [
-            'light',
-            'white',
-            'outline'
           ].indexOf(value) !== -1;
         },
       },
@@ -201,39 +196,15 @@
        */
       ctaType: {
         type: String,
-        default: 'plain',
+        default: 'primary',
         validator: function (value) {
           return [
-            'black',
-            'blue',
+            'alternative',
             'critical',
-            'dark-grey',
-            'grey',
-            'plain',
             'primary',
             'secondary',
             'success',
             'tertiary',
-            'true-black',
-          ].indexOf(value) !== -1;
-        },
-      },
-      /**
-       * CTA variation style.
-       * @since 1.0.0
-       * @var {string}
-       */
-      ctaVariant: {
-        type: String,
-        default: 'default',
-        validator: function (value) {
-          return [
-            'default',
-            'round',
-            'no-radius',
-            'circle',
-            'square',
-            'border-thick',
           ].indexOf(value) !== -1;
         },
       },
@@ -294,8 +265,7 @@
         return [
           'roast-profile-card',
           'bg-' + this.type,
-          'color-white',
-          'rounded',
+          'color-primary',
           {
             'is-hidden': this.isHidden,
           },
