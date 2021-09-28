@@ -90,9 +90,9 @@ export default {
     initialsTypes: {
       description: 'List of color types to apply to initials.',
       defaultValue: [
-        'tertiary',
-        'critical',
         'alternative',
+        'critical',
+        'tertiary',
       ],
       control: {
         type: 'array',

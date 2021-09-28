@@ -16,47 +16,32 @@ export default {
     /**
      * Props
      * */
-    appearance: {
+    type: {
       control: {
         type: 'select',
-        options: ['default', 'light', 'white', 'outline'],
+        options: [
+          'alternative',
+          'critical',
+          'primary',
+          'secondary',
+          'success',
+          'tertiary',
+        ],
+      },
+    },
+    size: {
+      control: {
+        type: 'select',
+        options: [
+          'default',
+          'large',
+        ],
       },
     },
     tag: {
       control: {
         type: 'select',
         options: ['a', 'button'],
-      },
-    },
-    type: {
-      control: {
-        type: 'select',
-        options: [
-          'black',
-          'blue',
-          'critical',
-          'dark-grey',
-          'grey',
-          'plain',
-          'primary',
-          'secondary',
-          'success',
-          'tertiary',
-          'true-black',
-        ],
-      },
-    },
-    variant: {
-      control: {
-        type: 'select',
-        options: [
-          'default',
-          'round',
-          'no-radius',
-          'circle',
-          'square',
-          'border-thick',
-        ],
       },
     },
     disabled: {
@@ -91,76 +76,48 @@ export const Import = () => ({
   `,
 });
 
-export const Type = (args, { argTypes }) => ({
+export const TypeWeb = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { Cta },
   template: `
     <div>
       <div class="flex flex-wrap justify-space-around">
-        <cta type="black">black</cta>
-        <cta type="blue">blue</cta>
+        <cta type="alternative">alternative</cta>
         <cta type="critical">critical</cta>
-        <cta type="dark-grey">dark-grey</cta>
-        <cta type="grey">grey</cta>
-        <cta type="plain">plain</cta>
+        <cta>primary</cta>
       </div>
       <br />
       <div class="flex flex-wrap justify-space-around">
-        <cta>primary (default)</cta>
         <cta type="secondary">secondary</cta>
         <cta type="success">success</cta>
         <cta type="tertiary">tertiary</cta>
-        <cta type="true-black">true-black</cta>
       </div>
     </div>
   `,
 });
 
-export const Appearance = (args, { argTypes }) => ({
+export const TypeRoaster = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { Cta },
   template: `
-    <div class="flex justify-space-around">
-      <cta>default</cta>
-      <cta appearance="light">light</cta>
-      <cta appearance="white">white</cta>
-      <cta appearance="outline">outline</cta>
+    <div class="flex justify-space-around roaster-theme bg-primary" style="margin: -3rem -2rem; padding: 2rem;">
+      <cta>primary</cta>
+      <cta type="secondary">secondary</cta>
     </div>
   `,
 });
 
-export const Variant = (args, { argTypes }) => ({
+export const RoasterSize = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { Cta },
   template: `
-    <div>
-      <div class="flex align-start justify-space-around">
-        <cta>default</cta>
-        <cta variant="round">round</cta>
-        <cta variant="no-radius">no-radius</cta>
-      </div>
-      <br />
-      <br />
-      <div class="flex align-start justify-space-around">
-        <div>
-          <cta variant="circle">+</cta>
-          <small>circle</small>
-        </div>
-        <div>
-          <cta variant="square">+</cta>
-          <small>square</small>
-        </div>
-        <cta appearance="outline" variant="border-thick">border-thick</cta>
-      </div>
+    <div class="flex align-center justify-space-around roaster-theme bg-primary" style="margin: -3rem -2rem; padding: 2rem;">
+      <cta>size default</cta>
+      <cta size="large">size large</cta>
     </div>
   `,
 });
 
-/**
- * This is a convenience function that wraps the story in a function.
- * It can be used to set aditional parameters in CSF stories.
- * For MDX stories, params much be set in the params() function.
- */
 export const Tag = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { Cta },

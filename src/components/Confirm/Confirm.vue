@@ -93,17 +93,12 @@
         default: 'primary',
         validator: function (value) {
           return [
-            'black',
-            'blue',
+            'alternative',
             'critical',
-            'dark-grey',
-            'grey',
-            'plain',
             'primary',
             'secondary',
             'success',
             'tertiary',
-            'true-black',
           ].indexOf(value) !== -1;
         },
       },

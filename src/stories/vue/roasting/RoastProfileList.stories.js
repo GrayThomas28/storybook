@@ -53,72 +53,46 @@ export default {
     },
     type: {
       description: 'Background color type.',
-      defaultValue: 'black',
+      defaultValue: 'secondary',
       control: {
         type: 'select',
         options: [
-          'black',
-          'blue',
+          'alternative',
           'critical',
-          'dark-grey',
-          'grey',
+          'dark',
+          'light',
           'primary',
           'secondary',
           'success',
           'tertiary',
-          'true-black',
-          'white',
         ],
       },
     },
     ctaType: {
       description: 'CTA button color type.',
-      defaultValue: 'plain',
+      defaultValue: 'primary',
       control: {
         type: 'select',
         options: [
-          'black',
-          'blue',
+          'alternative',
           'critical',
-          'dark-grey',
-          'grey',
-          'plain',
           'primary',
           'secondary',
           'success',
           'tertiary',
-          'true-black',
-        ],
-      },
-    },
-    checkboxType: {
-      control: {
-        type: 'select',
-        options: [
-          'black',
-          'blue',
-          'critical',
-          'dark-grey',
-          'grey',
-          'primary',
-          'secondary',
-          'success',
-          'tertiary',
-          'true-black',
-          'white',
         ],
       },
     },
     showStartRoast: {
       description: 'Flag that indicates if the cards should display the "Start roast" cta.',
-      defaultValue: true,
+      defaultValue: false,
       control: {
         type: 'boolean',
       },
     },
     enableSelection: {
       description: 'Flag that indicates if roast profiles can be selected and binded to v-model.',
-      defaultValue: false,
+      defaultValue: true,
       control: {
         type: 'boolean',
       },
@@ -192,5 +166,17 @@ export const Import = () => ({
     <code>
       <span class="code-pink">import</span> <span class="code-yellow">{</span> RoastProfileList <span class="code-yellow">}</span> <span class="code-pink">from</span> <span class="code-yellow">'@bellwethercoffee/roasted-vue'</span>;
     </code>
+  `,
+});
+
+export const RoasterThemeRoastProfileList = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { RoastProfileList },
+  template: `
+    <div class="roaster-theme bg-primary" style="margin: -3rem -2rem; padding: 3rem 2rem;">
+      <roast-profile-list v-bind="$props" type="dark" showStartRoast>
+        ${ args.default }
+      </roast-profile-list>
+    </div>
   `,
 });

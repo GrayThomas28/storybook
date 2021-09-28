@@ -20,20 +20,12 @@
        */
       type: {
         type: String,
-        default: 'default',
+        default: 'confirmation',
         validator: function (value) {
           return [
-            'black',
-            'blue',
+            'confirmation',
             'critical',
-            'dark-grey',
-            'default',
-            'green',
-            'input',
-            'success',
-            'tertiary',
-            'true-black',
-            'white',
+            'warning',
           ].indexOf(value) !== -1;
         },
       },
@@ -46,7 +38,6 @@
        */
       classes() {
         return [
-          'alert',
           'alert-' + this.type,
         ];
       },

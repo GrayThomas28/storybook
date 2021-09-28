@@ -6,7 +6,7 @@
     <div
       v-for="roastProfile in roastProfiles"
       v-bind:key="roastProfile.key"
-      class="roast-profile-card-wrapper flex align-center"
+      class="roast-profile-card-wrapper flex align-center border-soft border-bottom"
     >
       <checkbox
         v-if="enableSelection"
@@ -14,7 +14,6 @@
         name="roast-profile-list"
         :val="roastProfile._id"
         @change="onChange"
-        :type="checkboxType"
       />
       <roast-profile-card
         :roast-profile="roastProfile"
@@ -31,11 +30,25 @@
 </template>
 
 <style>
-  .roast-profile-list .roast-profile-card-wrapper {
-    margin-bottom: 20px;
+  .roast-profile-list .checkbox-input {
+    margin: 0;
   }
   .roast-profile-list .roast-profile-card {
     width: 100%;
+  }
+  @media only screen and (max-width: 767px) {
+    .roast-profile-card-wrapper {
+      align-items: flex-start;
+    }
+    .roast-profile-list .checkbox-input {
+      margin: 1.7rem 0;
+    }
+  }
+
+  /* Roaster Theme */
+  .roaster-theme .roast-profile-list .roast-profile-card-wrapper {
+    margin: 0 0 4rem;
+    border: 0;
   }
 </style>
 
@@ -85,7 +98,7 @@
        */
       showStartRoast: {
         type: Boolean,
-        default: true,
+        default: false,
       },
       /**
        * Flag that indicates if this multiple roast profiles can be selected or not.
@@ -94,7 +107,7 @@
        */
       enableSelection: {
         type: Boolean,
-        default: false,
+        default: true,
       },
       /**
        * Flag that indicates if the selected roast profiles should display as hidden.
@@ -112,20 +125,17 @@
        */
       type: {
         type: String,
-        default: 'black',
+        default: 'secondary',
         validator: function (value) {
           return [
-            'black',
-            'blue',
+            'alternative',
             'critical',
-            'dark-grey',
-            'grey',
+            'dark',
+            'light',
             'primary',
             'secondary',
             'success',
             'tertiary',
-            'true-black',
-            'white',
           ].indexOf(value) !== -1;
         },
       },
@@ -136,44 +146,15 @@
        */
       ctaType: {
         type: String,
-        default: 'plain',
-        validator: function (value) {
-          return [
-            'black',
-            'blue',
-            'critical',
-            'dark-grey',
-            'grey',
-            'plain',
-            'primary',
-            'secondary',
-            'success',
-            'tertiary',
-            'true-black',
-          ].indexOf(value) !== -1;
-        },
-      },
-      /**
-       * Checkbox type.
-       * @since 1.0.0
-       * @var {string}
-       */
-      checkboxType: {
-        type: String,
         default: 'primary',
         validator: function (value) {
           return [
-            'black',
-            'blue',
+            'alternative',
             'critical',
-            'dark-grey',
-            'grey',
             'primary',
             'secondary',
             'success',
             'tertiary',
-            'true-black',
-            'white',
           ].indexOf(value) !== -1;
         },
       },

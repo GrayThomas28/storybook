@@ -6,11 +6,11 @@ export default create({
   base: 'light',
 
   colorPrimary: mainTheme.textColor.primary,
-  colorSecondary: mainTheme.textColor.white,
+  colorSecondary: mainTheme.textColor.secondary,
 
   // UI
   appBg: mainTheme.backgroundColor.light,
-  appContentBg: mainTheme.backgroundColor.white,
+  appContentBg: mainTheme.backgroundColor.secondary,
   appBorderColor: '#FFFFFF',
   appBorderRadius: 4,
 
@@ -19,18 +19,18 @@ export default create({
   fontCode: 'monospace',
 
   // Text colors
-  textColor: mainTheme.textColor.default,
-  textInverseColor: mainTheme.textColor.onDark,
+  textColor: mainTheme.textColor.primary,
+  textInverseColor: mainTheme.textColor.secondary,
 
   // Toolbar default and active colors
-  barTextColor: mainTheme.textColor.onDark,
-  barSelectedColor: mainTheme.textColor.onDark,
-  barBg: mainTheme.backgroundColor.trueBlack,
+  barTextColor: mainTheme.textColor.secondary,
+  barSelectedColor: mainTheme.textColor.secondary,
+  barBg: mainTheme.backgroundColor.primary,
 
   // Form colors
-  inputBg: mainTheme.backgroundColor.input,
-  inputBorder: mainTheme.backgroundColor.input,
-  inputTextColor: mainTheme.textColor.default,
+  inputBg: mainTheme.backgroundColor.light,
+  inputBorder: mainTheme.backgroundColor.light,
+  inputTextColor: mainTheme.textColor.primary,
   inputBorderRadius: 5,
 
   brandTitle: 'Roasted | Bellwether Coffee',

@@ -1,6 +1,6 @@
 <template>
   <button :class="classes" @click="scrollToTop()">
-    <icon class="icon-small">arrow_upward</icon>
+    <icon name="ri-arrow-up-line" class="icon-small" />
     <span class="btn-text">
       <slot>Back to top</slot>
     </span>
@@ -17,6 +17,9 @@
     .btn-back-to-top {
       display: none;
     }
+  }
+  .ri-arrow-up-line {
+    color: inherit;
   }
   .btn-text {
     margin: 0 0 0 1rem;
@@ -46,17 +49,12 @@
         default: 'primary',
         validator: function (value) {
           return [
-            'black',
-            'blue',
+            'alternative',
             'critical',
-            'dark-grey',
-            'grey',
-            'plain',
             'primary',
             'secondary',
             'success',
             'tertiary',
-            'true-black',
           ].indexOf(value) !== -1;
         },
       },
@@ -69,7 +67,7 @@
        */
       classes() {
         return [
-          'btn-white btn-back-to-top',
+          'btn-back-to-top',
           'btn-' + this.type,
         ];
       },

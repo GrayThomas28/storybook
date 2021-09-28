@@ -11,17 +11,9 @@ export default {
       control: {
         type: 'select',
         options: [
-          'black',
-          'blue',
+          'confirmation',
           'critical',
-          'dark-grey',
-          'default',
-          'green',
-          'input',
-          'success',
-          'tertiary',
-          'true-black',
-          'white',
+          'warning',
         ],
       },
     },
@@ -50,16 +42,10 @@ export const Import = () => ({
   `,
 });
 
-export const TypeBlack = (args, { argTypes }) => ({
+export const TypeConfirmation = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { Alert },
-  template: '<alert type="black">Alert Black</alert>',
-});
-
-export const TypeBlue = (args, { argTypes }) => ({
-  props: Object.keys(argTypes),
-  components: { Alert },
-  template: '<alert type="blue">Alert Blue</alert>',
+  template: '<alert type="confirmation">Alert Confirmation</alert>',
 });
 
 export const TypeCritical = (args, { argTypes }) => ({
@@ -68,51 +54,19 @@ export const TypeCritical = (args, { argTypes }) => ({
   template: '<alert type="critical">Alert Critical</alert>',
 });
 
-export const TypeDarkGrey = (args, { argTypes }) => ({
+export const TypeWarning = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { Alert },
-  template: '<alert type="dark-grey">Alert Dark Grey</alert>',
+  template: '<alert type="warning">Alert Warning</alert>',
 });
 
-export const TypeDefault = (args, { argTypes }) => ({
+export const TypeAlertWithIcon = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { Alert },
-  template: '<alert>Alert Default</alert>',
-});
-
-export const TypeGreen = (args, { argTypes }) => ({
-  props: Object.keys(argTypes),
-  components: { Alert },
-  template: '<alert type="green">Alert Green</alert>',
-});
-
-export const TypeInput = (args, { argTypes }) => ({
-  props: Object.keys(argTypes),
-  components: { Alert },
-  template: '<alert type="input">Alert Input</alert>',
-});
-
-export const TypeSuccess = (args, { argTypes }) => ({
-  props: Object.keys(argTypes),
-  components: { Alert },
-  template: '<alert type="success">Alert Success</alert>',
-});
-
-
-export const TypeTertiary = (args, { argTypes }) => ({
-  props: Object.keys(argTypes),
-  components: { Alert },
-  template: '<alert type="tertiary">Alert Tertiary</alert>',
-});
-
-export const TypeTrueBlack = (args, { argTypes }) => ({
-  props: Object.keys(argTypes),
-  components: { Alert },
-  template: '<alert type="true-black">Alert TrueBlack</alert>',
-});
-
-export const TypeWhite = (args, { argTypes }) => ({
-  props: Object.keys(argTypes),
-  components: { Alert },
-  template: '<alert type="white">Alert White</alert>',
+  template: `
+    <alert type="confirmation">
+      <i class="ri-information-line"></i>
+      Alert with icon
+    </alert>
+  `,
 });

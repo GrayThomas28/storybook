@@ -63,32 +63,9 @@ export default {
       control: {
         type: 'select',
         options: [
-          'primary',
-          'secondary',
-          'success',
-          'critical',
-          'tertiary',
           'alternative',
-          'default',
-          'light',
-          'dark',
-        ],
-      },
-    },
-    initialsTextType: {
-      description: 'Name initials text color type.',
-      defaultValue: 'secondary',
-      control: {
-        type: 'select',
-        options: [
-          'primary',
-          'secondary',
-          'success',
           'critical',
           'tertiary',
-          'light',
-          'dark',
-          'default',
         ],
       },
     },

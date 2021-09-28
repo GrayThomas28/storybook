@@ -11,16 +11,10 @@ export default {
       control: {
         type: 'select',
         options: [
-          'blue',
+          'alternative',
           'critical',
-          'dark-grey',
-          'default',
-          'grey',
-          'input',
-          'primary',
-          'secondary',
+          'success',
           'tertiary',
-          'true-black',
         ],
       },
     },
@@ -49,10 +43,10 @@ export const Import = () => ({
   `,
 });
 
-export const TypeBlue = (args, { argTypes }) => ({
+export const TypeAlternative = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { Badge },
-  template: '<badge type="blue">Badge Blue</badge>',
+  template: '<badge type="alternative">Badge Alternative</badge>',
 });
 
 export const TypeCritical = (args, { argTypes }) => ({
@@ -61,50 +55,14 @@ export const TypeCritical = (args, { argTypes }) => ({
   template: '<badge type="critical">Badge Critical</badge>',
 });
 
-export const TypeDarkGrey = (args, { argTypes }) => ({
+export const TypeSuccess = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { Badge },
-  template: '<badge type="dark-grey">Badge Dark Grey</badge>',
-});
-
-export const TypeDefault = (args, { argTypes }) => ({
-  props: Object.keys(argTypes),
-  components: { Badge },
-  template: '<badge type="default">Badge Default</badge>',
-});
-
-export const TypeGrey = (args, { argTypes }) => ({
-  props: Object.keys(argTypes),
-  components: { Badge },
-  template: '<badge type="grey">Badge Grey</badge>',
-});
-
-export const TypeInput = (args, { argTypes }) => ({
-  props: Object.keys(argTypes),
-  components: { Badge },
-  template: '<badge type="input">Badge Input</badge>',
-});
-
-export const TypePrimary = (args, { argTypes }) => ({
-  props: Object.keys(argTypes),
-  components: { Badge },
-  template: '<badge type="primary">Badge Primary</badge>',
-});
-
-export const TypeSecondary = (args, { argTypes }) => ({
-  props: Object.keys(argTypes),
-  components: { Badge },
-  template: '<badge type="secondary">Badge Secondary</badge>',
+  template: '<badge type="success">Badge Success</badge>',
 });
 
 export const TypeTertiary = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { Badge },
   template: '<badge type="tertiary">Badge Tertiary</badge>',
-});
-
-export const TypeTrueBlack = (args, { argTypes }) => ({
-  props: Object.keys(argTypes),
-  components: { Badge },
-  template: '<badge type="true-black">Badge True Black</badge>',
 });
