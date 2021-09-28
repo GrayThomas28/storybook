@@ -35,7 +35,7 @@ export default {
     },
     type: {
       description: 'Background color type.',
-      defaultValue: 'black',
+      defaultValue: 'secondary',
       control: {
         type: 'select',
         options: [
@@ -67,7 +67,7 @@ export default {
     },
     showStartRoast: {
       description: 'Flag that indicates if the card should display the "Start roast" cta.',
-      defaultValue: true,
+      defaultValue: false,
       control: {
         type: 'boolean',
       },
@@ -144,7 +144,7 @@ export const RoasterThemeRoastProfileCard = (args, { argTypes }) => ({
   components: { RoastProfileCard },
   template: `
     <div class="roaster-theme bg-primary" style="margin: -3rem -2rem; padding: 3rem 2rem;">
-      <roast-profile-card v-bind="$props" @roast="roast" type="dark">
+      <roast-profile-card v-bind="$props" @roast="roast" type="dark" showStartRoast>
         ${ args.default }
       </roast-profile-card>
     </div>

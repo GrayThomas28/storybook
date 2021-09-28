@@ -13,19 +13,19 @@
       />
     </div>
     <div class="roast-profile-card-info">
-      <h4 v-if="beanName">{{beanName}}</h4>
+      <h3 v-if="beanName">{{beanName}}</h3>
       <div class="flex align-center">
         <ul class="flex roast-level" :class="'level-' + roastLevel">
           <li
-            class="border-primary border-strong level-1"
+            class="level-1"
             :class="[roastLevel === 2 ? 'half' : null, roastLevel > 2 ? 'full' : null]"
           ></li>
           <li
-            class="border-primary border-strong level-2"
+            class="level-2"
             :class="[roastLevel === 4 ? 'half' : null, roastLevel > 4 ? 'full' : null]"
           ></li>
           <li
-            class="border-primary border-strong level-3"
+            class="level-3"
             :class="[roastLevel === 6 ? 'half' : null, roastLevel > 6 ? 'full' : null]"
           ></li>
         </ul>
@@ -46,6 +46,7 @@
 </template>
 
 <style>
+  /* Web Theme */
   .roast-profile-card {
     position: relative;
   }
@@ -54,24 +55,32 @@
     width: 100%;
     height: calc(100%);
   }
-  .roast-profile-card h4 {
-    margin: 0 0 1.2rem;
+  .roast-profile-card h3 {
+    width: 40%;
+    margin: 0 1.6rem 0 0;
   }
   .roast-profile-card h6 {
     margin: 0;
     padding: 0;
   }
+  .roast-profile-card .roast-profile-card-attachment {
+    display: none;
+  }
   .roast-profile-card .roast-profile-card-info {
-    padding: 2rem;
+    display: flex;
+    padding: 1.7rem 1.9rem;
   }
   .roast-profile-card.is-hidden {
     opacity: 0.4;
   }
+
+  /* Roast Level */
   .roast-level li {
     overflow: hidden;
     width: 1.6rem;
     height: 1.6rem;
     margin: 0 .5rem 0 0;
+    background-color: #E0E0E0;
     border-radius: 100%;
   }
   .roast-level li:last-child {
@@ -95,11 +104,21 @@
   .roaster-theme .roast-profile-card {
     border-radius: 4px;
   }
+  .roaster-theme .roast-profile-card h3 {
+    width: 100%;
+    font-size: 2.8rem;
+    margin: 0 0 1.2rem;
+  }
   .roaster-theme .roast-profile-card .roast-profile-card-attachment {
-    height: 12rem;
+    display: block;
   }
   .roaster-theme .roast-profile-card .roast-profile-card-info {
+    display: block;
     padding: 2.4rem;
+  }
+  .roaster-theme .roast-level li {
+    background-color: transparent;
+    border: 2px solid #fff;
   }
   .roaster-theme .roast-level li.half:before,
   .roaster-theme .roast-level li.full:before {
@@ -157,7 +176,7 @@
        */
       showStartRoast: {
         type: Boolean,
-        default: true,
+        default: false,
       },
       /**
        * Flag that indicates if this card should display as hidden.
@@ -175,7 +194,7 @@
        */
       type: {
         type: String,
-        default: 'black',
+        default: 'secondary',
         validator: function (value) {
           return [
             'alternative',
