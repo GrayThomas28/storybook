@@ -67,11 +67,20 @@
     display: none;
   }
   .roast-profile-card .roast-profile-card-info {
-    display: flex;
     padding: 1.7rem 1.9rem;
   }
   .roast-profile-card.is-hidden {
     opacity: 0.4;
+  }
+  @media only screen and (min-width: 768px) {
+    .roast-profile-card .roast-profile-card-info {
+      display: flex;
+    }
+  }
+  @media only screen and (max-width: 767px) {
+    .roast-profile-card h3 {
+      margin: 0 0 1.8rem;
+    }
   }
 
   /* Roast Level */
