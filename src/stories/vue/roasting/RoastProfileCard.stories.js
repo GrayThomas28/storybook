@@ -12,6 +12,7 @@ export default {
       defaultValue: {
         _id: 123,
         name: 'Medium',
+        roastLevel: 2,
         beanData: {
           name: 'Cafe 1980',
           cover: {
@@ -24,13 +25,6 @@ export default {
       },
       control: {
         type: 'object',
-      },
-    },
-    roastLevel: {
-      defaultValue: 1,
-      control: {
-        type: 'select',
-        options: [1, 2, 3, 4, 5, 6, 7],
       },
     },
     type: {
