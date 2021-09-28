@@ -4,7 +4,6 @@
       ref="input"
       type="checkbox"
       :id="name"
-      :class="css"
       :name="name"
       :value="val"
       @change="onChange"
@@ -40,63 +39,11 @@
         required: true,
       },
       /**
-       * Handles checkbox size (default | small).
-       * @since 1.0.0
-       * @var {bool}
-       */
-      size: {
-        type: String,
-        default: 'default',
-        validator: function (value) {
-          return [
-            'default',
-            'small',
-          ].indexOf(value) !== -1;
-        },
-      },
-      /**
-       * Checkbox type.
-       * @since 1.0.0
-       * @var {string}
-       */
-      type: {
-        type: String,
-        default: 'primary',
-        validator: function (value) {
-          return [
-            'black',
-            'blue',
-            'critical',
-            'dark-grey',
-            'grey',
-            'primary',
-            'secondary',
-            'success',
-            'tertiary',
-            'true-black',
-            'white',
-          ].indexOf(value) !== -1;
-        },
-      },
-      /**
        * Checkbox value.
        * @since 1.0.0
        */
       val: {
         default: 'yes',
-      },
-    },
-    computed: {
-      /**
-       * Returns list of CSS classes to apply to main element.
-       * @since 1.0.0
-       * @return {array}
-       */
-      css() {
-        return [ {
-          'input-small': this.size === 'small',
-          [`input-${this.type}`]: true,
-        }, ];
       },
     },
     data() {

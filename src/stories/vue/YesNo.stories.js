@@ -36,24 +36,6 @@ export default {
         type: 'object',
       },
     },
-    type: {
-      control: {
-        type: 'select',
-        options: [
-          'black',
-          'blue',
-          'critical',
-          'dark-grey',
-          'grey',
-          'primary',
-          'secondary',
-          'success',
-          'tertiary',
-          'true-black',
-          'white',
-        ],
-      },
-    },
     value: {
       description: '[v-model] value',
       defaultValue: undefined,

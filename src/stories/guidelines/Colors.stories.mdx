@@ -8,7 +8,7 @@ import { colors, mainTheme } from '../../themes';
 <style>{`
   .sbdocs-wrapper {
     padding: 8rem 0 12rem;
-    background-color: #F4F5F9;
+    background-color: ${mainTheme.backgroundColor.light};
   }
 }
 `}</style>
@@ -26,214 +26,367 @@ export const Section = styled.section`
 
 export const ColorPalette = styled.ul`
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
   grid-gap: 2px;
-  list-style: none;
-  margin: 0 auto 4.5rem;
-  padding: 4.5rem 5.5rem;
+  margin: 0 0 4.5rem;
+  padding: 4.5rem 3.5rem;
+  @media only screen and (max-width: 900px) {
+    padding: 3.5rem 2.5rem;
+  }
   li {
     margin: 2rem !important;
-    .bg-calm-lavendar {
-      background-color: ${colors.purple.p2};
+    color: inherit;
+    .color-box {
+      height: 8rem;
+      padding: 1rem;
+      &:last-of-type {
+        height: 4rem;
+        margin: 0 0 4.2rem;
+      }
     }
-    .bg-copper-blossom {
-      background-color: ${colors.red.r2};
+    &.boxes-small .color-box {
+      height: 4rem;
     }
-    .bg-go-green-print {
-      background-color: ${colors.green.g2};
-    }
-    div {
-      height: 15rem;
-      margin: 0 0 1.5rem;
+    h4,
+    p {
+      color: inherit;
     }
     p {
-      font-size: ${mainTheme.font.size.constant.textSmall};
+      font-size: 1.4rem;
       margin: 0 0 .5rem;
     }
-  }
-  &.bg-true-black p {
-    color: ${mainTheme.textColor.white} !important;
   }
 `
 
 <Section>
-  <h1>Colors</h1>
+  <h1 className="text-center">Colors</h1>
   <h2>Themes</h2>
   <article>
-    <h3>Light</h3>
-    <ColorPalette className="flex flex-wrap bg-white">
-      <li>
-        <div className="bg-primary"></div>
-        <p><strong>Vibrant Lavendar</strong></p>
-        <p>#7876E0</p>
-        <p>rgb(120, 118, 224)</p>
+    <h3>Web</h3>
+    <ColorPalette className="flex flex-wrap bg-secondary">
+      <li class="boxes-small">
+        <h4>Grayscale</h4>
+        <div class="flex align-center justify-space-between bg-primary color-secondary color-box">
+          <small>1000</small>
+          <small>#000000</small>
+        </div>
+        <div class="flex align-center justify-space-between bg-dark color-secondary color-box">
+          <small>900</small>
+          <small>#212121</small>
+        </div>
+        <div
+          class="flex align-center justify-space-between color-secondary color-box"
+          style={{background: "#424242"}}
+        >
+          <small>800</small>
+          <small>#424242</small>
+        </div>
+        <div
+          class="flex align-center justify-space-between color-secondary color-box"
+          style={{background: "#616161"}}
+        >
+          <small>700</small>
+          <small>#616161</small>
+        </div>
+        <div
+          class="flex align-center justify-space-between color-secondary color-box"
+          style={{background: "#757575"}}
+        >
+          <small>600</small>
+          <small>#757575</small>
+        </div>
+        <br/>
+        <div
+          class="flex align-center justify-space-between color-box"
+          style={{background: "#9E9E9E"}}
+        >
+          <small>500</small>
+          <small>#9E9E9E</small>
+        </div>
+        <div
+          class="flex align-center justify-space-between color-box"
+          style={{background: "#BDBDBD"}}
+        >
+          <small>400</small>
+          <small>#BDBDBD</small>
+        </div>
+        <div
+          class="flex align-center justify-space-between color-box"
+          style={{background: "#E0E0E0"}}
+        >
+          <small>300</small>
+          <small>#E0E0E0</small>
+        </div>
+        <div
+          class="flex align-center justify-space-between color-box"
+          style={{background: "#EEEEEE"}}
+        >
+          <small>200</small>
+          <small>#EEEEEE</small>
+        </div>
+        <div class="flex align-center justify-space-between bg-light color-box">
+          <small>100</small>
+          <small>#F5F5F5</small>
+        </div>
+        <div
+          class="flex align-center justify-space-between color-box"
+          style={{background: "#FAFAFA"}}
+        >
+          <small>50</small>
+          <small>#FAFAFA</small>
+        </div>
+        <div class="flex align-center justify-space-between bg-secondary color-box">
+          <small>0</small>
+          <small>#FFFFFF</small>
+        </div>
+        <p class="color-true-black">Grayscale 1000 for text</p>
+        <p style={{color: "#616161"}}>Grayscale 600 - 900 for accent text</p>
+        <p class="color-grey">Grayscale 50 - 500 for structure</p>
       </li>
       <li>
-        <div className="bg-calm-lavendar"></div>
-        <p><strong>Calm Lavendar</strong></p>
-        <p>#7C7CB6</p>
-        <p>rgb(124, 124, 182)</p>
+        <h4>Orange</h4>
+        <div
+          class="flex align-center justify-space-between color-secondary color-box"
+          style={{background: "#B15118"}}
+        >
+          <small>700</small>
+          <small>#B15118</small>
+        </div>
+        <div
+          class="flex align-center justify-space-between color-box"
+          style={{background: "#D57D3B"}}
+        >
+          <small>200</small>
+          <small>#D57D3B</small>
+        </div>
+        <div
+          class="flex align-center justify-space-between color-box"
+          style={{background: "#FF7A00"}}
+        >
+          <small>300</small>
+          <small>#FF7A00</small>
+        </div>
+        <p>Orange for graphics and illustrations</p>
       </li>
       <li>
-        <div className="bg-critical"></div>
-        <p><strong>Morning Jolt</strong></p>
-        <p>#E56754</p>
-        <p>rgb(229, 103, 84)</p>
+        <h4>Red</h4>
+        <div
+          class="flex align-center justify-space-between color-secondary color-box"
+          style={{background: "#963F3B"}}
+        >
+          <small>700</small>
+          <small>#963F3B</small>
+        </div>
+        <div
+          class="flex align-center justify-space-between color-box"
+          style={{background: "#E56655"}}
+        >
+          <small>200</small>
+          <small>#E56655</small>
+        </div>
+        <div class="flex align-center justify-space-between bg-critical color-box">
+          <small>300</small>
+          <small>#EB4626</small>
+        </div>
+        <p>Red for graphics, illustrations and alerts</p>
       </li>
       <li>
-        <div className="bg-copper-blossom"></div>
-        <p><strong>Copper Blossom</strong></p>
-        <p>#ECBEAA</p>
-        <p>rgb(236, 190, 170)</p>
+        <h4>Yellow</h4>
+        <div
+          class="flex align-center justify-space-between color-secondary color-box"
+          style={{background: "#C38717"}}
+        >
+          <small>700</small>
+          <small>#C38717</small>
+        </div>
+        <div
+          class="flex align-center justify-space-between color-box"
+          style={{background: "#F3BE5C"}}
+        >
+          <small>200</small>
+          <small>#F3BE5C</small>
+        </div>
+        <div class="flex align-center justify-space-between bg-tertiary color-box">
+          <small>300</small>
+          <small>#FCC419</small>
+        </div>
+        <p>Yellow for graphics, illustrations and alerts</p>
       </li>
       <li>
-        <div className="bg-success"></div>
-        <p><strong>Go Green</strong></p>
-        <p>#06D6A0</p>
-        <p>rgb(6, 214, 160)</p>
+        <h4>Green</h4>
+        <div
+          class="flex align-center justify-space-between color-secondary color-box"
+          style={{background: "#41864D"}}
+        >
+          <small>700</small>
+          <small>#41864D</small>
+        </div>
+        <div
+          class="flex align-center justify-space-between color-box"
+          style={{background: "#B3C95D"}}
+        >
+          <small>200</small>
+          <small>#B3C95D</small>
+        </div>
+        <div class="flex align-center justify-space-between bg-success color-box">
+          <small>300</small>
+          <small>#6FB80F</small>
+        </div>
+        <p>Green for primary CTAs, graphics and illustrations</p>
       </li>
       <li>
-        <div className="bg-go-green-print"></div>
-        <p><strong>Go Green Print</strong></p>
-        <p>#7ED6A1</p>
-        <p>rgb(126, 214, 161)</p>
-      </li>
-      <li>
-        <div className="bg-tertiary"></div>
-        <p><strong>Yellow</strong></p>
-        <p>#F3BE5C</p>
-        <p>rgb(243, 190, 92)</p>
-      </li>
-      <li>
-        <div className="bg-blue"></div>
-        <p><strong>Blue</strong></p>
-        <p>#00BCFE</p>
-        <p>rgb(0, 186, 254)</p>
-      </li>
-      <li>
-        <div className="bg-true-black"></div>
-        <p><strong>Black</strong></p>
-        <p>#000000</p>
-        <p>rgb(0, 0, 0)</p>
-      </li>
-      <li>
-        <div className="bg-black"></div>
-        <p><strong>Bellwether Black</strong></p>
-        <p>#3B3B3B</p>
-        <p>rgb(59, 59, 59)</p>
-      </li>
-      <li>
-        <div className="bg-dark-grey"></div>
-        <p><strong>Dark Grey</strong></p>
-        <p>#525157</p>
-        <p>rgb(82, 81, 87)</p>
-      </li>
-      <li>
-        <div className="bg-grey"></div>
-        <p><strong>Light Grey</strong></p>
-        <p>#BDBDBD</p>
-        <p>rgb(189, 189, 189)</p>
-      </li>
-      <li>
-        <div className="bg-input"></div>
-        <p><strong>Milky Grey</strong></p>
-        <p>#F4F5F9</p>
-        <p>rgb(244, 245, 249)</p>
-      </li>
-      <li>
-        <div className="bg-white border-grey"></div>
-        <p><strong>White</strong></p>
-        <p>#FFFFFF</p>
-        <p>rgb(255, 255, 255)</p>
+        <h4>Blue</h4>
+        <div
+          class="flex align-center justify-space-between color-secondary color-box"
+          style={{background: "#2B7FA4"}}
+        >
+          <small>700</small>
+          <small>#2B7FA4</small>
+        </div>
+        <div
+          class="flex align-center justify-space-between color-box"
+          style={{background: "#92D2E6"}}
+        >
+          <small>200</small>
+          <small>#92D2E6</small>
+        </div>
+        <div class="flex align-center justify-space-between bg-alternative color-box">
+          <small>300</small>
+          <small>#00C5FF</small>
+        </div>
+        <p>Blue for graphics and illustrations</p>
       </li>
     </ColorPalette>
   </article>
   <article>
-    <h3>Dark</h3>
-    <ColorPalette className="flex flex-wrap bg-true-black">
-      <li>
-        <div className="bg-primary"></div>
-        <p><strong>Vibrant Lavendar</strong></p>
-        <p>#7876E0</p>
-        <p>rgb(120, 118, 224)</p>
+    <h3>Roaster</h3>
+    <ColorPalette className="flex flex-wrap bg-primary roaster-theme">
+      <li class="boxes-small">
+        <h4>Grayscale</h4>
+        <div
+          class="flex align-center justify-space-between color-box"
+          style={{background: "#07070E"}}
+        >
+          <small>dark-100</small>
+          <small>#07070E</small>
+        </div>
+        <div
+          class="flex align-center justify-space-between color-box"
+          style={{background: "#0F0F13"}}
+        >
+          <small>dark-60</small>
+          <small>#0F0F13</small>
+        </div>
+        <div
+          class="flex align-center justify-space-between color-box"
+          style={{background: "#181819"}}
+        >
+          <small>dark-10</small>
+          <small>#181819</small>
+        </div>
+        <br/>
+        <div
+          class="flex align-center justify-space-between color-box"
+          style={{background: "#222327"}}
+        >
+          <small>dark-grey-100</small>
+          <small>#222327</small>
+        </div>
+        <div
+          class="flex align-center justify-space-between color-box"
+          style={{background: "#4A4C56"}}
+        >
+          <small>base-grey-100</small>
+          <small>#4A4C56</small>
+        </div>
+        <div
+          class="flex align-center justify-space-between color-box"
+          style={{background: "#ACACB1"}}
+        >
+          <small>grey-100</small>
+          <small>#ACACB1</small>
+        </div>
+        <br/>
+        <div
+          class="flex align-center justify-space-between color-box"
+          style={{background: "#313131"}}
+        >
+          <small>white-10</small>
+          <small>#313131</small>
+        </div>
+        <div
+          class="flex align-center justify-space-between color-box"
+          style={{background: "#484848"}}
+        >
+          <small>white-20</small>
+          <small>#484848</small>
+        </div>
+        <div
+          class="flex align-center justify-space-between color-secondary color-box"
+          style={{background: "#767676"}}
+        >
+          <small>white-40</small>
+          <small>#767676</small>
+        </div>
+        <div
+          class="flex align-center justify-space-between color-secondary color-box"
+          style={{background: "#A3A3A3"}}
+        >
+          <small>white-60</small>
+          <small>#A3A3A3</small>
+        </div>
+        <div
+          class="flex align-center justify-space-between color-secondary color-box"
+          style={{background: "#D1D1D1"}}
+        >
+          <small>white-80</small>
+          <small>#D1D1D1</small>
+        </div>
+        <div class="flex align-center justify-space-between bg-secondary color-secondary color-box">
+          <small>white-100</small>
+          <small>#FFFFFF</small>
+        </div>
+        <p>White 100 - 40 for text</p>
       </li>
       <li>
-        <div className="bg-calm-lavendar"></div>
-        <p><strong>Calm Lavendar</strong></p>
-        <p>#7C7CB6</p>
-        <p>rgb(124, 124, 182)</p>
+        <h4>Red</h4>
+        <div
+          class="flex align-center justify-space-between color-box"
+          style={{background: "#E56655"}}
+        >
+          <small>200</small>
+          <small>#E56655</small>
+        </div>
       </li>
       <li>
-        <div className="bg-critical"></div>
-        <p><strong>Morning Jolt</strong></p>
-        <p>#E56754</p>
-        <p>rgb(229, 103, 84)</p>
+        <h4>Yellow</h4>
+        <div
+          class="flex align-center justify-space-between color-box"
+          style={{background: "#F3BE5C"}}
+        >
+          <small>200</small>
+          <small>#F3BE5C</small>
+        </div>
       </li>
       <li>
-        <div className="bg-copper-blossom"></div>
-        <p><strong>Copper Blossom</strong></p>
-        <p>#ECBEAA</p>
-        <p>rgb(236, 190, 170)</p>
+        <h4>Green</h4>
+        <div
+          class="flex align-center justify-space-between color-box"
+          style={{background: "#4EE794"}}
+        >
+          <small>100</small>
+          <small>#4EE794</small>
+        </div>
       </li>
       <li>
-        <div className="bg-success"></div>
-        <p><strong>Go Green</strong></p>
-        <p>#06D6A0</p>
-        <p>rgb(6, 214, 160)</p>
-      </li>
-      <li>
-        <div className="bg-go-green-print"></div>
-        <p><strong>Go Green Print</strong></p>
-        <p>#7ED6A1</p>
-        <p>rgb(126, 214, 161)</p>
-      </li>
-      <li>
-        <div className="bg-tertiary"></div>
-        <p><strong>Yellow</strong></p>
-        <p>#F3BE5C</p>
-        <p>rgb(243, 190, 92)</p>
-      </li>
-      <li>
-        <div className="bg-blue"></div>
-        <p><strong>Blue</strong></p>
-        <p>#00BCFE</p>
-        <p>rgb(0, 186, 254)</p>
-      </li>
-      <li>
-        <div className="bg-true-black border-grey"></div>
-        <p><strong>Black</strong></p>
-        <p>#000000</p>
-        <p>rgb(0, 0, 0)</p>
-      </li>
-      <li>
-        <div className="bg-black"></div>
-        <p><strong>Bellwether Black</strong></p>
-        <p>#3B3B3B</p>
-        <p>rgb(59, 59, 59)</p>
-      </li>
-      <li>
-        <div className="bg-dark-grey"></div>
-        <p><strong>Dark Grey</strong></p>
-        <p>#525157</p>
-        <p>rgb(82, 81, 87)</p>
-      </li>
-      <li>
-        <div className="bg-grey"></div>
-        <p><strong>Light Grey</strong></p>
-        <p>#BDBDBD</p>
-        <p>rgb(189, 189, 189)</p>
-      </li>
-      <li>
-        <div className="bg-input"></div>
-        <p><strong>Milky Grey</strong></p>
-        <p>#F4F5F9</p>
-        <p>rgb(244, 245, 249)</p>
-      </li>
-      <li>
-        <div className="bg-white"></div>
-        <p><strong>White</strong></p>
-        <p>#FFFFFF</p>
-        <p>rgb(255, 255, 255)</p>
+        <h4>Blue</h4>
+        <div
+          class="flex align-center justify-space-between color-secondary color-box"
+          style={{background: "#2B7FA4"}}
+        >
+          <small>700</small>
+          <small>#2B7FA4</small>
+        </div>
       </li>
     </ColorPalette>
   </article>

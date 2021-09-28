@@ -17,11 +17,11 @@
   }
 
   @keyframes bw-switch-fill-alt {
-    0%   { fill: #3b3b3b; }
-    25%  { fill: #7876E0; }
-    50%  { fill: #3b3b3b; }
-    75%  { fill: #7876E0; }
-    100% { fill: #3b3b3b; }
+    0%   { fill: #000000; }
+    25%  { fill: #00C5FF; }
+    50%  { fill: #000000; }
+    75%  { fill: #00C5FF; }
+    100% { fill: #000000; }
   }
 
   .bw-loader {
@@ -58,7 +58,7 @@
     animation: bw-rotate 4s infinite;
   }
   .bw-loader svg path {
-    fill: #3B3B3B;
+    fill: #000000;
     animation: bw-switch-fill-alt 4s infinite;
   }
 </style>

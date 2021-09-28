@@ -8,14 +8,18 @@ export const parameters = {
     values: [
       {
         name: 'White',
-        value: mainTheme.backgroundColor.white,
+        value: mainTheme.backgroundColor.secondary,
+      },
+      {
+        name: 'Black',
+        value: mainTheme.backgroundColor.primary,
       },
       {
         name: 'Dark',
-        value: mainTheme.backgroundColor.trueBlack,
+        value: mainTheme.backgroundColor.dark,
       },
       {
-        name: 'Light Grey',
+        name: 'Light',
         value: mainTheme.backgroundColor.light,
       },
     ],

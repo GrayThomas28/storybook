@@ -8,7 +8,7 @@ import { mainTheme } from '../../themes';
 <style>{`
   .sbdocs-wrapper {
     padding: 8rem 0 12rem;
-    background-color: #F4F5F9;
+    background-color: ${mainTheme.backgroundColor.light};
   }
   `}</style>
 
@@ -23,6 +23,11 @@ export const Section = styled.section`
   }
   a {
     color: ${mainTheme.textColor.primary} !important;
+  }
+  code {
+    width: auto;
+    background-color: ${mainTheme.backgroundColor.dark};
+    color: ${mainTheme.textColor.secondary};
   }
 `
 

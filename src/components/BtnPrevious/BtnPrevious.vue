@@ -1,6 +1,6 @@
 <template>
   <a v-show="showButton" :class="classes" @click="goToPreviousPage()">
-    <icon class="icon-small">arrow_back</icon>
+    <icon name="ri-arrow-left-line" class="icon-small"></icon>
     <span class="btn-text">
       <slot>Previous</slot>
     </span>
@@ -8,6 +8,9 @@
 </template>
 
 <style scoped>
+  .ri-arrow-left-line {
+    color: inherit;
+  }
   .btn-text {
     margin: 0 0 0 1rem;
   }
@@ -41,17 +44,12 @@
         default: 'primary',
         validator: function (value) {
           return [
-            'black',
-            'blue',
+            'alternative',
             'critical',
-            'dark-grey',
-            'grey',
-            'plain',
             'primary',
             'secondary',
             'success',
             'tertiary',
-            'true-black',
           ].indexOf(value) !== -1;
         },
       },
@@ -79,7 +77,7 @@
        */
       classes() {
         return [
-          'btn-white btn-previous',
+          'btn-previous',
           'btn-' + this.type,
         ];
       },

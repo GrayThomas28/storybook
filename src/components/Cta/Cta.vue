@@ -15,17 +15,6 @@
     inheritAttrs: false,
     props: {
       /**
-       * CTA appearance style.
-       * @since 1.0.0
-       * @var {string}
-       */
-      appearance: {
-        type: String,
-        validator: function (value) {
-          return ['light', 'white', 'outline'].indexOf(value) !== -1;
-        },
-      },
-      /**
        * CTA tag (button or a).
        * @since 1.0.0
        * @var {string}
@@ -50,34 +39,27 @@
         default: 'primary',
         validator: function (value) {
           return [
-            'black',
-            'blue',
+            'alternative',
             'critical',
-            'dark-grey',
-            'grey',
-            'plain',
             'primary',
             'secondary',
             'success',
             'tertiary',
-            'true-black',
           ].indexOf(value) !== -1;
         },
       },
       /**
-       * CTA variation style.
+       * Roaster CTA size.
        * @since 1.0.0
        * @var {string}
        */
-      variant: {
+      size: {
         type: String,
+        default: 'default',
         validator: function (value) {
           return [
-            'round',
-            'no-radius',
-            'circle',
-            'square',
-            'border-thick',
+            'default',
+            'large',
           ].indexOf(value) !== -1;
         },
       },
@@ -99,9 +81,8 @@
        */
       classes() {
         return {
-          [`btn-${this.appearance}`]: true,
           [`btn-${this.type}`]: true,
-          [`btn-${this.variant}`]: true,
+          [this.size === 'large' ? 'btn-large' : null] : true,
         };
       },
     },

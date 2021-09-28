@@ -1,14 +1,14 @@
-import { Meta, Preview } from '@storybook/addon-docs/blocks';
-import { styled } from '@storybook/theming';
+import { Meta, Preview } from "@storybook/addon-docs/blocks";
+import { styled } from "@storybook/theming";
 
-import { mainTheme } from '../../themes';
+import { mainTheme } from "../../themes";
 
 <Meta title="Guidelines/Typography" />
 
 <style>{`
   .sbdocs-wrapper {
     padding: 8rem 0 12rem;
-    background-color: #F4F5F9;
+    background-color: ${mainTheme.backgroundColor.light};
   }
   .sbdocs-preview {
     margin: 0;
@@ -18,22 +18,28 @@ import { mainTheme } from '../../themes';
 `}</style>
 
 export const Section = styled.section`
+  .roaster-theme {
+    background-color: ${mainTheme.backgroundColor.primary};
+    color: ${mainTheme.textColor.secondary};
+    ul li,
+    p {
+      color: inherit;
+    }
+  }
   > h1 {
     font-weight: ${mainTheme.font.weight.medium} !important;
     margin: 0 0 5rem !important;
   }
   > h2 {
     margin: 5rem 0 2rem !important;
+    border: 0;
   }
-`
+`;
 
 export const FontPreview = styled.div`
   padding: 3rem 2.5rem;
-  background-color: ${mainTheme.backgroundColor.white};
+  background-color: ${mainTheme.backgroundColor.secondary};
   .preview-font-weight {
-    display: grid;
-    grid-template-columns: repeat(auto-fill,minmax(min(14rem,100%),1fr));
-    grid-gap: 2px;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -42,7 +48,7 @@ export const FontPreview = styled.div`
     font-size: 4.5rem !important;
     margin: 2rem 0 !important;
   }
-`
+`;
 
 export const Code = styled.code`
   display: block;
@@ -50,7 +56,7 @@ export const Code = styled.code`
   padding: 3rem 2.5rem !important;
   background-color: #272727 !important;
   margin: 0 0 4rem !important;
-  color: ${mainTheme.textColor.white} !important;
+  color: ${mainTheme.textColor.secondary} !important;
   span {
     font-size: inherit;
   }
@@ -71,59 +77,41 @@ export const Code = styled.code`
   }
   ul li,
   p {
-    color: ${mainTheme.textColor.white} !important;
+    color: ${mainTheme.textColor.secondary} !important;
   }
   ul li {
     flex: 1 1 auto;
     list-style: none;
   }
-`
+`;
 
 <Section>
-  <h1>Typography</h1>
-  <h2>Typeface</h2>
+  <h1 className="text-center">Typography</h1>
+  <h2 className="text-center">Web Theme</h2>
   <article>
-    <h3>Avenir Next</h3>
+    <h3>Typeface: Avenir Next</h3>
     <FontPreview>
-      <ul className="text-center preview-font-weight">
-        <li><p style={{fontWeight: '200'}}>Aa</p>Light</li>
-        <li><p style={{fontWeight: '400'}}>Aa</p>Regular</li>
-        <li><p style={{fontWeight: '500'}}>Aa</p>Medium</li>
-        <li><p style={{fontWeight: '600'}}>Aa</p>Semibold</li>
-        <li><p style={{fontWeight: '700'}}>Aa</p>Bold</li>
-        <li><p style={{fontWeight: '900'}}>Aa</p>Heavy</li>
+      <ul className="flex justify-space-around text-center preview-font-weight">
+        <li>
+          <p style={{ fontWeight: "400" }}>Aa</p>Regular
+        </li>
+        <li>
+          <p style={{ fontWeight: "600" }}>Aa</p>Semibold
+        </li>
       </ul>
     </FontPreview>
     <Code>
       <ul className="flex text-center">
         <li>
           <small className="block">
-            <span className="code-blue">font-weight</span>: <span className="code-purple">200</span>;
+            <span className="code-blue">font-weight</span>:{" "}
+            <span className="code-purple">400</span>;
           </small>
         </li>
         <li>
           <small className="block">
-            <span className="code-blue">font-weight</span>: <span className="code-purple">400</span>;
-          </small>
-        </li>
-        <li>
-          <small className="block">
-            <span className="code-blue">font-weight</span>: <span className="code-purple">500</span>;
-          </small>
-        </li>
-        <li>
-          <small className="block">
-            <span className="code-blue">font-weight</span>: <span className="code-purple">600</span>;
-          </small>
-        </li>
-        <li>
-          <small className="block">
-            <span className="code-blue">font-weight</span>: <span className="code-purple">700</span>;
-          </small>
-        </li>
-        <li>
-          <small className="block">
-            <span className="code-blue">font-weight</span>: <span className="code-purple">900</span>;
+            <span className="code-blue">font-weight</span>:{" "}
+            <span className="code-purple">600</span>;
           </small>
         </li>
       </ul>
@@ -131,76 +119,309 @@ export const Code = styled.code`
   </article>
 </Section>
 <Section>
-  <h2>Headings</h2>
+  <h3>Headings</h3>
   <article>
-    <h3>H1</h3>
+    <h4>H1</h4>
     <Preview>
       <h1>Heading 1</h1>
     </Preview>
     <Code>
-        <span>&lt;</span><span className="code-pink">h1</span><span>&gt;</span>
-        Heading 1
-        <span>&lt;</span>/<span className="code-pink">h1</span><span>&gt;</span>
+      <span>&lt;</span>
+      <span className="code-pink">h1</span>
+      <span>&gt;</span>
+      Heading 1<span>&lt;</span>/<span className="code-pink">h1</span>
+      <span>&gt;</span>
     </Code>
   </article>
   <article>
-    <h3>H2</h3>
+    <h4>H2</h4>
     <Preview>
       <h2>Heading 2</h2>
     </Preview>
     <Code>
-      <span>&lt;</span><span className="code-pink">h2</span><span>&gt;</span>
-      Heading 2
-      <span>&lt;</span>/<span className="code-pink">h2</span><span>&gt;</span>
+      <span>&lt;</span>
+      <span className="code-pink">h2</span>
+      <span>&gt;</span>
+      Heading 2<span>&lt;</span>/<span className="code-pink">h2</span>
+      <span>&gt;</span>
     </Code>
   </article>
   <article>
-    <h3>H3</h3>
+    <h4>H3</h4>
     <Preview>
       <h3>Heading 3</h3>
     </Preview>
     <Code>
-      <span>&lt;</span><span className="code-pink">h3</span><span>&gt;</span>
-      Heading 3
-      <span>&lt;</span>/<span className="code-pink">h3</span><span>&gt;</span>
+      <span>&lt;</span>
+      <span className="code-pink">h3</span>
+      <span>&gt;</span>
+      Heading 3<span>&lt;</span>/<span className="code-pink">h3</span>
+      <span>&gt;</span>
     </Code>
   </article>
   <article>
-    <h3>H4</h3>
+    <h4>H4</h4>
     <Preview>
       <h4>Heading 4</h4>
     </Preview>
     <Code>
-      <span>&lt;</span><span className="code-pink">h4</span><span>&gt;</span>
-      Heading 4
-      <span>&lt;</span>/<span className="code-pink">h4</span><span>&gt;</span>
+      <span>&lt;</span>
+      <span className="code-pink">h4</span>
+      <span>&gt;</span>
+      Heading 4<span>&lt;</span>/<span className="code-pink">h4</span>
+      <span>&gt;</span>
     </Code>
   </article>
 </Section>
 <Section>
-  <h2>Text</h2>
+  <h3>Text</h3>
   <article>
-    <h3>Text (Regular)</h3>
+    <h4>Text (Regular)</h4>
     <Preview>
       <p>Text</p>
     </Preview>
     <Code>
-      <span>&lt;</span><span className="code-pink">p</span><span>&gt;</span>
+      <span>&lt;</span>
+      <span className="code-pink">p</span>
+      <span>&gt;</span>
       <p className="inline-block">Text</p>
-      <span>&lt;</span>/<span className="code-pink">p</span><span>&gt;</span>
+      <span>&lt;</span>/<span className="code-pink">p</span>
+      <span>&gt;</span>
     </Code>
   </article>
   <article>
-    <h3>Text (Small)</h3>
+    <h4>Text (Large)</h4>
     <Preview>
-      <p><small>Small Text</small></p>
+      <p className="text-large">Large Text</p>
     </Preview>
     <Code>
-      <span>&lt;</span><span className="code-pink">p</span><span>&gt;</span>
-      <span>&lt;</span><span className="code-pink">small</span><span>&gt;</span>
-      <p className="inline-block"><small>Small Text</small></p>
-      <span>&lt;</span>/<span className="code-pink">small</span><span>&gt;</span>
-      <span>&lt;</span>/<span className="code-pink">p</span><span>&gt;</span>
+      <span>&lt;</span>
+      <span className="code-pink">p &nbsp;</span>
+      <span className="code-green">className</span>
+      <span className="code-yellow">"text-large"</span>
+      <span>&gt;</span>
+      <p className="inline-block">Large Text</p>
+      <span>&lt;</span>/<span className="code-pink">p</span>
+      <span>&gt;</span>
+    </Code>
+  </article>
+  <article>
+    <h4>Text (Small)</h4>
+    <Preview>
+      <p>
+        <small>Small Text</small>
+      </p>
+    </Preview>
+    <Code>
+      <span>&lt;</span>
+      <span className="code-pink">p</span>
+      <span>&gt;</span>
+      <span>&lt;</span>
+      <span className="code-pink">small</span>
+      <span>&gt;</span>
+      <p className="inline-block">
+        <small>Small Text</small>
+      </p>
+      <span>&lt;</span>/<span className="code-pink">small</span>
+      <span>&gt;</span>
+      <span>&lt;</span>/<span className="code-pink">p</span>
+      <span>&gt;</span>
+    </Code>
+  </article>
+  <article>
+    <h4>Text (Extra Small)</h4>
+    <Preview>
+      <p className="text-xs">Extra Small Text</p>
+    </Preview>
+    <Code>
+      <span>&lt;</span>
+      <span className="code-pink">p &nbsp;</span>
+      <span className="code-green">className</span>
+      <span className="code-yellow">"text-xs"</span>
+      <span>&gt;</span>
+      <p className="inline-block">Extra Small Text</p>
+      <span>&lt;</span>/<span className="code-pink">p</span>
+      <span>&gt;</span>
+    </Code>
+  </article>
+</Section>
+<br />
+<br />
+<Section>
+  <h2 className="text-center">Roaster Theme</h2>
+  <article>
+    <h3>Typeface: Avenir Next</h3>
+    <FontPreview className="roaster-theme">
+      <ul className="flex justify-space-around text-center preview-font-weight">
+        <li>
+          <p style={{ fontWeight: "500" }}>Aa</p>Medium
+        </li>
+        <li>
+          <p style={{ fontWeight: "600" }}>Aa</p>Semibold
+        </li>
+        <li>
+          <p style={{ fontWeight: "700" }}>Aa</p>Bold
+        </li>
+      </ul>
+    </FontPreview>
+    <Code>
+      <ul className="flex text-center">
+        <li>
+          <small className="block">
+            <span className="code-blue">font-weight</span>:{" "}
+            <span className="code-purple">500</span>;
+          </small>
+        </li>
+        <li>
+          <small className="block">
+            <span className="code-blue">font-weight</span>:{" "}
+            <span className="code-purple">600</span>;
+          </small>
+        </li>
+        <li>
+          <small className="block">
+            <span className="code-blue">font-weight</span>:{" "}
+            <span className="code-purple">700</span>;
+          </small>
+        </li>
+      </ul>
+    </Code>
+  </article>
+</Section>
+<Section>
+  <h3>Headings</h3>
+  <article>
+    <h4>H1</h4>
+    <Preview className="roaster-theme">
+      <h1>Heading 1</h1>
+    </Preview>
+    <Code>
+      <span>&lt;</span>
+      <span className="code-pink">h1</span>
+      <span>&gt;</span>
+      Heading 1<span>&lt;</span>/<span className="code-pink">h1</span>
+      <span>&gt;</span>
+    </Code>
+  </article>
+  <article>
+    <h4>H2</h4>
+    <Preview className="roaster-theme">
+      <h2>Heading 2</h2>
+    </Preview>
+    <Code>
+      <span>&lt;</span>
+      <span className="code-pink">h2</span>
+      <span>&gt;</span>
+      Heading 2<span>&lt;</span>/<span className="code-pink">h2</span>
+      <span>&gt;</span>
+    </Code>
+  </article>
+  <article>
+    <h4>H3</h4>
+    <Preview className="roaster-theme">
+      <h3>Heading 3</h3>
+    </Preview>
+    <Code>
+      <span>&lt;</span>
+      <span className="code-pink">h3</span>
+      <span>&gt;</span>
+      Heading 3<span>&lt;</span>/<span className="code-pink">h3</span>
+      <span>&gt;</span>
+    </Code>
+  </article>
+  <article>
+    <h4>H4</h4>
+    <Preview className="roaster-theme">
+      <h4>Heading 4</h4>
+    </Preview>
+    <Code>
+      <span>&lt;</span>
+      <span className="code-pink">h4</span>
+      <span>&gt;</span>
+      Heading 4<span>&lt;</span>/<span className="code-pink">h4</span>
+      <span>&gt;</span>
+    </Code>
+  </article>
+  <article>
+    <h4>H5</h4>
+    <Preview className="roaster-theme">
+      <h5>Heading 5</h5>
+    </Preview>
+    <Code>
+      <span>&lt;</span>
+      <span className="code-pink">h5</span>
+      <span>&gt;</span>
+      Heading 5<span>&lt;</span>/<span className="code-pink">h5</span>
+      <span>&gt;</span>
+    </Code>
+  </article>
+  <article>
+    <h4>H6</h4>
+    <Preview className="roaster-theme">
+      <h6>Heading 6</h6>
+    </Preview>
+    <Code>
+      <span>&lt;</span>
+      <span className="code-pink">h6</span>
+      <span>&gt;</span>
+      Heading 6<span>&lt;</span>/<span className="code-pink">h6</span>
+      <span>&gt;</span>
+    </Code>
+  </article>
+</Section>
+<Section>
+  <h3>Text</h3>
+  <article>
+    <h4>Text (Regular)</h4>
+    <Preview className="roaster-theme">
+      <p>Text</p>
+    </Preview>
+    <Code>
+      <span>&lt;</span>
+      <span className="code-pink">p</span>
+      <span>&gt;</span>
+      <p className="inline-block">Text</p>
+      <span>&lt;</span>/<span className="code-pink">p</span>
+      <span>&gt;</span>
+    </Code>
+  </article>
+  <article>
+    <h4>Text (Large)</h4>
+    <Preview className="roaster-theme">
+      <p className="text-large">Large Text</p>
+    </Preview>
+    <Code>
+      <span>&lt;</span>
+      <span className="code-pink">p &nbsp;</span>
+      <span className="code-green">className</span>
+      <span className="code-yellow">"text-large"</span>
+      <span>&gt;</span>
+      <p className="inline-block">Large Text</p>
+      <span>&lt;</span>/<span className="code-pink">p</span>
+      <span>&gt;</span>
+    </Code>
+  </article>
+  <article>
+    <h4>Text (Small)</h4>
+    <Preview className="roaster-theme">
+      <p>
+        <small>Small Text</small>
+      </p>
+    </Preview>
+    <Code>
+      <span>&lt;</span>
+      <span className="code-pink">p</span>
+      <span>&gt;</span>
+      <span>&lt;</span>
+      <span className="code-pink">small</span>
+      <span>&gt;</span>
+      <p className="inline-block">
+        <small>Small Text</small>
+      </p>
+      <span>&lt;</span>/<span className="code-pink">small</span>
+      <span>&gt;</span>
+      <span>&lt;</span>/<span className="code-pink">p</span>
+      <span>&gt;</span>
     </Code>
   </article>
 </Section>

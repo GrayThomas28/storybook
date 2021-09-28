@@ -1,13 +1,16 @@
 <template>
-  <span :class="classes">
-    <slot></slot>
-  </span>
+  <i :class="classes"></i>
 </template>
 
 <script>
   /**
-   * Icon Component - We are mostly using outlined Material UI Icons which can we viewed here:
-   * https://fonts.google.com/icons?selected=Material+Icons
+   * Icon Component
+   * <br />
+   * We are using Remix Icons which can we viewed here:
+   * https://remixicon.com/
+   * <br />
+   * The icon names can also be looked up in roasted-styles:
+   * https://bellwethercoffee.github.io/roasted-styles/#/icons
    * @author Bellwether Coffee <https://www.bellwethercoffee.com/>
    * @version 1.0.0
    */
@@ -21,22 +24,26 @@
        */
       color: {
         type: String,
-        default: 'black',
+        default: 'primary',
         validator: function (value) {
           return [
-            'black',
-            'blue',
+            'alternative',
             'critical',
-            'dark-grey',
-            'grey',
             'primary',
             'secondary',
             'success',
             'tertiary',
-            'true-black',
-            'white',
           ].indexOf(value) !== -1;
         },
+      },
+      /**
+       * Icon Name.
+       * @since 1.0.0
+       * @var string
+       */
+      name: {
+        type: String,
+        required: true,
       },
       /**
        * Icon size.
@@ -60,7 +67,7 @@
     computed: {
       classes() {
         return [
-          'material-icons-outlined',
+          this.name,
           'color-' + this.color,
           'icon-' + this.size,
         ];

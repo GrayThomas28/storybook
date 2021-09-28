@@ -6,15 +6,15 @@
       v-click-outside="close"
     >
       <button
-        class="material-icons-outlined btn-close"
+        class="ri-close-line btn-close"
         @click="close"
-      >clear</button>
-      <h3 class="modal-title" v-if="$slots.title">
+      />
+      <h2 class="modal-title" v-if="$slots.title">
         <slot name="title"></slot>
-      </h3>
-      <h4 class="modal-subtitle" v-if="$slots.subtitle">
+      </h2>
+      <h3 class="modal-subtitle" v-if="$slots.subtitle">
         <slot name="subtitle"></slot>
-      </h4>
+      </h3>
       <slot></slot>
     </article>
   </div>

@@ -3,7 +3,6 @@
     <input v-model="value"
       type="radio"
       :id="name + val"
-      :class="css"
       :name="name"
       :value="val"
       v-on:change="change"
@@ -39,47 +38,11 @@
         required: true,
       },
       /**
-       * Radio Option type.
-       * @since 1.0.0
-       * @var {string}
-       */
-      type: {
-        type: String,
-        default: 'primary',
-        validator: function (value) {
-          return [
-            'black',
-            'blue',
-            'critical',
-            'dark-grey',
-            'grey',
-            'primary',
-            'secondary',
-            'success',
-            'tertiary',
-            'true-black',
-            'white',
-          ].indexOf(value) !== -1;
-        },
-      },
-      /**
        * Input value.
        * @since 1.0.0
        */
       val: {
         default: 'yes',
-      },
-    },
-    computed: {
-      /**
-       * Returns list of CSS classes to apply to main element.
-       * @since 1.0.0
-       * @return {array}
-       */
-      css() {
-        return {
-          [`input-${this.type}`]: true,
-        };
       },
     },
     methods: {

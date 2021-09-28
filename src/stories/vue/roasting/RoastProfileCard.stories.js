@@ -35,66 +35,39 @@ export default {
     },
     type: {
       description: 'Background color type.',
-      defaultValue: 'black',
+      defaultValue: 'secondary',
       control: {
         type: 'select',
         options: [
-          'black',
-          'blue',
+          'alternative',
           'critical',
-          'dark-grey',
-          'grey',
+          'dark',
+          'light',
           'primary',
           'secondary',
           'success',
           'tertiary',
-          'true-black',
-          'white',
         ],
-      },
-    },
-    ctaAppearance: {
-      control: {
-        type: 'select',
-        options: ['default', 'light', 'white', 'outline'],
       },
     },
     ctaType: {
       description: 'CTA button color type.',
-      defaultValue: 'plain',
+      defaultValue: 'primary',
       control: {
         type: 'select',
         options: [
-          'black',
-          'blue',
+          'alternative',
           'critical',
-          'dark-grey',
-          'grey',
-          'plain',
           'primary',
           'secondary',
           'success',
           'tertiary',
-          'true-black',
-        ],
-      },
-    },
-    ctaVariant: {
-      control: {
-        type: 'select',
-        options: [
-          'default',
-          'round',
-          'no-radius',
-          'circle',
-          'square',
-          'border-thick',
         ],
       },
     },
     showStartRoast: {
       description: 'Flag that indicates if the card should display the "Start roast" cta.',
-      defaultValue: true,
+      defaultValue: false,
       control: {
         type: 'boolean',
       },
@@ -152,7 +125,9 @@ export const Example = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { RoastProfileCard },
   template: `
-    <roast-profile-card v-bind="$props" @roast="roast">${ args.default }</roast-profile-card>
+    <roast-profile-card v-bind="$props" @roast="roast">
+      ${ args.default }
+    </roast-profile-card>
   `,
 });
 
@@ -161,5 +136,17 @@ export const Import = () => ({
     <code>
       <span class="code-pink">import</span> <span class="code-yellow">{</span> RoastProfileCard <span class="code-yellow">}</span> <span class="code-pink">from</span> <span class="code-yellow">'@bellwethercoffee/roasted-vue'</span>;
     </code>
+  `,
+});
+
+export const RoasterThemeRoastProfileCard = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { RoastProfileCard },
+  template: `
+    <div class="roaster-theme bg-primary" style="margin: -3rem -2rem; padding: 3rem 2rem;">
+      <roast-profile-card v-bind="$props" @roast="roast" type="dark" showStartRoast>
+        ${ args.default }
+      </roast-profile-card>
+    </div>
   `,
 });

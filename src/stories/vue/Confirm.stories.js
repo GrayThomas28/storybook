@@ -44,17 +44,12 @@ export default {
       control: {
         type: 'select',
         options: [
-          'black',
-          'blue',
+          'alternative',
           'critical',
-          'dark-grey',
-          'grey',
-          'plain',
           'primary',
           'secondary',
           'success',
           'tertiary',
-          'true-black',
         ],
       },
     },
