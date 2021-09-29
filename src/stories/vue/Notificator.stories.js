@@ -48,7 +48,7 @@ export default {
     },
     textType: {
       description: 'Default notification message text color type.',
-      defaultValue: 'white',
+      defaultValue: 'secondary',
       control: {
         type: 'select',
         options: [

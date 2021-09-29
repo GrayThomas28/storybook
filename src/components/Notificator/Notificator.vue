@@ -137,7 +137,7 @@
        */
       textType: {
         type: String,
-        default: 'white',
+        default: 'secondary',
         validator: function (value) {
           return [
             'default',
