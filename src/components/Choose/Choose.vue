@@ -141,7 +141,7 @@
        */
       bgType: {
         type: String,
-        default: 'input',
+        default: 'light',
         validator: function (value) {
           return [
             'alternative',

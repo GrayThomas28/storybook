@@ -72,7 +72,7 @@ export default {
     },
     bgType: {
       description: 'Unselected options background color type.',
-      defaultValue: 'input',
+      defaultValue: 'light',
       control: {
         type: 'select',
         options: [

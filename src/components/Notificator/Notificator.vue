@@ -229,7 +229,7 @@
       notificationCss()
       {
         return [
-          'message grey-8dp',
+          'message ',
           this.messageBackgroundColor,
           this.messageTextColor,
         ];
