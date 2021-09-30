@@ -40,21 +40,19 @@
     margin: 0 1rem 2rem;
     padding: .8rem 1.5rem;
     background-color: #f2f2f2;
-    color: #3c434a;
-    border-radius: 1.5rem;
-    box-shadow: 0 0 10px #aaa;
+    color: #000;
     cursor: pointer;
     transition: all .35s;
   }
   .tag:hover {
-    background-color: #8c8c8c;
+    background-color: #E0E0E0;
   }
   .tag.active {
-    background-color: #7876e0;
+    background-color: #000;
     color: #fff;
   }
   .tag.active:hover {
-    background-color: #4f4cd7;
+    background-color: #424242;
   }
   .tag input[type="checkbox"] {
     display: none !important;

@@ -1,6 +1,6 @@
 <template>
   <div :class="classes">
-    <p><slot></slot></p>
+    <slot></slot>
   </div>
 </template>
 

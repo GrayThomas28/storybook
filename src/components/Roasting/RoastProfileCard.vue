@@ -15,7 +15,7 @@
     <div class="roast-profile-card-info">
       <h3 v-if="beanName">{{beanName}}</h3>
       <div class="flex align-center">
-        <ul class="flex roast-level" :class="'level-' + roastLevel">
+        <ul v-if="roastLevel" class="flex roast-level" :class="'level-' + roastLevel">
           <li
             class="level-1"
             :class="[roastLevel === 2 ? 'half' : null, roastLevel > 2 ? 'full' : null]"
@@ -166,19 +166,6 @@
         },
       },
       /**
-       * Roast level of profile, number must be between 1-7.
-       * @since 1.0.0
-       * @var {string}
-       */
-      roastLevel: {
-        type: Number,
-        required: true,
-        default: 1,
-        validator: function (value) {
-          return [ 1, 2, 3, 4, 5, 6, 7 ].indexOf(value) !== -1;
-        },
-      },
-      /**
        * Flag that indicates if start roast CTA should be visible or not.
        * @since 1.0.0
        * @var {bool}
@@ -300,13 +287,21 @@
         ];
       },
       /**
+       * Returns roast level.
+       * @since 1.0.0
+       * 
+       * @return {string}
+       */
+      roastLevel() {
+        return this.roastProfile.roastLevel;
+      },
+      /**
        * Returns bean name.
        * @since 1.0.0
        * 
        * @return {string}
        */
-      beanName()
-      {
+      beanName() {
         return this.roastProfile.beanData && this.roastProfile.beanData.name ? this.roastProfile.beanData.name : undefined;
       },
       /**
@@ -315,8 +310,7 @@
        * 
        * @return {object}
        */
-      beanCover()
-      {
+      beanCover() {
         return this.roastProfile.beanData && this.roastProfile.beanData.cover ? this.roastProfile.beanData.cover : undefined;
       },
     },

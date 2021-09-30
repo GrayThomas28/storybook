@@ -23,7 +23,7 @@ export default {
     default: {
       control: 'text',
       description: 'Alert Content',
-      defaultValue: 'Alert Default',
+      defaultValue: '<p>Alert Default</p>',
     },
   },
 };
@@ -45,19 +45,19 @@ export const Import = () => ({
 export const TypeConfirmation = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { Alert },
-  template: '<alert type="confirmation">Alert Confirmation</alert>',
+  template: '<alert type="confirmation"><p>Alert Confirmation</p></alert>',
 });
 
 export const TypeCritical = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { Alert },
-  template: '<alert type="critical">Alert Critical</alert>',
+  template: '<alert type="critical"><p>Alert Critical</p></alert>',
 });
 
 export const TypeWarning = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { Alert },
-  template: '<alert type="warning">Alert Warning</alert>',
+  template: '<alert type="warning"><p>Alert Warning</p></alert>',
 });
 
 export const TypeAlertWithIcon = (args, { argTypes }) => ({
@@ -65,8 +65,10 @@ export const TypeAlertWithIcon = (args, { argTypes }) => ({
   components: { Alert },
   template: `
     <alert type="confirmation">
-      <i class="ri-information-line"></i>
-      Alert with icon
+      <p>
+        <i class="ri-information-line"></i>
+        Alert with icon
+      </p>
     </alert>
   `,
 });

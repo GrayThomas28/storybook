@@ -23,6 +23,7 @@ export default {
         {
           _id: 123,
           name: 'Medium',
+          roastLevel: 2,
           beanData: {
             name: 'Cafe 1980',
             cover: {
@@ -36,6 +37,7 @@ export default {
         {
           _id: 456,
           name: 'Expreso',
+          roastLevel: 6,
           beanData: {
             name: 'Cafe 2020',
             cover: {

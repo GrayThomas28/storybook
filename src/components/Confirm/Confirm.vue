@@ -1,14 +1,17 @@
 <template>
-  <div :class="css">
-    <p class="confirm-question"><slot></slot></p>
+  <div v-show="showConfirm" :class="css">
+    <p ref="question" class="confirm-question"><slot></slot></p>
     <div class="ctas">
-      <cta type="critical" @click="cancel">{{cancelLabel}}</cta>
-      <cta :type="confirmType" @click="confirm">{{confirmLabel}}</cta>
+      <cta type="critical" @click.prevent="cancel">{{cancelLabel}}</cta>
+      <cta :type="confirmType" @click.prevent="confirm">{{confirmLabel}}</cta>
     </div>
   </div>
 </template>
 
-<style scoped>
+<style>
+  html {
+    scroll-behavior: smooth;
+  }
   .bw-confirm {
     z-index: 9999;
     position: absolute;
@@ -61,10 +64,20 @@
    */
   export default {
     name: 'confirm',
+    inheritAttrs: false,
     components: {
       Cta,
     },
     props: {
+      /**
+       * v-model flag that indicates if confirmation should be visible or not.
+       * @since 1.0.0
+       * @var {bool}
+       */
+      value: {
+        type: Boolean,
+        default: undefined,
+      },
       /**
        * Cancel CTA label.
        * @since 1.0.0
@@ -103,13 +116,38 @@
         },
       },
       /**
-       * v-model flag that indicates if confirmation should be visible or not.
+       * Flag that indicates if we should scroll to confirm dialog.
        * @since 1.0.0
        * @var {bool}
        */
-      value: {
+      scrollTo: {
+        default: false,
         type: Boolean,
-        default: undefined,
+      },
+    },
+    data() {
+      return {
+        /**
+         * Flag that indicates if confirmation should be visible or not.
+         * @since 1.0.0
+         * @var {bool}
+         */
+        showConfirm: this.value,
+      };
+    },
+    watch:
+    {
+      /**
+       * Reposition scroll if needed.
+       * @since 1.3.0
+       */
+      value() {
+        this.showConfirm = this.value;
+        if (!this.scrollTo)
+          return;
+        if (this.value && this.$el.clientHeight > window.innerHeight) {
+          setTimeout( this.scrollToQuestion, 300 );
+        }
       },
     },
     computed: {
@@ -120,7 +158,6 @@
        */
       css: function() {
         let classes = ['bw-confirm'];
-
         switch ( this.position ) {
           case 'top-center':
             classes.push( 'vertical-top' );
@@ -129,7 +166,6 @@
             classes.push( 'vertical-bottom' );
             break;
         }
-
         return classes;
       },
     },
@@ -139,16 +175,25 @@
        * @since 1.0.0
        */
       cancel() {
-        this.$emit( 'input', false );
-        this.$emit( 'cancel' );
+        this.showConfirm = false
+        this.$emit('input', this.showConfirm);
+        this.$emit('cancel');
       },
       /**
        * Handles ok cta event. Emits event.
        * @since 1.0.0
        */
       confirm() {
-        this.$emit( 'input', false );
-        this.$emit( 'confirm' );
+        this.showConfirm = false
+        this.$emit('input', this.showConfirm);
+        this.$emit('confirm');
+      },
+      /**
+       * Scrolls to quesiton.
+       * @since 1.0.0
+       */
+      scrollToQuestion() {
+        window.scrollTo( 0, this.$refs.question.getBoundingClientRect().top - 150 );
       },
     },
   };
