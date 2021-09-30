@@ -1,7 +1,14 @@
 <template>
   <div :class="css" @click="onClick">
     <div class="collapse-title" v-if="!title"><slot name="title"></slot></div>
-    <div class="collapse-title" v-if="title"><h5><span v-if="icon" class="collapse-icon"><icon>{{icon}}</icon>&nbsp;&nbsp;</span>{{title}}</h5></div>
+    <div class="collapse-title" v-if="title">
+      <h5>
+        <span v-if="icon" class="collapse-icon">
+          <icon :class="icon"></icon>&nbsp;&nbsp;
+        </span>
+        {{title}}
+      </h5>
+    </div>
     <div class="collapse-body" :style="bodyStyles"><slot></slot></div>
   </div>
 </template>

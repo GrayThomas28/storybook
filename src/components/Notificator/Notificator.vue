@@ -24,19 +24,12 @@
     width: 100%;
     text-align: center;
   }
-  @media only screen and (min-width: 801px) {
-    .notificator .message {
-      border-radius: 0 0 1.5rem 1.5rem;
-    }
-  }
   .notificator .message .btn-primary {
     font-weight: 500;
     line-height: 1.35;
     margin-left: 2rem;
     background-color: white;
     color: #7876E0;
-    box-shadow: none;
-    border-radius: 1rem;
   }
   @media only screen and (max-width: 450px) {
     .notificator .message .btn-primary {
@@ -236,7 +229,7 @@
       notificationCss()
       {
         return [
-          'message grey-8dp',
+          'message ',
           this.messageBackgroundColor,
           this.messageTextColor,
         ];

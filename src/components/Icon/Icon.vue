@@ -68,7 +68,7 @@
       classes() {
         return [
           this.name,
-          'color-' + this.color,
+          'icon-' + this.color,
           'icon-' + this.size,
         ];
       },

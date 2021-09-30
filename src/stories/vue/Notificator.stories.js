@@ -15,7 +15,7 @@ export default {
         {type: 'tertiary', message: 'Warning message'},
         {type: 'success', message: 'Success message'},
         {textType: 'secondary', message: 'A message with <b>HTML</b> <u>content</u>.'},
-        {type: 'secondary', message: 'White notification with <b>black</b> text', textType: 'black'},
+        {type: 'secondary', message: 'Secondary notification with <b>primary</b> text', textType: 'primary'},
       ],
       control: {
         type: 'array'
@@ -156,7 +156,7 @@ export const TypeSecondary = (args, { argTypes }) => ({
   components: { Notificator },
   template: `
     <notificator
-      :value="[{type: 'secondary', message: 'Notification Message'}]"
+      :value="[{type: 'secondary', textType: 'primary', message: 'Notification Message'}]"
       style="position: static; width: 100%;"
     />
   `,
