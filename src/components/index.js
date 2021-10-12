@@ -9,6 +9,7 @@ export { Collapse } from './Collapse';
 export { Confirm } from './Confirm';
 export { Cta } from './Cta';
 export { Icon } from './Icon';
+export { ListItem } from './ListItem';
 export { Loader } from './Loader';
 export { Modal } from './Modal';
 export { Notificator } from './Notificator';

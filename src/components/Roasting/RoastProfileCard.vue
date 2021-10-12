@@ -1,8 +1,5 @@
 <template>
   <div v-if="isValid" :id="domId" :class="css">
-    <div v-if="isHidden" class="roast-profile-card-hidden-icon flex justify-center align-center">
-      <icon size="xl">hide_source</icon>
-    </div>
     <div class="roast-profile-card-attachment">
       <store-attachment
         :attachment="beanCover"
@@ -69,9 +66,6 @@
   .roast-profile-card .roast-profile-card-info {
     padding: 1.7rem 1.9rem;
   }
-  .roast-profile-card.is-hidden {
-    opacity: 0.4;
-  }
   @media only screen and (min-width: 768px) {
     .roast-profile-card .roast-profile-card-info {
       display: flex;
@@ -132,6 +126,14 @@
   .roaster-theme .roast-level li.half:before,
   .roaster-theme .roast-level li.full:before {
     background-color: #fff;
+  }
+  .roaster-theme .roast-profile-card.is-hidden {
+    opacity: 0.4;
+  }
+
+  /* Web Theme */
+  .web-theme .roast-profile-card.is-hidden {
+    background-color: #92D2E6;
   }
 </style>
 
