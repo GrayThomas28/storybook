@@ -182,3 +182,15 @@ export const RoasterThemeRoastProfileList = (args, { argTypes }) => ({
     </div>
   `,
 });
+
+export const WebThemeRoastProfileList = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { RoastProfileList },
+  template: `
+    <div class="web-theme" style="margin: -3rem -2rem; padding: 3rem 2rem;">
+      <roast-profile-list v-bind="$props">
+        ${ args.default }
+      </roast-profile-list>
+    </div>
+  `,
+});
