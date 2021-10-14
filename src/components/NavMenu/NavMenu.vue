@@ -58,7 +58,7 @@
 </template>
 
 <script>
-  import { Icon } from './../Icon/Icon.vue';
+  import Icon from './../Icon/Icon.vue';
   /**
    * NavMenu.
    * 
@@ -113,12 +113,18 @@
 
         if ( optionUrl != undefined && optionUrl === currentPath ) {
           this.selectedOptionKey = this.options[option];
+
+          // Display sidebar if selectedParentKey has suboptions
+          if ( this.options[option].options != undefined ) {
+            this.selectedParentKey = this.options[option];
+            this.isSidebarActive = true;
+          }
         }
 
         for ( let suboption in this.options[option].options ) {
           let suboptionUrl = this.options[option].options[suboption].url;
 
-          // Display sidebar if selectedParentKey has suboptions
+          // Display sidebar if suboption is selected
           if ( suboptionUrl != undefined && suboptionUrl === currentPath) {
             this.selectedOptionKey = this.options[option].options[suboption];
             this.selectedParentKey = this.options[option];
