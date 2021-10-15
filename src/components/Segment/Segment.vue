@@ -15,7 +15,7 @@
   /**
    * Segment Component.
    * @author Bellwether Coffee <https://www.bellwethercoffee.com/>
-   * @version 1.0.0
+   * @version 1.0.6
    */
   export default {
     name: 'segment',
@@ -50,6 +50,15 @@
          */
         selectedTab: this.value,
       }
+    },
+    watch: {
+      /**
+       * Watch value changes. Prevent mutating value.
+       * @since 1.0.6
+       */
+      value() {
+        this.selectedTab = this.value;
+      },
     },
     methods: {
       /**
