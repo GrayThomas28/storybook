@@ -12,6 +12,7 @@ export { Icon } from './Icon';
 export { ListItem } from './ListItem';
 export { Loader } from './Loader';
 export { Modal } from './Modal';
+export { NavMenu } from './NavMenu';
 export { Notificator } from './Notificator';
 export { RadioOption } from './RadioOption';
 export { RoastProfileCard, RoastProfileList } from './Roasting';
