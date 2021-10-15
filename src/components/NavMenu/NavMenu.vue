@@ -27,9 +27,9 @@
               v-bind:key="option.key"
               :class="option === selectedOptionKey ? 'active nav-item' : 'nav-item'"
             >
-              <router-link class="block" :to="option.url ? option.url : ''">
+              <a class="block" :href="option.url ? option.url : null">
                 {{option.label ? option.label : option}}
-              </router-link>
+              </a>
             </li>
           </ul>
         </a>
