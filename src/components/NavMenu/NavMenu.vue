@@ -106,7 +106,7 @@
        * Check for active route and if sidebar should be displayed.
        * @since 1.0.7
        */
-      let currentPath = this.$router.history.current.path;
+      let currentPath = window.location.pathname;
 
       for ( let option in this.options ) {
         let optionUrl = this.options[option].url;
