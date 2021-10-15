@@ -63,7 +63,7 @@
    * NavMenu.
    * 
    * @author Bellwether Coffee <https://www.bellwethercoffee.com/>
-   * @version 1.0.0
+   * @version 1.0.7
    */
   export default {
     name: 'nav-menu',
@@ -80,7 +80,7 @@
     props: {
       /**
        * Nav main menu options.
-       * @since 1.0.5
+       * @since 1.0.7
        * @var {object}
        */
       options: {
@@ -91,7 +91,7 @@
       },
       /**
        * Nav user mnenu options.
-       * @since 1.0.5
+       * @since 1.0.7
        * @var {object}
        */
       userOptions: {
@@ -104,7 +104,7 @@
     created() {
       /**
        * Check for active route and if sidebar should be displayed.
-       * @since 1.0.5
+       * @since 1.0.7
        */
       let currentPath = this.$router.history.current.path;
 
@@ -146,7 +146,7 @@
     methods: {
       /**
        * Listens to click event and emits selectedOptionKey.
-       * @since 1.0.5
+       * @since 1.0.7
        */
       onClick(option) {
         this.selectedOptionKey = option;
