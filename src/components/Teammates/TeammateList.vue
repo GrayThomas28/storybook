@@ -26,6 +26,7 @@
 
 <style>
   .teammate-list-component .teammate-list-header {
+    margin: 0;
     padding: 2.4rem 1.6rem;
   }
   .teammate-list-component .teammate-list-count {

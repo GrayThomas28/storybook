@@ -21,6 +21,7 @@
 <style>
   .teammate-card-component {
     cursor: pointer;
+    margin: 0;
     padding: 1.6rem;
   }
   .teammate-card-component .teammate-card-initials {
