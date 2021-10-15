@@ -20,5 +20,6 @@ export { Spacer } from './Spacer';
 export { StoreAttachment } from './Store';
 export { TagCloud } from './TagCloud';
 export { TeammateCard, TeammateList } from './Teammates';
+export { Toolbar } from './Toolbar';
 export { Tooltip } from './Tooltip';
 export { YesNo } from './YesNo';
