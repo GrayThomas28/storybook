@@ -111,6 +111,7 @@
     width: 100%;
     font-size: 2.8rem;
     margin: 0 0 1.2rem;
+    font-weight: 600;
   }
   .roaster-theme .roast-profile-card .roast-profile-card-attachment {
     display: block;
@@ -121,14 +122,35 @@
   }
   .roaster-theme .roast-level li {
     background-color: transparent;
-    border: 2px solid #fff;
+    position: relative;
   }
+
+  .roaster-theme .roast-level li:before,
+  .roaster-theme .roast-level li:after {
+    content:'';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .roaster-theme .roast-level li:after {
+    border: 2px solid #fff;
+    border-radius: 50%;
+  }
+
   .roaster-theme .roast-level li.half:before,
   .roaster-theme .roast-level li.full:before {
     background-color: #fff;
   }
   .roaster-theme .roast-profile-card.is-hidden {
     opacity: 0.4;
+  }
+
+  .roaster-theme .roast-profile-card .btn-primary {
+    font-weight: 600;
+    padding: 0.8rem 2.4rem;
   }
 
   /* Web Theme */
