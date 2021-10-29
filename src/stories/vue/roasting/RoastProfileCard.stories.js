@@ -29,7 +29,7 @@ export default {
     },
     roastLevelTitle: {
       description: 'Roast level title.',
-      defaultValue: '',
+      defaultValue: undefined,
       control: {
         type: 'text',
       },
