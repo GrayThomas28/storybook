@@ -26,7 +26,7 @@
             :class="[roastLevel === 5 ? 'half' : null, roastLevel > 5 ? 'full' : null]"
           ></li>
         </ul>
-        <h6>{{roastProfile.name}}</h6>
+        <h6>{{roastLevelTitle}}</h6>
       </div>
       <div class="roast-profile-card-actions flex justify-end">
         <cta
@@ -188,6 +188,15 @@
         default() {
           return {};
         },
+      },
+      /**
+       * Roast level title.
+       * @since 1.0.11
+       * @var {string}
+       */
+      roastLevelTitle: {
+        type: String,
+        default: '',
       },
       /**
        * Flag that indicates if start roast CTA should be visible or not.
