@@ -17,7 +17,7 @@
             :name="option.icon ? option.icon : ''"
             color="secondary"
           />
-          {{option.label ? option.label : option}}
+          {{option.label ? option.label : ''}}
           <ul
             v-if="selectedParentKey === option && isSidebarActive"
             class="bg-dark border-primary border-right secondary-nav"
@@ -28,7 +28,7 @@
               :class="option === selectedOptionKey ? 'active nav-item' : 'nav-item'"
             >
               <a class="block" :href="option.url ? option.url : null">
-                {{option.label ? option.label : option}}
+                {{option.label ? option.label : ''}}
               </a>
             </li>
           </ul>
@@ -50,7 +50,7 @@
             :name="option.icon ? option.icon : ''"
             color="secondary"
           />
-          {{option.label ? option.label : option}}
+          {{option.label ? option.label : ''}}
         </a>
       </li>
     </ul>
