@@ -15,18 +15,18 @@
         <ul v-if="roastLevel" class="flex roast-level" :class="'level-' + roastLevel">
           <li
             class="level-1"
-            :class="[roastLevel === 2 ? 'half' : null, roastLevel > 2 ? 'full' : null]"
+            :class="[roastLevel === 1 ? 'half' : null, roastLevel > 1 ? 'full' : null]"
           ></li>
           <li
             class="level-2"
-            :class="[roastLevel === 4 ? 'half' : null, roastLevel > 4 ? 'full' : null]"
+            :class="[roastLevel === 3 ? 'half' : null, roastLevel > 3 ? 'full' : null]"
           ></li>
           <li
             class="level-3"
-            :class="[roastLevel === 6 ? 'half' : null, roastLevel > 6 ? 'full' : null]"
+            :class="[roastLevel === 5 ? 'half' : null, roastLevel > 5 ? 'full' : null]"
           ></li>
         </ul>
-        <h6>{{roastProfile.name}}</h6>
+        <h6>{{roastLevelTitle || roastProfile.name}}</h6>
       </div>
       <div class="roast-profile-card-actions flex justify-end">
         <cta
@@ -188,6 +188,15 @@
         default() {
           return {};
         },
+      },
+      /**
+       * Roast level title.
+       * @since 1.0.11
+       * @var {string}
+       */
+      roastLevelTitle: {
+        type: String,
+        default: undefined,
       },
       /**
        * Flag that indicates if start roast CTA should be visible or not.

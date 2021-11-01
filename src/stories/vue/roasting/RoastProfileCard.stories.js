@@ -27,6 +27,13 @@ export default {
         type: 'object',
       },
     },
+    roastLevelTitle: {
+      description: 'Roast level title.',
+      defaultValue: undefined,
+      control: {
+        type: 'text',
+      },
+    },
     type: {
       description: 'Background color type.',
       defaultValue: 'secondary',
