@@ -27,6 +27,13 @@ export default {
         type: 'object',
       },
     },
+    roastProfileTitle: {
+      description: 'Title to display in the card.',
+      defaultValue: undefined,
+      control: {
+        type: 'text',
+      },
+    },
     roastLevelTitle: {
       description: 'Roast level title.',
       defaultValue: undefined,

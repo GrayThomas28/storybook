@@ -10,7 +10,7 @@
       />
     </div>
     <div class="roast-profile-card-info">
-      <h3 v-if="beanName">{{beanName}}</h3>
+      <h3 v-if="roastProfileTitle || beanName">{{roastProfileTitle || beanName}}</h3>
       <div class="flex align-center">
         <ul v-if="roastLevel" class="flex roast-level" :class="'level-' + roastLevel">
           <li
@@ -188,6 +188,16 @@
         default() {
           return {};
         },
+      },
+      /**
+       * Title to display in the card.
+       * @since 1.0.13
+       * @var {string}
+       */
+      roastProfileTitle: {
+        required: false,
+        type: String,
+        default: undefined,
       },
       /**
        * Roast level title.
