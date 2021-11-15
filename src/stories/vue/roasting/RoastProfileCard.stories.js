@@ -27,11 +27,11 @@ export default {
         type: 'object',
       },
     },
-    roastProfileTitle: {
-      description: 'Title to display in the card.',
-      defaultValue: undefined,
+    useRoastProfileName: {
+      description: 'Flag that indicates if profile name should be displayed as a title.',
+      defaultValue: false,
       control: {
-        type: 'text',
+        type: 'boolean',
       },
     },
     roastLevelTitle: {
