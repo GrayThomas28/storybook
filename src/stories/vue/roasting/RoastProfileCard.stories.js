@@ -27,6 +27,13 @@ export default {
         type: 'object',
       },
     },
+    useRoastProfileName: {
+      description: 'Flag that indicates if profile name should be displayed as a title.',
+      defaultValue: false,
+      control: {
+        type: 'boolean',
+      },
+    },
     roastLevelTitle: {
       description: 'Roast level title.',
       defaultValue: undefined,
