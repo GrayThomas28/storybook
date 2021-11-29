@@ -15,7 +15,7 @@ export { Modal } from './Modal';
 export { NavMenu } from './NavMenu';
 export { Notificator } from './Notificator';
 export { RadioOption } from './RadioOption';
-export { RoastProfileCard, RoastProfileList } from './Roasting';
+export { RoastProfileCard, RoastProfileList, RoastLogGraph } from './Roasting';
 export { Segment } from './Segment';
 export { Spacer } from './Spacer';
 export { StoreAttachment } from './Store';
