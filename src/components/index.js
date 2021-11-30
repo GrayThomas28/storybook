@@ -8,6 +8,7 @@ export { Choose } from './Choose';
 export { Collapse } from './Collapse';
 export { Confirm } from './Confirm';
 export { Cta } from './Cta';
+export { FlavorWheel } from './FlavorWheel';
 export { Icon } from './Icon';
 export { ListItem } from './ListItem';
 export { Loader } from './Loader';
