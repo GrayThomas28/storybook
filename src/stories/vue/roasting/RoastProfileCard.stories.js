@@ -27,13 +27,6 @@ export default {
         type: 'object',
       },
     },
-    useRoastProfileName: {
-      description: 'Flag that indicates if profile name should be displayed as a title.',
-      defaultValue: false,
-      control: {
-        type: 'boolean',
-      },
-    },
     roastLevelTitle: {
       description: 'Roast level title.',
       defaultValue: undefined,
@@ -104,6 +97,13 @@ export default {
     fallbackUrl: {
       description: 'Fallback url if the attachment is invalid.',
       defaultValue: undefined,
+      control: {
+        type: 'text',
+      },
+    },
+    titleSeparator: {
+      description: 'Roast profile title segments separator.',
+      defaultValue: '-',
       control: {
         type: 'text',
       },

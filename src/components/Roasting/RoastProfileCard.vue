@@ -167,7 +167,7 @@
    * Roast profile card display component.
    * 
    * @author Bellwether Coffee <https://www.bellwethercoffee.com/>
-   * @version 1.0.0
+   * @version 1.0.14
    */
   export default {
     name: 'roast-profile-card',
@@ -188,15 +188,6 @@
         default() {
           return {};
         },
-      },
-      /**
-       * Flag that indicates if profile name should be displayed as a title.
-       * @since 1.0.13
-       * @var {string}
-       */
-      useRoastProfileName: {
-        type: Boolean,
-        default: false,
       },
       /**
        * Roast level title.
@@ -292,6 +283,15 @@
         type: String,
         default: undefined,
       },
+      /**
+       * Roast profile title segments separator.
+       * @since 1.0.14
+       * @var {string}
+       */
+      titleSeparator: {
+        type: String,
+        default: '-',
+      },
     },
     computed: {
       /**
@@ -353,7 +353,15 @@
        * @return {string}
        */
       profileCardTitle() {
-        return this.useRoastProfileName && this.roastProfile.name ? this.roastProfile.name : this.beanName;
+        var title = [];
+        if (this.beanName)
+          title.push(this.beanName);
+        if (this.roastProfile.name) {
+          if (title.length)
+            title.push(this.titleSeparator);
+          title.push(this.roastProfile.name);
+        }
+        return title.join(' ');
       },
       /**
        * Returns bean cover attachment.
