@@ -633,7 +633,12 @@ export const Example = (args, { argTypes }) => ({
   components: { FlavorWheel },
   template: `
     <div class="flex justify-center">
-      <flavor-wheel v-bind="$props">${ args.default }</flavor-wheel>
+      <flavor-wheel 
+        v-bind="$props"
+        @clicked="clicked"
+      >
+        ${ args.default }
+      </flavor-wheel>
     </div>
   `,
 });
