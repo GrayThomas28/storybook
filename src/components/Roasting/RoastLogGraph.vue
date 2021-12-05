@@ -1,49 +1,139 @@
 <template>
-  <div v-if="hasMeasurements" class="roast-log-graph">
-    <div class="graph-y-axis flex justify-between align-center" :style="graphStyle">
-      <div ref="yAxis" class="temp-y-axis flex direction-column flex-column-reverse align-self-stretch justify-content-between">
-        <span ref="yAxisDummy1" class="temp-y-axis-ref temp-y-axis-dummy">&nbsp;</span>
-        <span
-          v-for="(temp, index) in tempYAxix"
-          :ref="'yAxis' + index"
-          :key="temp"
-          class="temp-y-axis-ref flex align-center"
-          v-html="$options.filters.degrees(temp)"
-        ></span>
-        <span ref="yAxisDummy2" class="temp-y-axis-ref temp-y-axis-dummy">&nbsp;</span>
+  <div v-if="hasMeasurements" class="roast-log-graph flex align-start">
+    <ul class="temp-y-axis flex flex-column-reverse">
+      <li v-for="(temp, index) in tempYAxis"
+        :ref="'yAxis' + index"
+        :key="temp"
+        class="temp-y-axis-ref"
+        v-html="$options.filters.degrees(temp)"
+      ></li>
+    </ul>
+
+    <div class="canvas">
+      <div class="canvas-grid bg-light">
+        <ul class="flex grid grid-x-axis">
+          <li v-for="time in timeXAxis"
+            :key="time"
+            class="border-soft border-left"
+          >
+          </li>
+        </ul>
+        <ul class="grid-y-axis">
+          <li v-for="temp in tempYAxis"
+            :key="temp"
+            class="border-soft border-bottom"
+          ></li>
+          <li class="border-soft border-bottom"></li>
+        </ul>
       </div>
-      <section ref="canvas" class="canvas align-self-stretch"></section>
-      <div class="rise-y-axis flex direction-column flex-column-reverse color-critical align-self-stretch justify-content-between">
-        <span class="rise-y-axis-ref rise-y-axis-dummy">&nbsp;</span>
-        <span
-          v-for="rise in riseYAxis"
-          :key="rise"
-          class="rise-y-axis-ref flex align-center justify-content-end"
-          v-html="$options.filters.degrees(rise)"
-        ></span>
-        <span class="rise-y-axis-ref rise-y-axis-dummy">&nbsp;</span>
-      </div>
+      <svg id="chart" class="chart">
+        <polyline
+          class="border-primary"
+          fill="none"
+          :points="getCurvePoints"
+        />
+      </svg>
+      <ul class="time-x-axis flex align-self-stretch">
+        <li
+          v-for="time in timeXAxis"
+          :key="time"
+          class="time-x-axis-ref"
+          v-html="time"
+        ></li>
+      </ul>
     </div>
-    <!--<pre>{{measurements}}</pre> -->
+
+    <ul class="rise-y-axis flex flex-column-reverse color-critical">
+      <li
+        v-for="rise in riseYAxis"
+        :key="rise"
+        class="rise-y-axis-ref flex justify-content-end"
+        v-html="$options.filters.degrees(rise)"
+      ></li>
+    </ul>
   </div>
 </template>
 
 <style>
-  .roast-log-graph .graph-y-axis {
-    width: 100%;
+  .roast-log-graph {
+    height: auto !important;
+    overflow-x: scroll;
   }
+  /* Temp (left) + rise (right) axis */
   .roast-log-graph .temp-y-axis,
   .roast-log-graph .rise-y-axis {
+    flex: 0 0 45px;
     width: 45px;
     font-weight: 600;
   }
   .roast-log-graph .temp-y-axis-ref,
   .roast-log-graph .rise-y-axis-ref {
-    line-height: 30px;
+    display: flex;
+    align-items: flex-end;
+    flex: 0 0 50px;
+    height: 50px;
+    font-size: 13px;
+    line-height: 0;
   }
+  /* Canvas */
   .roast-log-graph .canvas {
-    width: calc(100% - 90px);
-    background-color: #eeeeee;
+    position: relative;
+    flex-direction: column;
+    flex: 1 1 auto;
+    width: 100%;
+    height: 540px;
+  }
+  /* Grid */
+  .roast-log-graph .canvas-grid {
+    position: relative;
+    width: 100%;
+    height: calc(100% - 40px);
+    flex: 1 1 calc(100% - 40px);
+    overflow: hidden;
+  }
+  .roast-log-graph .grid-x-axis,
+  .roast-log-graph .grid-y-axis {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .roast-log-graph .grid-x-axis li {
+    min-width: 60px;
+    flex: 1 1 auto;
+  }
+  .roast-log-graph .grid-x-axis li:first-child {
+    border: 0;
+  }
+  .roast-log-graph .grid-y-axis li {
+    height: 50px;
+  }
+  /* Chart */
+  .roast-log-graph .chart {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: 100%;
+    height: calc(100% - 40px);
+    transform: scaleY(-1);
+  }
+  .roast-log-graph .chart polyline {
+    stroke-width: 4px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  /* Time axis */
+  .roast-log-graph .time-x-axis {
+    padding: 1rem 0;
+    overflow-x: hidden;
+  }
+  .roast-log-graph .time-x-axis-ref {
+    min-width: 60px;
+    flex: 1 1 auto;
+    font-size: 13px;
+    color: #616161;
   }
 </style>
 
@@ -54,14 +144,14 @@
    * Roast log graph component.
    * 
    * @author Bellwether Coffee <https://www.bellwethercoffee.com/>
-   * @version 1.0.13
+   * @version 1.0.15
    */
   export default {
     name: 'roast-log-graph',
     props: {
       /**
        * Roast log record to display.
-       * @since 1.0.13
+       * @since 1.0.15
        * @var {object}
        */
       roastLog: {
@@ -72,20 +162,33 @@
         },
       },
       /**
-       * Graph max height (Only affects canvas and Y axis).
-       * @since 1.0.13
-       * @var {number}
+       * Time values to show on X axis, below the graph.
+       * @since 1.0.15
+       * @var {array}
        */
-      maxHeight: {
-        type: Number,
-        default: 350,
+      timeXAxis: {
+        type: Array,
+        default() {
+          return [
+            '00:00',
+            '01:00',
+            '02:00',
+            '03:00',
+            '04:00',
+            '05:00',
+            '06:00',
+            '07:00',
+            '08:00',
+            '09:00',
+          ];
+        },
       },
       /**
        * Temp values to show on Y axis, left side of the graph.
-       * @since 1.0.13
+       * @since 1.0.15
        * @var {array}
        */
-      tempYAxix: {
+      tempYAxis: {
         type: Array,
         default() {
           return [
@@ -102,7 +205,7 @@
       },
       /**
        * Rate rise (temp rise changes) to show on Y Axis, left side of the graph.
-       * @since 1.0.13
+       * @since 1.0.15
        * @var {array}
        */
       riseYAxis: {
@@ -130,20 +233,9 @@
     },
     computed: {
       /**
-       * Returns graph CSS classes.
-       * @since 1.0.13
-       * 
-       * @return {object}
-       */
-      graphStyle() {
-        return {
-          maxHeight: this.maxHeight + 'px',
-        };
-      },
-      /**
        * Returns flag indicating if the roast log has measurements
        * that can be used to generate the graph.
-       * @since 1.0.13
+       * @since 1.0.15
        * 
        * @return {bool}
        */
@@ -151,9 +243,37 @@
         return this.roastLog && this.roastLog.measurements ? true : false;
       },
       /**
+       * Return curve points for svg polyline
+       * @since 1.0.15
+       */
+      getCurvePoints() {
+        const measurements = this.roastLog.measurements;
+        const chart = document.getElementById('chart');
+        let curvePoints = [];
+
+        if ( document.getElementById('chart') ) {
+          const chartWidth = chart.clientWidth;
+          const timeAxisInSeconds = this.timeXAxis.length * 60;
+          let pixelPerSecond = 1;
+
+          // If chart width is bigger than time axis lenght in seconds, divide
+          // chart width by time axis lenght in seconds to calculate
+          // how many pixels represent 1 second on the time axis
+          if ( chartWidth > timeAxisInSeconds ) {
+            pixelPerSecond = chartWidth / timeAxisInSeconds;
+          }
+
+          Object.keys(measurements).forEach(e => {
+            curvePoints.push(`${pixelPerSecond * measurements[e].time}, ${Math.round(measurements[e].temp)}`);
+          });
+        }
+
+        return curvePoints;
+      },
+      /**
        * Returns flag indicating if the roast log has measurements
        * that can be used to generate the graph.
-       * @since 1.0.13
+       * @since 1.0.15
        * 
        * @return {object}
        */
@@ -171,7 +291,7 @@
     filters: {
       /**
        * Returns value with the degree symbol.
-       * @since 1.0.13
+       * @since 1.0.15
        * 
        * @param {mixed} value
        * 
@@ -183,66 +303,6 @@
         return value + '&deg;';
       },
     },
-    methods: {
-      /**
-       * Draws graph inside canvas.
-       * @since 1.0.13
-       */
-      draw() {
-        this.$refs.canvas.innerHTML = '';
-        /*
-        if (this.$refs.canvas.getContext === undefined)
-          return;
-        // Clear canvas
-        this.canvasContext = this.$refs.canvas.getContext('2d');
-        this.canvasContext.clearRect(
-          0,
-          0,
-          this.$refs.canvas.width,
-          this.$refs.canvas.height
-        );
-        // Draw grid
-        this.drawGrid();
-        */
-      },
-      /**
-       * Draws grid on canvas.
-       * @since 1.0.13
-       */
-      drawGrid() {
-        /*
-        if (this.canvasContext === undefined)
-          return;
-        // Dummies first
-        console.log(this.$refs.yAxisDummy1.getBoundingClientRect().y);
-
-        this.drawLine(
-          [0,10],
-          [this.$refs.canvas.width, 10],
-          'black',
-          0.2
-        );
-        this.drawLine(
-          [0,this.$refs.yAxisDummy1.getBoundingClientRect().y],
-          [this.$refs.canvas.width, this.$refs.yAxisDummy1.getBoundingClientRect().y],
-          'black',
-          1
-        );
-        */
-      },
-      drawLine(startPosition, endPosition, stroke, width) {
-        /*
-        if (stroke)
-          this.canvasContext.strokeStyle = stroke;
-        if (stroke)
-          this.canvasContext.lineWidth = width;
-        this.canvasContext.beginPath();
-        this.canvasContext.moveTo(...startPosition);
-        this.canvasContext.lineTo(...endPosition);
-        this.canvasContext.stroke();
-        */
-      },
-    },
     mounted() {
       if (this.hasMeasurements) {
         this.riseRate = new RiseRate(this.measurements);
@@ -250,8 +310,6 @@
         this.slope = new Slope(this.measurements);
         this.measurements = this.slope.measurements;
       }
-      this.draw();
-      window.resize = this.draw;
     },
   };
 </script>
