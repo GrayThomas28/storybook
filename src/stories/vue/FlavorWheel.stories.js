@@ -9,7 +9,7 @@ export default {
      * */
     clicked: {
       action: 'clicked',
-      description: 'Handles click wheel event',
+      description: 'Triggered when a node is selected. Returns all selected nodes',
       table: {
         category: 'Events',
       },
@@ -633,7 +633,7 @@ export const Example = (args, { argTypes }) => ({
   components: { FlavorWheel },
   template: `
     <div class="flex justify-center">
-      <flavor-wheel 
+      <flavor-wheel
         v-bind="$props"
         @clicked="clicked"
       >
