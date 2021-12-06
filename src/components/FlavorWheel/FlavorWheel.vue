@@ -242,7 +242,7 @@
           } else this.selected.push(e.node);
           this.cleanSelectedNames();
           this.setUpWheel();
-          this.$emit('clicked', this.selected);
+          this.$emit('clickNode', this.selected);
         }
       },
     },

@@ -7,8 +7,8 @@ export default {
     /**
      * Events
      * */
-    clicked: {
-      action: 'clicked',
+    clickNode: {
+      action: 'clickNode',
       description: 'Triggered when a node is selected. Returns all selected nodes',
       table: {
         category: 'Events',
@@ -635,7 +635,7 @@ export const Example = (args, { argTypes }) => ({
     <div class="flex justify-center">
       <flavor-wheel
         v-bind="$props"
-        @clicked="clicked"
+        @clickNode="clickNode"
       >
         ${ args.default }
       </flavor-wheel>
