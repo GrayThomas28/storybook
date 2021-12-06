@@ -24,8 +24,6 @@ export const Example = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { RoastLogGraph },
   template: `
-    <roast-log-graph v-bind="$props">
-      ${ args.default }
-    </roast-log-graph>
+    <roast-log-graph v-bind="$props" />
   `,
 });
