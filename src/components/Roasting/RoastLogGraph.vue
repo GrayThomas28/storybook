@@ -9,30 +9,32 @@
       ></li>
     </ul>
 
-    <div class="canvas">
-      <div class="canvas-grid bg-light">
-        <ul class="flex grid grid-x-axis">
-          <li v-for="time in timeXAxis"
-            :key="time"
-            class="border-soft border-left"
-          >
-          </li>
-        </ul>
-        <ul class="grid-y-axis">
-          <li v-for="temp in tempYAxis"
-            :key="temp"
-            class="border-soft border-bottom"
-          ></li>
-          <li class="border-soft border-bottom"></li>
-        </ul>
+    <div class="canvas-container">
+      <div id="canvas" class="canvas bg-light">
+        <div class="canvas-grid">
+          <ul class="flex grid-x-axis">
+            <li v-for="time in timeXAxis"
+              :key="time"
+              class="border-soft border-left"
+            >
+            </li>
+          </ul>
+          <ul class="grid-y-axis">
+            <li v-for="temp in tempYAxis"
+              :key="temp"
+              class="border-soft border-bottom"
+            ></li>
+            <li class="border-soft border-bottom"></li>
+          </ul>
+        </div>
+        <svg id="chart" class="chart">
+          <polyline
+            class="border-primary"
+            fill="none"
+            :points="getCurvePoints"
+          />
+        </svg>
       </div>
-      <svg id="chart" class="chart">
-        <polyline
-          class="border-primary"
-          fill="none"
-          :points="getCurvePoints"
-        />
-      </svg>
       <ul class="time-x-axis flex align-self-stretch">
         <li
           v-for="time in timeXAxis"
@@ -76,20 +78,23 @@
     line-height: 0;
   }
   /* Canvas */
+  .roast-log-graph .canvas-container {
+    width: 100%;
+    overflow-x: scroll;
+  }
   .roast-log-graph .canvas {
     position: relative;
     flex-direction: column;
     flex: 1 1 auto;
     width: 100%;
-    height: 540px;
+    height: 500px;
   }
   /* Grid */
   .roast-log-graph .canvas-grid {
     position: relative;
     width: 100%;
-    height: calc(100% - 40px);
-    flex: 1 1 calc(100% - 40px);
-    overflow: hidden;
+    height: 100%;
+    flex: 1 1 100%;
   }
   .roast-log-graph .grid-x-axis,
   .roast-log-graph .grid-y-axis {
@@ -116,7 +121,7 @@
     left: 0;
     width: 100%;
     max-width: 100%;
-    height: calc(100% - 40px);
+    height: 100%;
     transform: scaleY(-1);
   }
   .roast-log-graph .chart polyline {
@@ -127,7 +132,6 @@
   /* Time axis */
   .roast-log-graph .time-x-axis {
     padding: 1rem 0;
-    overflow-x: hidden;
   }
   .roast-log-graph .time-x-axis-ref {
     min-width: 60px;
@@ -177,9 +181,6 @@
             '04:00',
             '05:00',
             '06:00',
-            '07:00',
-            '08:00',
-            '09:00',
           ];
         },
       },
@@ -248,6 +249,7 @@
        */
       getCurvePoints() {
         const measurements = this.roastLog.measurements;
+        const canvas = document.getElementById('canvas');
         const chart = document.getElementById('chart');
         let curvePoints = [];
 
@@ -256,11 +258,13 @@
           const timeAxisInSeconds = this.timeXAxis.length * 60;
           let pixelPerSecond = 1;
 
-          // If chart width is bigger than time axis lenght in seconds, divide
-          // chart width by time axis lenght in seconds to calculate
-          // how many pixels represent 1 second on the time axis
-          if ( chartWidth > timeAxisInSeconds ) {
+          // If chartWidth > timeAxisInSeconds calculate how many pixels
+          // represent 1 second on the time axis else set chartWidth equal
+          // to timeAxisInSeconds to allow scrolling of chart
+          if ( chartWidth >= timeAxisInSeconds ) {
             pixelPerSecond = chartWidth / timeAxisInSeconds;
+          } else {
+            canvas.style.width = timeAxisInSeconds + 'px';
           }
 
           Object.keys(measurements).forEach(e => {
