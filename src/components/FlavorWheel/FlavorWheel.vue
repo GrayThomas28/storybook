@@ -10,6 +10,7 @@
       :getCategoryForColor="getColorValue"
       :colorScale="colorScale"
       @clickNode="clickNode"
+      v-if="data.children && data.children.length > 0"
     >
       <template slot-scope="{ on, actions }">
         <highlightOnHover v-bind="{ on, actions }" />
@@ -51,16 +52,22 @@
     },
     props: {
       /**
-       * Array of cupping notes.
-       * @since 1.0.13
-       * @var {array}
+       * Base url domain (can be changed to switch environments).
+       * @since 1.0.14
+       * @var {string}
        */
-      cuppingNotes: {
-        type: Object,
-        required: true,
-        default() {
-          return {}
-        },
+      apiUrl: {
+        type: String,
+        default: 'https://coderoastdev.wpengine.com/',
+      },
+      /**
+       * Endpoint
+       * @since 1.0.14
+       * @var {string}
+       */
+      endpoint: {
+        type: String,
+        default: 'wp-json/bellwether/v2/cupping-notes',
       },
       /**
        * Container height.
@@ -97,7 +104,7 @@
        * @since 1.0.13
        * @var {array}
        */
-      initial: {
+      value: {
         type: Array,
         default() {
           return [];
@@ -129,22 +136,24 @@
     },
     data() {
       return {
-        data: [],
+        data: {name: 'base', children: []},
         selected: [],
         selectedNames: [],
+        selectedPaths: this.value,
       };
     },
-    created(){
+    async mounted(){
+      this.data = await this.requestData();
       this.setUpWheel();
-      let nodes = [];
-      this.initial.forEach(item => {
-        let path = item.split('-').reverse();
-        path.shift();
-        let node = this.findNode(this.data, path);
-        if(node) this.selected.push(node);
-      });
-      this.cleanSelectedNames();
-      this.setUpWheel();
+    },
+    watch: {
+      /**
+       * Watches value and updates selected.
+       * @since 1.0.14
+       */
+      value() {
+        this.selectedPaths = this.value;
+      },
     },
     methods: {
       /**
@@ -160,6 +169,73 @@
        */
       colorScale(color) {
         return color;
+      },
+      /**
+       * parse nodes data that comes from api to use it within the component.
+       * @since 1.0.14
+       */
+      parseNodes(node, path = []){
+        const {name, color, children} = node;
+        let currentPath = [...path, name];
+        let nodeObj = {name, color};
+        nodeObj.id = [...currentPath].reverse().join('-');
+
+        if(children && children.length >= 1) {
+          nodeObj.children = [];
+          children.forEach(child => {
+             nodeObj.children.push(this.parseNodes(child, currentPath));
+          });
+        } else nodeObj.size = 1;
+        return nodeObj;
+      },
+      /**
+       * fetch data from api.
+       * @since 1.0.14
+       */
+      async fetchData() {
+        try {
+          const response = await fetch( this.apiUrl + this.endpoint, {
+              method: 'GET',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+          } );
+          let data = await response.json();
+
+          return data;
+        } catch (e) {
+          console.error( 'Flavor Wheel: Failed to request cupping notes from Beacon API.', e );
+        }
+      },
+      /**
+       * get data from cache, session or api call,
+       * parse data.
+       * @since 1.0.14
+       */
+      async requestData() {
+        // Check if we have the data already loaded on window
+        if ( window.flavorWheelCache ) return window.flavorWheelCache;
+
+        // Check if we have the data already loaded on session
+        if ( window.sessionStorage && window.sessionStorage.getItem('flavorWheelData')) {
+            window.flavorWheelCache =  JSON.parse(window.sessionStorage.getItem('flavorWheelData'));
+            return window.flavorWheelCache;
+        }
+        // fetch data from api.
+        const data = await this.fetchData();
+
+        if(data && Object.keys(data).length >= 1) {
+          let dataObj = {name: 'base', children: []};
+
+          data.forEach(node => {
+            dataObj.children.push(this.parseNodes(node, ['base']));
+          });
+
+          window.sessionStorage.setItem('flavorWheelData', JSON.stringify(dataObj));
+          window.flavorWheelCache = dataObj;
+        }
+
+        return window.flavorWheelCache;
       },
       /**
        * find a node. given a path, pushes a parent to the node.
@@ -182,32 +258,42 @@
       /**
        * makes a copy of an object from cuppingNotes prop,
        * sets highligthed nodes and set into data var.
-       * @since 1.0.13
+       * @since 1.0.14
        */
       setUpWheel(){
-        let data = JSON.parse(JSON.stringify(this.cuppingNotes));
-        this.data = this.highlightNodes(data);
+        this.selected = [];
+        this.selectedPaths.forEach(item => {
+          let path = item.split('-').reverse();
+          path.shift();
+
+          let node = this.findNode(this.data, path);
+          if(node) this.selected.push(node);
+        });
+
+        this.cleanSelectedNames();
+        this.data = this.highlightNodes(this.data);
       },
       /**
        * set opacity and highligth to nodes througth colors recursively.
-       * @since 1.0.13
+       * @since 1.0.14
        */
-      highlightNodes(data, path = []){
-        let currentPath = [...path, data.name];
-        data.id = [...currentPath].reverse().join('-');
+      highlightNodes(data){
         let opacity;
 
         if(this.opacity >= 0 && this.opacity < 0.99){
           opacity = String(this.opacity * 100);
         } else opacity = '';
 
-        if(data.color && !this.selectedNames.includes(data.id)) {
-          data.color = data.color + opacity;
+        if(data.color){
+          data.color = data.color.slice(0,7);
+          if(!this.selectedNames.includes(data.id)) {
+            data.color = data.color + opacity;
+          }
         }
 
-        if(data.children?.length > 0) {
-          data.children.forEach(children => {
-            children = this.highlightNodes(children, currentPath);
+        if(data?.children?.length > 0) {
+          data.children.forEach((children, i) => {
+            data.children[i] = this.highlightNodes(children);
           });
         }
 
@@ -215,12 +301,16 @@
       },
       /**
        * flush selectedNames and fill it again with names on nodes at selected.
-       * @since 1.0.13
+       * @since 1.0.14
        */
       cleanSelectedNames(){
         this.selectedNames = [];
-        this.selected.forEach(node => {
-          this.pushSelectedNames(node);
+        this.selectedPaths.forEach(path => {
+          let pathParts = path.split('-');
+          while(pathParts.length > 0){
+            this.selectedNames.push(pathParts.join('-'));
+            pathParts.shift();
+          }
         });
       },
       /**
@@ -233,16 +323,20 @@
       },
       /**
        * Handles a click node event. Emits event. return selected elements.
-       * @since 1.0.13
+       * @since 1.0.14
        */
       clickNode(e) {
         if(!this.disabled) {
           if(this.selected.find(x => x.id === e.node.id)){
             this.selected = this.selected.filter(x => x.id !== e.node.id);
-          } else this.selected.push(e.node);
-          this.cleanSelectedNames();
+            this.selectedPaths = this.selectedPaths.filter(x => x !== e.node.id);
+          } else {
+            this.selected.push(e.node);
+            this.selectedPaths.push(e.node.data.id);
+          }
           this.setUpWheel();
-          this.$emit('clickNode', this.selected);
+          this.$emit('input', this.selectedPaths);
+          this.$emit('change');
         }
       },
     },
