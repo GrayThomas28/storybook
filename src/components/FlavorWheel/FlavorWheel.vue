@@ -51,6 +51,31 @@
   .flavor-wheel text {
     fill: #fff;
   }
+  .flavor-wheel svg .slice-1 text.node-info,
+  .flavor-wheel svg .slice-2 text.node-info {
+    font-size: 14px;
+  }
+  .flavor-wheel svg .slice-3 text.node-info {
+    font-size: 12px;
+  }
+  @media (max-width: 750px) {
+    .flavor-wheel svg .slice-1 text.node-info,
+    .flavor-wheel svg .slice-2 text.node-info {
+      font-size: 12px;
+    }
+    .flavor-wheel svg .slice-3 text.node-info {
+      font-size: 10px;
+    }
+  }
+  @media (max-width: 550px) {
+    .flavor-wheel svg .slice-1 text.node-info,
+    .flavor-wheel svg .slice-2 text.node-info {
+      font-size: 10px;
+    }
+    .flavor-wheel svg .slice-3 text.node-info {
+      font-size: 8px;
+    }
+  }
 </style>
 
 <script>
