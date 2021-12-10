@@ -1,27 +1,48 @@
 <template>
-  <div id="container" class="container" :style="containerStyle">
-    <sunburst
-      id="flavor-wheel"
-      class="flavor-wheel"
-      :data="data"
-      :showLabels="true"
-      :centralCircleRelativeSize="10"
-      :highlightOpacity="0.5"
-      :getCategoryForColor="getColorValue"
-      :colorScale="colorScale"
-      @clickNode="clickNode"
-      v-if="data.children && data.children.length > 0"
-    >
-      <template slot-scope="{ on, actions }">
-        <highlightOnHover v-bind="{ on, actions }" />
-      </template>
-    </sunburst>
+  <div class="wrapper" :style="containerStyle">
+    <div id="container" class="container" :style="containerStyle">
+      <sunburst
+        id="flavor-wheel"
+        class="flavor-wheel"
+        :data="data"
+        :showLabels="true"
+        :centralCircleRelativeSize="10"
+        :highlightOpacity="0.5"
+        :getCategoryForColor="getColorValue"
+        :colorScale="colorScale"
+        @clickNode="clickNode"
+        @rootChanged="change"
+        :style="containerStyle"
+        v-if="data.children && data.children.length > 0"
+      >
+        <template slot-scope="{ on, actions }">
+          <highlightOnHover v-bind="{ on, actions }" />
+        </template>
+      </sunburst>
+      <loader v-show="isLoading"/>
+    </div>
   </div>
+
 </template>
 
 <style>
+  .wrapper {
+    display: block;
+    width: 100%;
+  }
   .container {
     margin: 0 auto;
+    position: relative;
+    width: 100%;
+  	padding-bottom: 100%;
+  	height: 0;
+  }
+  .flavor-wheel {
+    position: absolute;
+  	top: 0;
+  	left: 0;
+  	width: 100%;
+  	height: 100%;
   }
   .flavor-wheel path {
     stroke: #fff;
@@ -38,6 +59,7 @@
     sunburst,
   } from 'vue-d3-sunburst';
   import "vue-d3-sunburst/dist/vue-d3-sunburst.css";
+  import Loader from '../Loader';
 
   /**
    * FlavorWheel Component.
@@ -49,6 +71,7 @@
     components: {
       highlightOnHover,
       sunburst,
+      'loader': Loader,
     },
     props: {
       /**
@@ -74,9 +97,9 @@
        * @since 1.0.13
        * @var {string}
        */
-      height: {
+      maxHeight: {
         type: String,
-        default: '80rem',
+        default: '850px',
       },
       /**
        *
@@ -84,9 +107,9 @@
        * @since 1.0.13
        * @var {string}
        */
-      width: {
+      maxWidth: {
         type: String,
-        default: '80rem',
+        default: '850px',
       },
       /**
        *
@@ -120,6 +143,26 @@
         type: Boolean,
         default: true,
       },
+      /**
+       *
+       * Allows click events.
+       * @since 1.0.14
+       * @var {String}
+       */
+      field: {
+        type: String,
+        default: 'id',
+      },
+    },
+    data() {
+      return {
+        data: {name: 'base', children: []},
+        isLoading: true,
+        selected: [],
+        selectedNames: [],
+        selectedPaths: this.value,
+        fields: ['id', 'name', 'slug', 'object'],
+      };
     },
     computed: {
       /**
@@ -129,22 +172,10 @@
        */
       containerStyle() {
         return {
-          width: this.width,
-          height: this.height,
+          maxWidth: this.maxWidth,
+          maxHeight: this.maxHeight,
         };
       },
-    },
-    data() {
-      return {
-        data: {name: 'base', children: []},
-        selected: [],
-        selectedNames: [],
-        selectedPaths: this.value,
-      };
-    },
-    async mounted(){
-      this.data = await this.requestData();
-      this.setUpWheel();
     },
     watch: {
       /**
@@ -153,6 +184,7 @@
        */
       value() {
         this.selectedPaths = this.value;
+        this.setUpWheel();
       },
     },
     methods: {
@@ -336,9 +368,25 @@
           }
           this.setUpWheel();
           this.$emit('input', this.selectedPaths);
-          this.$emit('change');
         }
       },
+      /**
+       * Handles flavor wheel change event.
+       * @since 1.0.14
+       */
+      change(){
+        this.$emit('change');
+      }
+    },
+    created(){
+      this.$emit('loaded');
+    },
+    async mounted(){
+      this.data = await this.requestData();
+      this.setUpWheel();
+      this.$emit('ready');
+      this.isLoading = false;
+      this.$emit('rendered');
     },
   };
 </script>
