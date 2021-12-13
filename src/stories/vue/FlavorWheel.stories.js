@@ -21,6 +21,27 @@ export default {
         category: 'Events',
       }
     },
+    loaded: {
+      action: 'loaded',
+      description: 'Event triggered the component is created',
+      table: {
+        category: 'Events',
+      }
+    },
+    rendered: {
+      action: 'rendered',
+      description: 'Event triggered the component is mounted',
+      table: {
+        category: 'Events',
+      }
+    },
+    ready: {
+      action: 'ready',
+      description: 'Event triggered the component is ready',
+      table: {
+        category: 'Events',
+      }
+    },
     /**
      * Props
      */
@@ -30,22 +51,59 @@ export default {
         type: 'array',
       },
     },
+    /**
+     * Optional props
+     */
     disabled: {
-      description: 'Allows click events if is true.',
+     description: 'Allows click events if is false. default is true.',
+     control: {
+       type: 'boolean',
+     },
+    },
+    field: {
+      description: `
+        selects which type of value is goning to bind to v-model. default is id
+        available options (id, object, slug, name)
+      `,
       control: {
-        type: 'boolean',
+        type: 'string',
       },
+    },
+    apiUrl: {
+     description: 'backend url to fetch data(cuppingNotes).',
+     control: {
+       type: 'string',
+     },
+    },
+    endpoint: {
+     description: 'endpoint to fetch data(cuppingNotes).',
+     control: {
+       type: 'string',
+     },
+    },
+    maxHeight: {
+     description: 'sets a max-height to the wheel, default is 850px',
+     control: {
+       type: 'string',
+     },
+    },
+    maxWidth: {
+     description: 'sets a max-width to the wheel, default is 850px',
+     control: {
+       type: 'string',
+     },
+    },
+    opacity: {
+     description: 'sets an opacity to the wheel when highligthed, default is 0.5',
+     control: {
+       type: 'float',
+     },
     },
   },
   args: {
-    value: [
-      'Clove-Brown Spice-Spices-base',
-      'Blackberry-Berry-Fruity-base',
-      'Pomegranate-Other Fruit-Fruity-base',
-      'Green Vegetative-Green Vegetative-base',
-      'Other-base',
-    ],
+    value: [83, 42, 36, 131, 40, 30],
     disabled: false,
+    field: 'id',
   },
 };
 
