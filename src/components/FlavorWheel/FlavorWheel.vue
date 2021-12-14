@@ -235,7 +235,7 @@
        * @since 1.0.15
        * @return {object}
        */
-      parseNodes(node, path = []){
+      parseNodes(node, path = []) {
         const {ID, children, name} = node;
         let currentPath = [...path, name];
         let nodeObj = {...node, nodeId: ID, children: null};
@@ -243,7 +243,7 @@
 
         this.nodes.push(nodeObj);
 
-        if(children && children.length >= 1) {
+        if (children && children.length >= 1) {
           nodeObj.children = [];
           children.forEach(child => {
              nodeObj.children.push(this.parseNodes(child, currentPath));
@@ -288,7 +288,7 @@
         // fetch data from api.
         const data = await this.fetchData();
 
-        if(data && Object.keys(data).length >= 1) {
+        if (data && Object.keys(data).length >= 1) {
           window.sessionStorage.setItem('flavorWheelData', JSON.stringify(data));
           window.flavorWheelCache = data;
         }
@@ -314,12 +314,12 @@
        * finds selected objects from props value and store it into internal data.
        * @since 1.0.15
        */
-      pushSelected(callback){
+      pushSelected(callback) {
         this.selectedItems.forEach(selected => {
           let item = this.nodes.find(x => callback(x, selected));
-          if(item) {
+          if (item) {
             this.selected.push(item);
-            if(this.times[item.ID]) this.times[item.ID] += 1;
+            if (this.times[item.ID]) this.times[item.ID] += 1;
               else this.times[item.ID] = 1;
           }
         });
@@ -328,7 +328,7 @@
        * depending on field prop it transform elements to objects.
        * @since 1.0.15
        */
-      setSelected(){
+      setSelected() {
         this.selected = [];
         switch (this.field) {
           case 'id':
@@ -352,7 +352,7 @@
        * sets highligthed nodes and set into data var.
        * @since 1.0.15
        */
-      setUpWheel(){
+      setUpWheel() {
         this.data = this.highlightNodes(this.data);
       },
       /**
@@ -360,21 +360,21 @@
        * @since 1.0.15
        * @return {object}
        */
-      highlightNodes(data){
+      highlightNodes(data) {
         let opacity;
 
-        if(this.opacity >= 0 && this.opacity < 0.99){
+        if (this.opacity >= 0 && this.opacity < 0.99) {
           opacity = String(this.opacity * 100);
         } else opacity = '';
 
-        if(data.color){
+        if (data.color) {
           data.color = data.color.slice(0,7);
-          if(!this.selected.map(x => x.ID).includes(data.ID)) {
+          if (!this.selected.map(x => x.ID).includes(data.ID)) {
             data.color = data.color + opacity;
           }
         }
 
-        if(data?.children?.length > 0) {
+        if (data?.children?.length > 0) {
           data.children.forEach((children, i) => {
             data.children[i] = this.highlightNodes(children);
           });
@@ -387,7 +387,7 @@
        * @since 1.0.15
        * @return {array}
        */
-      selectedNodes(){
+      selectedNodes() {
         switch (this.field) {
           case 'id':
             return this.selected.map(node => node.nodeId);
@@ -405,34 +405,34 @@
        * recursively removes nodes and its parents.
        * @since 1.0.15
        */
-      removeNodes(node){
+      removeNodes(node) {
         this.times[node.data.ID] = this.times[node.data.ID] - 1 < 0 ? 0 : this.times[node.data.ID] - 1;
-        if(this.times[node.data.ID] === 0 || !this.times[node.data.ID]) this.selected = this.selected.filter(x => x.ID !== node.data.ID);
-        if(node.parent) this.removeNodes(node.parent);
+        if (this.times[node.data.ID] === 0 || !this.times[node.data.ID]) this.selected = this.selected.filter(x => x.ID !== node.data.ID);
+        if (node.parent) this.removeNodes(node.parent);
       },
       /**
        * recursively adds nodes and its parents.
        * @since 1.0.15
        */
-      pushNodes(node){
-        if(node?.id !== 'base' && !this.selected.find(
+      pushNodes(node) {
+        if (node?.id !== 'base' && !this.selected.find(
           x => x.ID === node.data.ID
         )) {
           this.selected.push(node.data);
         }
 
-        if(this.times[node.data.ID]) this.times[node.data.ID] += 1;
+        if (this.times[node.data.ID]) this.times[node.data.ID] += 1;
           else this.times[node.data.ID] = 1;
 
-        if(node.parent) this.pushNodes(node.parent);
+        if (node.parent) this.pushNodes(node.parent);
       },
       /**
        * Handles a click node event. Emits event. return selected elements.
        * @since 1.0.15
        */
       clickNode(e) {
-        if(!this.disabled) {
-          if(this.selected.find(x => x.ID === e.node.data.ID)){
+        if (!this.disabled) {
+          if (this.selected.find(x => x.ID === e.node.data.ID)) {
             this.removeNodes(e.node);
           } else this.pushNodes(e.node);
 
@@ -444,14 +444,14 @@
        * Handles flavor wheel change event.
        * @since 1.0.15
        */
-      change(){
+      change() {
         this.$emit('change');
       }
     },
-    created(){
+    created() {
       this.$emit('loaded');
     },
-    async mounted(){
+    async mounted() {
       this.$emit('rendered');
       this.data = await this.requestParsedData();
       this.setSelected();
