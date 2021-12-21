@@ -10,7 +10,7 @@ export default {
     roastProfile: {
       description: 'Roastprofile object. property roastLevel indicates the circles fill',
       control: {
-        type: 'number',
+        type: 'object',
       },
     },
     title: {
@@ -21,7 +21,20 @@ export default {
     },
   },
   args: {
-    roastProfile: {roastLevel: 3},
+    roastProfile: {
+      _id: 123,
+      name: 'Medium',
+      roastLevel: 2,
+      beanData: {
+        name: 'Cafe 1980',
+        cover: {
+          mime: 'image/jpg',
+          type: 'image',
+          subtype: 'jpg',
+          url: 'https://cdn.shopify.com/s/files/1/0049/7644/3503/articles/farm-to-cup1_1200x.progressive.jpg',
+        }
+      },
+    },
     title: 'Medium',
   }
 };
