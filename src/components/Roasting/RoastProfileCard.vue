@@ -11,7 +11,7 @@
     </div>
     <div class="roast-profile-card-info">
       <h3 v-if="profileCardTitle">{{ profileCardTitle }}</h3>
-      <roast-profile-icon :level="roastLevel" :title="roastLevelTitle || roastProfile.name"/>
+      <roast-profile-level-icon :roastProfile="roastProfile" :title="roastLevelTitle || roastProfile.name"/>
       <div class="roast-profile-card-actions flex justify-end">
         <cta
           v-if="showStartRoast"
@@ -98,7 +98,7 @@
   import Cta from './../Cta/Cta.vue';
   import Icon from './../Icon/Icon.vue';
   import StoreAttachment from './../Store/StoreAttachment.vue';
-  import RoastProfileIcon from './RoastProfileIcon.vue';
+  import RoastProfileLevelIcon from './RoastProfileLevelIcon.vue';
   /**
    * Roast profile card display component.
    *
@@ -111,7 +111,7 @@
       Cta,
       Icon,
       StoreAttachment,
-      RoastProfileIcon,
+      RoastProfileLevelIcon,
     },
     props: {
       /**
@@ -264,15 +264,6 @@
             'is-hidden': this.isHidden,
           },
         ];
-      },
-      /**
-       * Returns roast level.
-       * @since 1.0.0
-       *
-       * @return {string}
-       */
-      roastLevel() {
-        return this.roastProfile.roastLevel;
       },
       /**
        * Returns bean name.

@@ -30,7 +30,7 @@
     width: 1.6rem;
     height: 1.6rem;
     margin: 0 .5rem 0 0;
-    background-color: #E0E0E0;
+    background-color: #BDBDBD;
     border-radius: 100%;
   }
   .roast-level li:last-child {
@@ -85,17 +85,19 @@
    * @version 1.0.15
    */
   export default {
-    name: 'roast-profile-icon',
+    name: 'roast-profile-level-icon',
     props: {
       /**
-       * Roast level to display.
+       * roast profile object.
        * @since 1.0.15
-       * @var {number}
+       * @var {object}
        */
-      level: {
+      roastProfile: {
         required: true,
-        type: Number,
-        default: 1,
+        type: Object,
+        default() {
+          return {};
+        },
       },
       /**
        * Title at the right of the icon.
@@ -106,6 +108,17 @@
         required: false,
         type: String,
         default: '',
+      },
+    },
+    computed: {
+      /**
+       * Roast level to display.
+       * @since 1.0.15
+       *
+       * @return {number}
+       */
+      level() {
+        return this.roastProfile?.roastLevel || -1;
       },
     }
   };
