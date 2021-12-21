@@ -70,7 +70,8 @@ export default {
       },
     },
     apiUrl: {
-     description: 'backend url to fetch data(cuppingNotes).',
+     description: `Base url used to fetch cupping notes, by default it fetches
+      to the store production URL (https://store.bellwethercoffee.com/).`,
      control: {
        type: 'string',
      },
@@ -104,6 +105,8 @@ export default {
     value: [83, 42, 36, 131, 40, 30],
     disabled: false,
     field: 'id',
+    // dev apiUrl
+    apiUrl: 'https://coderoastdev.wpengine.com/',
   },
 };
 

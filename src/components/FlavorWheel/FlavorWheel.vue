@@ -106,7 +106,7 @@
        */
       apiUrl: {
         type: String,
-        default: 'https://coderoastdev.wpengine.com/',
+        default: 'https://store.bellwethercoffee.com/',
       },
       /**
        * Endpoint
