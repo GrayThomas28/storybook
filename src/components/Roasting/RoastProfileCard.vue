@@ -40,10 +40,7 @@
     width: 40%;
     margin: 0 1.6rem 0 0;
   }
-  .roast-profile-card h6 {
-    margin: 0;
-    padding: 0;
-  }
+
   .roast-profile-card .roast-profile-card-attachment {
     display: none;
   }
