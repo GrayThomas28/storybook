@@ -36,8 +36,10 @@ export default {
     default: {
       control: 'text',
       description: 'Button Text',
-      defaultValue: 'Back to top',
     },
+  },
+  args: {
+    default: 'Back to top',
   },
 };
 

@@ -32,7 +32,6 @@ export default {
     },
     referrer: {
       description: 'Flag that indicates if the document referrer will be used to go back instead of the browser\'s history. This is useful if the previous page needs to load again.',
-      defaultValue: false,
       control: {
         type: 'boolean',
       },
@@ -43,8 +42,11 @@ export default {
     default: {
       control: 'text',
       description: 'Button Text',
-      defaultValue: 'Previous',
     },
+  },
+  args: {
+    referrer: false,
+    default: 'Previous',
   },
 };
 

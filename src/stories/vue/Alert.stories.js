@@ -23,8 +23,10 @@ export default {
     default: {
       control: 'text',
       description: 'Alert Content',
-      defaultValue: '<p>Alert Default</p>',
     },
+  },
+  args: {
+    default: '<p>Alert Default</p>',
   },
 };
 

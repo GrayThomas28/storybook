@@ -9,7 +9,6 @@ export default {
      */
     value: {
       description: '[v-model] Selected choose option value.',
-      defaultValue: undefined,
       control: {
         type: 'text'
       },
@@ -19,26 +18,18 @@ export default {
      */
     options: {
       description: 'Array of object options. Include "type" prop to indicate the type of option (avaialble "icon", "text", "image" and "html"). See the examples below to find how to use the other variations.',
-      defaultValue: [
-        {type: 'icon', icon: 'ri-align-left', value: 'left'},
-        {type: 'icon', icon: 'ri-align-center', value: 'center'},
-        {type: 'icon', icon: 'ri-align-right', value: 'right'},
-        {type: 'icon', icon: 'ri-align-justify', value: 'justify'},
-      ],
       control: {
         type: 'array',
       },
     },
     name: {
       description: 'Input name.',
-      defaultValue: 'example',
       control: {
         type: 'text'
       },
     },
     type: {
       description: 'Selected option color type.',
-      defaultValue: 'primary',
       control: {
         type: 'select',
         options: [
@@ -55,7 +46,6 @@ export default {
     },
     textType: {
       description: 'Unselected option text color type.',
-      defaultValue: 'default',
       control: {
         type: 'select',
         options: [
@@ -72,7 +62,6 @@ export default {
     },
     bgType: {
       description: 'Unselected options background color type.',
-      defaultValue: 'light',
       control: {
         type: 'select',
         options: [
@@ -105,6 +94,19 @@ export default {
         category: 'Events',
       }
     },
+  },
+  args: {
+    value: undefined,
+    options: [
+      {type: 'icon', icon: 'ri-align-left', value: 'left'},
+      {type: 'icon', icon: 'ri-align-center', value: 'center'},
+      {type: 'icon', icon: 'ri-align-right', value: 'right'},
+      {type: 'icon', icon: 'ri-align-justify', value: 'justify'},
+    ],
+    name: 'example',
+    type: 'primary',
+    textType: 'default',
+    bgType: 'light',
   },
 };
 
