@@ -50,30 +50,36 @@
   }
   .flavor-wheel text {
     fill: #fff;
+    text-transform: uppercase;
   }
-  .flavor-wheel svg .slice-1 text.node-info,
-  .flavor-wheel svg .slice-2 text.node-info {
-    font-size: 14px;
-  }
-  .flavor-wheel svg .slice-3 text.node-info {
+  .flavor-wheel svg .slice-1 text.node-info {
     font-size: 12px;
   }
+  .flavor-wheel svg .slice-2 text.node-info,
+  .flavor-wheel svg .slice-3 text.node-info {
+    font-size: 10px;
+  }
+  .flavor-wheel svg .slice-4 text.node-info {
+    font-size: 12px;
+    fill: black;
+    font-weight: 600;
+  }
   @media (max-width: 800px) {
-    .flavor-wheel svg .slice-1 text.node-info,
-    .flavor-wheel svg .slice-2 text.node-info {
-      font-size: 12px;
-    }
-    .flavor-wheel svg .slice-3 text.node-info {
+    .flavor-wheel svg .slice-1 text.node-info {
       font-size: 10px;
+    }
+    .flavor-wheel svg .slice-2 text.node-info,
+    .flavor-wheel svg .slice-3 text.node-info {
+      font-size: 8px;
     }
   }
   @media (max-width: 650px) {
-    .flavor-wheel svg .slice-1 text.node-info,
-    .flavor-wheel svg .slice-2 text.node-info {
-      font-size: 10px;
+    .flavor-wheel svg .slice-1 text.node-info {
+      font-size: 9px;
     }
+    .flavor-wheel svg .slice-2 text.node-info,
     .flavor-wheel svg .slice-3 text.node-info {
-      font-size: 8px;
+      font-size: 7px;
     }
   }
 </style>
@@ -248,7 +254,14 @@
           children.forEach(child => {
              nodeObj.children.push(this.parseNodes(child, currentPath));
           });
-        } else nodeObj.size = 1;
+        } else {
+
+          if(path.length == 3) {
+            nodeObj.children = [{...nodeObj, children: null, size :1, color: '#ffffff00'}];
+            nodeObj.name = '';
+          }
+          else nodeObj.size = 1;
+        }
         return nodeObj;
       },
       /**
@@ -302,12 +315,15 @@
        */
       async requestParsedData() {
         const cuppingNotes = await this.requestData();
-
+        console.log(cuppingNotes);
         let dataObj = {name: 'base', children: []};
 
         cuppingNotes.forEach(node => {
           dataObj.children.push(this.parseNodes(node, ['base']));
         });
+
+        dataObj.children = dataObj.children.sort((a,b) => a.end_angle - b.end_angle);
+        console.log(dataObj.children);
         return dataObj;
       },
       /**
@@ -335,7 +351,7 @@
             this.pushSelected((x, selected) => x.nodeId === selected);
             break;
           case 'name':
-            this.pushSelected((x, selected) => x.name === selected);
+            this.pushSelected((x, selected) => x.admin_name === selected);
             break;
           case 'slug':
             this.pushSelected((x, selected) => x.slug === selected);
@@ -392,7 +408,7 @@
           case 'id':
             return this.selected.map(node => node.nodeId);
           case 'name':
-            return this.selected.map(node => node.name);
+            return this.selected.map(node => node.admin_name);
           case 'slug':
             return this.selected.map(node => node.slug);
           case 'object':
