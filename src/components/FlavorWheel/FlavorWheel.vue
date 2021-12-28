@@ -64,8 +64,20 @@
     fill: black;
     font-weight: 600;
   }
-  @media (max-width: 800px) {
-    .flavor-wheel svg .slice-1 text.node-info {
+  /* ROASTER THEME */
+  .roaster-theme .flavor-wheel svg .slice-4 text.node-info {
+    fill: white;
+  }
+  .roaster-theme .flavor-wheel path {
+    stroke: #000;
+  }
+  /* RESPONSIVE MEDIA */
+  @media (max-width: 850px) {
+    .container {
+      width: 90%;
+    }
+    .flavor-wheel svg .slice-1 text.node-info,
+    .flavor-wheel svg .slice-4 text.node-info {
       font-size: 10px;
     }
     .flavor-wheel svg .slice-2 text.node-info,
@@ -74,7 +86,11 @@
     }
   }
   @media (max-width: 650px) {
-    .flavor-wheel svg .slice-1 text.node-info {
+    .container {
+      width: 80%;
+    }
+    .flavor-wheel svg .slice-1 text.node-info,
+    .flavor-wheel svg .slice-4 text.node-info {
       font-size: 9px;
     }
     .flavor-wheel svg .slice-2 text.node-info,
@@ -184,10 +200,21 @@
         type: String,
         default: 'id',
       },
+      /**
+       *
+       * Roaster Theme.
+       * @since 1.0.13
+       * @var {boolean}
+       */
+      roasterTheme: {
+        type: Boolean,
+        default: false,
+      },
     },
     data() {
       return {
         data: {name: 'base', children: []},
+        nodeBackColor: this.roasterTheme ? '#00000000' : '#ffffff00',
         isLoading: true,
         times: {},
         nodes: [],
@@ -257,7 +284,7 @@
         } else {
 
           if(path.length == 3) {
-            nodeObj.children = [{...nodeObj, children: null, size :1, color: '#ffffff00'}];
+            nodeObj.children = [{...nodeObj, children: null, size :1, color: this.nodeBackColor}];
             nodeObj.name = '';
           }
           else nodeObj.size = 1;

@@ -66,38 +66,44 @@ export default {
         available options (id, object, slug, name)
       `,
       control: {
-        type: 'string',
+        type: 'text',
       },
     },
     apiUrl: {
      description: `Base url used to fetch cupping notes, by default it fetches
       to the store production URL (https://store.bellwethercoffee.com/).`,
      control: {
-       type: 'string',
+       type: 'text',
      },
     },
     endpoint: {
      description: 'endpoint to fetch data(cuppingNotes).',
      control: {
-       type: 'string',
+       type: 'text',
      },
     },
     maxHeight: {
      description: 'sets a max-height to the wheel, default is 850px',
      control: {
-       type: 'string',
+       type: 'text',
      },
     },
     maxWidth: {
      description: 'sets a max-width to the wheel, default is 850px',
      control: {
-       type: 'string',
+       type: 'text',
      },
     },
     opacity: {
      description: 'sets an opacity to the wheel when highligthed, default is 0.5',
      control: {
-       type: 'float',
+       type: 'number',
+     },
+    },
+    roasterTheme: {
+     description: 'sets diferent background colors depending on roaster theme',
+     control: {
+       type: 'boolean',
      },
     },
   },
@@ -128,5 +134,21 @@ export const Import = () => ({
     <code>
       <span class="code-pink">import</span> <span class="code-yellow">{</span> FlavorWheel <span class="code-yellow">}</span> <span class="code-pink">from</span> <span class="code-yellow">'@bellwethercoffee/roasted-vue'</span>;
     </code>
+  `,
+});
+
+export const RoasterThemeFlavorWheel = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { FlavorWheel },
+  template: `
+    <div class="roaster-theme bg-primary flex justify-center">
+      <flavor-wheel
+        v-bind="$props"
+        @input="input" @change="change"
+        :roasterTheme="true"
+      >
+        ${ args.default }
+      </flavor-wheel>
+    </div>
   `,
 });
