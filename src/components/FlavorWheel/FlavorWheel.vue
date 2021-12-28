@@ -342,7 +342,7 @@
        */
       async requestParsedData() {
         const cuppingNotes = await this.requestData();
-        console.log(cuppingNotes);
+
         let dataObj = {name: 'base', children: []};
 
         cuppingNotes.forEach(node => {
@@ -350,7 +350,7 @@
         });
 
         dataObj.children = dataObj.children.sort((a,b) => a.end_angle - b.end_angle);
-        console.log(dataObj.children);
+
         return dataObj;
       },
       /**
