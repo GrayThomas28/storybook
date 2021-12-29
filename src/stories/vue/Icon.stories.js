@@ -39,7 +39,7 @@ export const Example = (args, { argTypes }) => ({
   components: { Icon },
   template: `
     <div class="flex justify-center">
-      <icon v-bind="$props">${ args.default }</icon>
+      <icon v-bind="$props" />
     </div>
   `,
 });

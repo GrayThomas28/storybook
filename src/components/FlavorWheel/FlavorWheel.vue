@@ -1,0 +1,463 @@
+<template>
+  <div class="wrapper" :style="containerStyle">
+    <div id="container" class="container" :style="containerStyle">
+      <sunburst
+        id="flavor-wheel"
+        class="flavor-wheel"
+        :data="data"
+        :showLabels="true"
+        :centralCircleRelativeSize="10"
+        :highlightOpacity="0.5"
+        :getCategoryForColor="getColorValue"
+        :colorScale="colorScale"
+        @clickNode="clickNode"
+        @rootChanged="change"
+        :style="containerStyle"
+        v-if="data.children && data.children.length > 0"
+      >
+        <template slot-scope="{ on, actions }">
+          <highlightOnHover v-bind="{ on, actions }" />
+        </template>
+      </sunburst>
+      <loader v-show="isLoading"/>
+    </div>
+  </div>
+
+</template>
+
+<style>
+  .wrapper {
+    display: block;
+    width: 100%;
+  }
+  .container {
+    margin: 0 auto;
+    position: relative;
+    width: 100%;
+  	padding-bottom: 100%;
+  	height: 0;
+  }
+  .flavor-wheel {
+    position: absolute;
+  	top: 0;
+  	left: 0;
+  	width: 100%;
+  	height: 100%;
+  }
+  .flavor-wheel path {
+    stroke: #fff;
+    stroke-width: 2px;
+  }
+  .flavor-wheel text {
+    fill: #fff;
+  }
+  .flavor-wheel svg .slice-1 text.node-info,
+  .flavor-wheel svg .slice-2 text.node-info {
+    font-size: 14px;
+  }
+  .flavor-wheel svg .slice-3 text.node-info {
+    font-size: 12px;
+  }
+  @media (max-width: 800px) {
+    .flavor-wheel svg .slice-1 text.node-info,
+    .flavor-wheel svg .slice-2 text.node-info {
+      font-size: 12px;
+    }
+    .flavor-wheel svg .slice-3 text.node-info {
+      font-size: 10px;
+    }
+  }
+  @media (max-width: 650px) {
+    .flavor-wheel svg .slice-1 text.node-info,
+    .flavor-wheel svg .slice-2 text.node-info {
+      font-size: 10px;
+    }
+    .flavor-wheel svg .slice-3 text.node-info {
+      font-size: 8px;
+    }
+  }
+</style>
+
+<script>
+  import {
+    highlightOnHover,
+    sunburst,
+  } from 'vue-d3-sunburst';
+  import "vue-d3-sunburst/dist/vue-d3-sunburst.css";
+  import { Loader } from '../Loader';
+
+  /**
+   * FlavorWheel Component.
+   * @author Bellwether Coffee <https://www.bellwethercoffee.com/>
+   * @version 1.0.13
+   */
+  export default {
+    name: 'flavor-wheel',
+    components: {
+      highlightOnHover,
+      sunburst,
+      loader: Loader,
+    },
+    props: {
+      /**
+       * Base url domain (can be changed to switch environments).
+       * @since 1.0.15
+       * @var {string}
+       */
+      apiUrl: {
+        type: String,
+        default: 'https://store.bellwethercoffee.com/',
+      },
+      /**
+       * Endpoint
+       * @since 1.0.15
+       * @var {string}
+       */
+      endpoint: {
+        type: String,
+        default: 'wp-json/bellwether/v2/cupping-notes',
+      },
+      /**
+       * Container height.
+       * @since 1.0.13
+       * @var {string}
+       */
+      maxHeight: {
+        type: String,
+        default: '850px',
+      },
+      /**
+       *
+       * Container width.
+       * @since 1.0.13
+       * @var {string}
+       */
+      maxWidth: {
+        type: String,
+        default: '850px',
+      },
+      /**
+       *
+       * Opacity on highligth range from 0 to 0.99.
+       * @since 1.0.13
+       * @var {float}
+       */
+      opacity: {
+        type: Number,
+        default: 0.5,
+      },
+      /**
+       *
+       * initial highligthed nodes. not reactive. array[string].
+       * @since 1.0.13
+       * @var {array}
+       */
+      value: {
+        type: Array,
+        default() {
+          return [];
+        },
+      },
+      /**
+       *
+       * Allows click events.
+       * @since 1.0.13
+       * @var {boolean}
+       */
+      disabled: {
+        type: Boolean,
+        default: true,
+      },
+      /**
+       *
+       * Allows click events.
+       * @since 1.0.15
+       * @var {String}
+       */
+      field: {
+        type: String,
+        default: 'id',
+      },
+    },
+    data() {
+      return {
+        data: {name: 'base', children: []},
+        isLoading: true,
+        times: {},
+        nodes: [],
+        selected: [],
+        selectedItems: this.value,
+      };
+    },
+    computed: {
+      /**
+       * Container style.
+       * @since 1.0.13
+       * @return {object}
+       */
+      containerStyle() {
+        return {
+          maxWidth: this.maxWidth,
+          maxHeight: this.maxHeight,
+        };
+      },
+    },
+    watch: {
+      /**
+       * Watches value and updates selected.
+       * @since 1.0.15
+       */
+      value() {
+        this.selectedItems = this.value;
+        this.setSelected();
+        this.setUpWheel();
+      },
+    },
+    methods: {
+      /**
+       * Function to get color value
+       * @since 1.0.13
+       * @return {string}
+       */
+      getColorValue(data) {
+        return data.color;
+      },
+      /**
+       * Function to return color value
+       * @since 1.0.13
+       * @return {object}
+       */
+      colorScale(color) {
+        return color;
+      },
+      /**
+       * parse nodes data that comes from api to use it within the component.
+       * @since 1.0.15
+       * @return {object}
+       */
+      parseNodes(node, path = []) {
+        const {ID, children, name} = node;
+        let currentPath = [...path, name];
+        let nodeObj = {...node, nodeId: ID, children: null};
+        nodeObj.id = [...currentPath].reverse().join('-');
+
+        this.nodes.push(nodeObj);
+
+        if (children && children.length >= 1) {
+          nodeObj.children = [];
+          children.forEach(child => {
+             nodeObj.children.push(this.parseNodes(child, currentPath));
+          });
+        } else nodeObj.size = 1;
+        return nodeObj;
+      },
+      /**
+       * fetch data from api.
+       * @since 1.0.15
+       * @return {array}
+       */
+      async fetchData() {
+        try {
+          const response = await fetch( this.apiUrl + this.endpoint, {
+              method: 'GET',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+          } );
+          let data = await response.json();
+
+          return data;
+        } catch (e) {
+          console.error( 'Flavor Wheel: Failed to request cupping notes from Beacon API.', e );
+        }
+      },
+      /**
+       * get data from cache, session or api call, store data.
+       * @since 1.0.15
+       * @return {array}
+       */
+      async requestData() {
+        // Check if we have the data already loaded on window
+        if ( window.flavorWheelCache ) return window.flavorWheelCache;
+
+        // Check if we have the data already loaded on session
+        if ( window.sessionStorage && window.sessionStorage.getItem('flavorWheelData')) {
+            window.flavorWheelCache =  JSON.parse(window.sessionStorage.getItem('flavorWheelData'));
+            return window.flavorWheelCache;
+        }
+        // fetch data from api.
+        const data = await this.fetchData();
+
+        if (data && Object.keys(data).length >= 1) {
+          window.sessionStorage.setItem('flavorWheelData', JSON.stringify(data));
+          window.flavorWheelCache = data;
+        }
+
+        return window.flavorWheelCache;
+      },
+      /**
+       * parse data that comes from api.
+       * @since 1.0.15
+       * @return {object}
+       */
+      async requestParsedData() {
+        const cuppingNotes = await this.requestData();
+
+        let dataObj = {name: 'base', children: []};
+
+        cuppingNotes.forEach(node => {
+          dataObj.children.push(this.parseNodes(node, ['base']));
+        });
+        return dataObj;
+      },
+      /**
+       * finds selected objects from props value and store it into internal data.
+       * @since 1.0.15
+       */
+      pushSelected(callback) {
+        this.selectedItems.forEach(selected => {
+          let item = this.nodes.find(x => callback(x, selected));
+          if (item) {
+            this.selected.push(item);
+            if (this.times[item.ID]) this.times[item.ID] += 1;
+              else this.times[item.ID] = 1;
+          }
+        });
+      },
+      /**
+       * depending on field prop it transform elements to objects.
+       * @since 1.0.15
+       */
+      setSelected() {
+        this.selected = [];
+        switch (this.field) {
+          case 'id':
+            this.pushSelected((x, selected) => x.nodeId === selected);
+            break;
+          case 'name':
+            this.pushSelected((x, selected) => x.name === selected);
+            break;
+          case 'slug':
+            this.pushSelected((x, selected) => x.slug === selected);
+            break;
+          case 'object':
+            this.pushSelected((x, selected) => x.nodeId === selected.ID);
+            break;
+          default:
+            this.pushSelected((x, selected) => x.nodeId === selected);
+            break;
+        }
+      },
+      /**
+       * sets highligthed nodes and set into data var.
+       * @since 1.0.15
+       */
+      setUpWheel() {
+        this.data = this.highlightNodes(this.data);
+      },
+      /**
+       * set opacity and highligth to nodes througth colors recursively.
+       * @since 1.0.15
+       * @return {object}
+       */
+      highlightNodes(data) {
+        let opacity;
+
+        if (this.opacity >= 0 && this.opacity < 0.99) {
+          opacity = String(this.opacity * 100);
+        } else opacity = '';
+
+        if (data.color) {
+          data.color = data.color.slice(0,7);
+          if (!this.selected.map(x => x.ID).includes(data.ID)) {
+            data.color = data.color + opacity;
+          }
+        }
+
+        if (data?.children?.length > 0) {
+          data.children.forEach((children, i) => {
+            data.children[i] = this.highlightNodes(children);
+          });
+        }
+
+        return data;
+      },
+      /**
+       * selected nodes format and return formatted data.
+       * @since 1.0.15
+       * @return {array}
+       */
+      selectedNodes() {
+        switch (this.field) {
+          case 'id':
+            return this.selected.map(node => node.nodeId);
+          case 'name':
+            return this.selected.map(node => node.name);
+          case 'slug':
+            return this.selected.map(node => node.slug);
+          case 'object':
+            return this.selected;
+          default:
+            return this.selected.map(node => node.nodeId);
+        }
+      },
+      /**
+       * recursively removes nodes and its parents.
+       * @since 1.0.15
+       */
+      removeNodes(node) {
+        this.times[node.data.ID] = this.times[node.data.ID] - 1 < 0 ? 0 : this.times[node.data.ID] - 1;
+        if (this.times[node.data.ID] === 0 || !this.times[node.data.ID]) this.selected = this.selected.filter(x => x.ID !== node.data.ID);
+        if (node.parent) this.removeNodes(node.parent);
+      },
+      /**
+       * recursively adds nodes and its parents.
+       * @since 1.0.15
+       */
+      pushNodes(node) {
+        if (node?.id !== 'base' && !this.selected.find(
+          x => x.ID === node.data.ID
+        )) {
+          this.selected.push(node.data);
+        }
+
+        if (this.times[node.data.ID]) this.times[node.data.ID] += 1;
+          else this.times[node.data.ID] = 1;
+
+        if (node.parent) this.pushNodes(node.parent);
+      },
+      /**
+       * Handles a click node event. Emits event. return selected elements.
+       * @since 1.0.15
+       */
+      clickNode(e) {
+        if (!this.disabled) {
+          if (this.selected.find(x => x.ID === e.node.data.ID)) {
+            this.removeNodes(e.node);
+          } else this.pushNodes(e.node);
+
+          this.setUpWheel();
+          this.$emit('input', this.selectedNodes());
+        }
+      },
+      /**
+       * Handles flavor wheel change event.
+       * @since 1.0.15
+       */
+      change() {
+        this.$emit('change');
+      }
+    },
+    created() {
+      this.$emit('loaded');
+    },
+    async mounted() {
+      this.$emit('rendered');
+      this.data = await this.requestParsedData();
+      this.setSelected();
+      this.setUpWheel();
+      this.isLoading = false;
+      this.$emit('ready');
+    },
+  };
+</script>

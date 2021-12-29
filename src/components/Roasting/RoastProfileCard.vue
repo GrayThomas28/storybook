@@ -10,24 +10,8 @@
       />
     </div>
     <div class="roast-profile-card-info">
-      <h3 v-if="beanName">{{beanName}}</h3>
-      <div class="flex align-center">
-        <ul v-if="roastLevel" class="flex roast-level" :class="'level-' + roastLevel">
-          <li
-            class="level-1"
-            :class="[roastLevel === 1 ? 'half' : null, roastLevel > 1 ? 'full' : null]"
-          ></li>
-          <li
-            class="level-2"
-            :class="[roastLevel === 3 ? 'half' : null, roastLevel > 3 ? 'full' : null]"
-          ></li>
-          <li
-            class="level-3"
-            :class="[roastLevel === 5 ? 'half' : null, roastLevel > 5 ? 'full' : null]"
-          ></li>
-        </ul>
-        <h6>{{roastLevelTitle || roastProfile.name}}</h6>
-      </div>
+      <h3 v-if="profileCardTitle">{{ profileCardTitle }}</h3>
+      <roast-profile-level-icon :roastProfile="roastProfile" :title="roastLevelTitle || roastProfile.name"/>
       <div class="roast-profile-card-actions flex justify-end">
         <cta
           v-if="showStartRoast"
@@ -56,10 +40,7 @@
     width: 40%;
     margin: 0 1.6rem 0 0;
   }
-  .roast-profile-card h6 {
-    margin: 0;
-    padding: 0;
-  }
+
   .roast-profile-card .roast-profile-card-attachment {
     display: none;
   }
@@ -75,32 +56,6 @@
     .roast-profile-card h3 {
       margin: 0 0 1.8rem;
     }
-  }
-
-  /* Roast Level */
-  .roast-level li {
-    overflow: hidden;
-    width: 1.6rem;
-    height: 1.6rem;
-    margin: 0 .5rem 0 0;
-    background-color: #E0E0E0;
-    border-radius: 100%;
-  }
-  .roast-level li:last-child {
-    margin: 0 1.6rem 0 0;
-  }
-  .roast-level li:before {
-    display: block;
-    width: 100%;
-    height: 100%;
-    content: '';
-  }
-  .roast-level li.half:before,
-  .roast-level li.full:before {
-    background-color: #000;
-  }
-  .roast-level li.half:before {
-    transform: translateX(-50%);
   }
 
   /* Roaster Theme */
@@ -120,30 +75,7 @@
     display: block;
     padding: 2.4rem;
   }
-  .roaster-theme .roast-level li {
-    background-color: transparent;
-    position: relative;
-  }
 
-  .roaster-theme .roast-level li:before,
-  .roaster-theme .roast-level li:after {
-    content:'';
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-  }
-
-  .roaster-theme .roast-level li:after {
-    border: 2px solid #fff;
-    border-radius: 50%;
-  }
-
-  .roaster-theme .roast-level li.half:before,
-  .roaster-theme .roast-level li.full:before {
-    background-color: #fff;
-  }
   .roaster-theme .roast-profile-card.is-hidden {
     opacity: 0.4;
   }
@@ -163,11 +95,12 @@
   import Cta from './../Cta/Cta.vue';
   import Icon from './../Icon/Icon.vue';
   import StoreAttachment from './../Store/StoreAttachment.vue';
+  import RoastProfileLevelIcon from './RoastProfileLevelIcon.vue';
   /**
    * Roast profile card display component.
-   * 
+   *
    * @author Bellwether Coffee <https://www.bellwethercoffee.com/>
-   * @version 1.0.0
+   * @version 1.0.14
    */
   export default {
     name: 'roast-profile-card',
@@ -175,6 +108,7 @@
       Cta,
       Icon,
       StoreAttachment,
+      RoastProfileLevelIcon,
     },
     props: {
       /**
@@ -283,12 +217,21 @@
         type: String,
         default: undefined,
       },
+      /**
+       * Roast profile title segments separator.
+       * @since 1.0.14
+       * @var {string}
+       */
+      titleSeparator: {
+        type: String,
+        default: '-',
+      },
     },
     computed: {
       /**
        * Returns flag indicating if roast profile is valid.
        * @since 1.0.0
-       * 
+       *
        * @return {bool}
        */
       isValid() {
@@ -297,7 +240,7 @@
       /**
        * Returns element ID.
        * @since 1.0.0
-       * 
+       *
        * @return {string}
        */
       domId() {
@@ -306,7 +249,7 @@
       /**
        * Returns list of CSS classes to be applied to main DOM element.
        * @since 1.0.0
-       * 
+       *
        * @return {array}
        */
       css() {
@@ -320,27 +263,35 @@
         ];
       },
       /**
-       * Returns roast level.
-       * @since 1.0.0
-       * 
-       * @return {string}
-       */
-      roastLevel() {
-        return this.roastProfile.roastLevel;
-      },
-      /**
        * Returns bean name.
        * @since 1.0.0
-       * 
+       *
        * @return {string}
        */
       beanName() {
         return this.roastProfile.beanData && this.roastProfile.beanData.name ? this.roastProfile.beanData.name : undefined;
       },
       /**
+       * Returns card title.
+       * @since 1.0.13
+       *
+       * @return {string}
+       */
+      profileCardTitle() {
+        var title = [];
+        if (this.beanName)
+          title.push(this.beanName);
+        if (this.roastProfile.name) {
+          if (title.length)
+            title.push(this.titleSeparator);
+          title.push(this.roastProfile.name);
+        }
+        return title.join(' ');
+      },
+      /**
        * Returns bean cover attachment.
        * @since 1.0.0
-       * 
+       *
        * @return {object}
        */
       beanCover() {

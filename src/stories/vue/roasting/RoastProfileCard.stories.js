@@ -101,6 +101,13 @@ export default {
         type: 'text',
       },
     },
+    titleSeparator: {
+      description: 'Roast profile title segments separator.',
+      defaultValue: '-',
+      control: {
+        type: 'text',
+      },
+    },
     /**
      * Slots
      */
