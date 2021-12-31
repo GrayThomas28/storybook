@@ -1,5 +1,5 @@
 <template>
-  <div v-if="hasMeasurements" id="container" class="roast-log-graph-container">
+  <div v-if="this.roastLog" id="container" class="roast-log-graph-container">
     <ul class="time-x-axis time-x-axis-landscape flex align-self-stretch">
       <li class="ref-start">00:00</li>
       <li v-for="time in this.timeXAxisInMinutes" :key="time" class="time-x-axis-ref">
@@ -43,7 +43,7 @@
               <li class="border-soft border-bottom" />
             </ul>
           </div>
-          <svg id="chart" class="chart">
+          <svg id="chart" ref="chart" class="chart">
             <polyline
               v-if="showGraphRoR"
               id="graph-ror"
@@ -352,7 +352,7 @@
   import Slope from './../../classes/RoastLogSlope';
   /**
    * Roast log graph component.
-   * 
+   *
    * @author Bellwether Coffee <https://www.bellwethercoffee.com/>
    * @version 1.0.15
    */
@@ -414,6 +414,7 @@
     },
     data() {
       return {
+        measurements : [],
         canvasContext: undefined,
         riseRate: undefined,
         roastTime: 0,
@@ -443,42 +444,20 @@
         tempRoR: undefined,
       };
     },
-    computed: {
-      /**
-       * Returns flag indicating if the roast log has measurements
-       * that can be used to generate the graph.
-       * @since 1.0.15
-       * 
-       * @return {bool}
-       */
-      hasMeasurements() {
-        return this.roastLog && this.roastLog.measurements ? true : false;
-      },
-      /**
-       * Returns flag indicating if the roast log has measurements
-       * that can be used to generate the graph.
-       * @since 1.0.15
-       * 
-       * @return {object}
-       */
-      measurements: {
-        get() {
-          return this.hasMeasurements && typeof this.roastLog.measurements === 'string'
-            ? JSON.parse( this.roastLog.measurements )
-            : this.roastLog.measurements;
-        },
-        set(value) {
-          this.roastLog.measurements = value;
-        },
+    watch: {
+      'roastLog.measurements': {
+        handler(newValue){
+          this.parseMeasurements(newValue);
+        }
       },
     },
     filters: {
       /**
        * Returns value with the degree symbol.
        * @since 1.0.15
-       * 
+       *
        * @param {mixed} value
-       * 
+       *
        * @return {string}
        */
       degrees(value) {
@@ -487,17 +466,19 @@
         return value + '&deg;';
       },
     },
-    mounted() {
-      if (this.hasMeasurements) {
+    methods: {
+      /**
+       * set measurements and set points on the graph.
+       * @since 1.0.15
+       */
+      parseMeasurements(newValue){
+        this.measurements = typeof newValue === 'string' ? JSON.parse(newValue): newValue;
         this.riseRate = new RiseRate(this.measurements);
         this.measurements = this.riseRate.measurements;
         this.slope = new Slope(this.measurements);
         this.measurements = this.slope.measurements;
-      }
-
-      this.getGraphPoints();
-    },
-    methods: {
+        this.getGraphPoints();
+      },
       /**
        * Return graph points for each graph
        * @since 1.0.15
@@ -610,6 +591,11 @@
           this.showGraphRoR = !this.showGraphRoR;
         }
       },
+    },
+    mounted() {
+      if(this.roastLog?.measurements){
+        this.parseMeasurements(this.roastLog.measurements);
+      }
     },
   };
 </script>
