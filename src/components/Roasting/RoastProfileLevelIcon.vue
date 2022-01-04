@@ -1,5 +1,5 @@
 <template>
-  <div class="flex align-center">
+  <div class="flex align-center roast-profile-level-icon">
     <ul v-if="level" class="flex roast-level" :class="'level-' + level">
       <li
         class="level-1"
@@ -19,9 +19,17 @@
 </template>
 
 <style>
+  .roast-profile-level-icon h6 {
+    font-size: 14px;
+    line-height: 14px;
+    padding-top: 3px;
+    font-weight: 600;
+  }
+
   .roast-profile-card h6 {
     margin: 0;
     padding: 0;
+    padding-top: 2px !important;
   }
 
   /* Roast Level */
