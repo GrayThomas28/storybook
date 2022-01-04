@@ -16,7 +16,7 @@ export default {
     title: {
       description: 'A title for the level of roast',
       control: {
-        type: 'string',
+        type: 'text',
       },
     },
   },
