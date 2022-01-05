@@ -14,6 +14,7 @@
         @rootChanged="change"
         :style="containerStyle"
         v-if="data.children && data.children.length > 0"
+        disableSort
       >
         <template slot-scope="{ on, actions }">
           <highlightOnHover v-bind="{ on, actions }" />
@@ -101,11 +102,8 @@
 </style>
 
 <script>
-  import {
-    highlightOnHover,
-    sunburst,
-  } from 'vue-d3-sunburst';
-  import "vue-d3-sunburst/dist/vue-d3-sunburst.css";
+  import { highlightOnHover, sunburst } from 'bellwethercoffee-vue-d3-sunburst';
+  import "bellwethercoffee-vue-d3-sunburst/dist/vue-d3-sunburst.css";
   import { Loader } from '../Loader';
 
   /**
@@ -203,12 +201,22 @@
       /**
        *
        * Roaster Theme.
-       * @since 1.0.13
+       * @since 1.0.15
        * @var {boolean}
        */
       roasterTheme: {
         type: Boolean,
         default: false,
+      },
+      /**
+       *
+       * Sorting callback.
+       * @since 1.0.15
+       * @var {Function}
+       */
+      sort: {
+        type: Function,
+        default: (a,b) => a.priority - b.priority,
       },
     },
     data() {
@@ -281,6 +289,8 @@
           children.forEach(child => {
              nodeObj.children.push(this.parseNodes(child, currentPath));
           });
+
+          nodeObj.children = nodeObj.children.sort(this.sort);
         } else {
 
           if(path.length == 3) {
@@ -289,6 +299,7 @@
           }
           else nodeObj.size = 1;
         }
+
         return nodeObj;
       },
       /**
@@ -349,7 +360,7 @@
           dataObj.children.push(this.parseNodes(node, ['base']));
         });
 
-        dataObj.children = dataObj.children.sort((a,b) => a.end_angle - b.end_angle);
+        dataObj.children = dataObj.children.sort(this.sort);
 
         return dataObj;
       },
