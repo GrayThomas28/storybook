@@ -14,6 +14,7 @@
         @rootChanged="change"
         :style="containerStyle"
         v-if="data.children && data.children.length > 0"
+        disableSort
       >
         <template slot-scope="{ on, actions }">
           <highlightOnHover v-bind="{ on, actions }" />
@@ -101,11 +102,8 @@
 </style>
 
 <script>
-  import {
-    highlightOnHover,
-    sunburst,
-  } from 'vue-d3-sunburst';
-  import "vue-d3-sunburst/dist/vue-d3-sunburst.css";
+  import { highlightOnHover, sunburst } from 'bellwethercoffee-vue-d3-sunburst';
+  import "bellwethercoffee-vue-d3-sunburst/dist/vue-d3-sunburst.css";
   import { Loader } from '../Loader';
 
   /**
@@ -203,12 +201,22 @@
       /**
        *
        * Roaster Theme.
-       * @since 1.0.13
+       * @since 1.0.15
        * @var {boolean}
        */
       roasterTheme: {
         type: Boolean,
         default: false,
+      },
+      /**
+       *
+       * Sorting callback.
+       * @since 1.0.15
+       * @var {Function}
+       */
+      sort: {
+        type: Function,
+        default: (a,b) => a.priority - b.priority,
       },
     },
     data() {
@@ -281,6 +289,8 @@
           children.forEach(child => {
              nodeObj.children.push(this.parseNodes(child, currentPath));
           });
+
+          nodeObj.children = nodeObj.children.sort(this.sort);
         } else {
 
           if(path.length == 3) {
@@ -289,6 +299,7 @@
           }
           else nodeObj.size = 1;
         }
+
         return nodeObj;
       },
       /**
@@ -342,15 +353,15 @@
        */
       async requestParsedData() {
         const cuppingNotes = await this.requestData();
-        console.log(cuppingNotes);
+
         let dataObj = {name: 'base', children: []};
 
         cuppingNotes.forEach(node => {
           dataObj.children.push(this.parseNodes(node, ['base']));
         });
 
-        dataObj.children = dataObj.children.sort((a,b) => a.end_angle - b.end_angle);
-        console.log(dataObj.children);
+        dataObj.children = dataObj.children.sort(this.sort);
+
         return dataObj;
       },
       /**
@@ -417,7 +428,7 @@
           }
         }
 
-        if (data?.children?.length > 0) {
+        if (data && data.children && data.children.length > 0) {
           data.children.forEach((children, i) => {
             data.children[i] = this.highlightNodes(children);
           });
@@ -458,7 +469,7 @@
        * @since 1.0.15
        */
       pushNodes(node) {
-        if (node?.id !== 'base' && !this.selected.find(
+        if (node && node.id !== 'base' && !this.selected.find(
           x => x.ID === node.data.ID
         )) {
           this.selected.push(node.data);
