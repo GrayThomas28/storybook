@@ -24,8 +24,10 @@ export default {
     default: {
       control: 'text',
       description: 'Badge Text',
-      defaultValue: 'Badge Text',
     },
+  },
+  args: {
+    default: 'Badge Text',
   },
 };
 

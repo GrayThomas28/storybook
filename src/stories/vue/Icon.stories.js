@@ -23,7 +23,6 @@ export default {
     name: {
       control: 'text',
       description: 'Icon Name',
-      defaultValue: 'ri-cup-line',
     },
     size: {
       control: {
@@ -31,6 +30,9 @@ export default {
         options: ['small', 'default', 'medium', 'large', 'xl'],
       }
     },
+  },
+  args: {
+    name: 'ri-cup-line',
   },
 };
 

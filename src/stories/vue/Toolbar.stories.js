@@ -11,14 +11,12 @@ export default {
      */
     bordered: {
       description: 'Flag that indicates if toolbar should display with bottom border.',
-      defaultValue: true,
       control: {
         type: 'boolean'
       },
     },
     containerType: {
       description: 'Container type.',
-      defaultValue: 'container',
       control: {
         type: 'select',
         options: [
@@ -29,7 +27,6 @@ export default {
     },
     type: {
       description: 'Color type.',
-      defaultValue: 'light',
       control: {
         type: 'select',
         options: [
@@ -47,7 +44,6 @@ export default {
     },
     mobileHideRight: {
       description: 'Flag that indicates if right slot should remain hidden under mobile resolution.',
-      defaultValue: false,
       control: {
         type: 'boolean'
       },
@@ -57,19 +53,25 @@ export default {
      */
     default: {
       description: 'Left options. Default <slot>',
-      defaultValue: 'Left options',
       control: {
         type: 'text',
       }
     },
     right: {
       description: 'Right options. Right <slot>',
-      defaultValue: 'Right options',
       control: {
         type: 'text',
       }
     },
   },
+  args: {
+    bordered: true,
+    containerType: 'container',
+    type: 'light',
+    mobileHideRight: false,
+    default: 'Left options',
+    right: 'Right options',
+  }
 };
 
 export const Example = (args, { argTypes }) => ({
@@ -107,7 +109,7 @@ export const WithLinks = (args, { argTypes }) => ({
   components: { Toolbar, Icon },
   template: `
     <div class="web-theme">
-      <span class="color-critical">&lt;ul&gt;</span> with class <span class="color-critical">.toolbar-actions</span>.
+      <span class="color-critical">ul</span> tag with class <span class="color-critical">.toolbar-actions</span>.
       <toolbar v-bind="$props">
         <ul class="toolbar-actions">
           <li><a href="#link1" class="link-primary no-underline flex align-items-center" @click.prevent><icon name="ri-image-line"/>&nbsp;&nbsp;Action 1</a></li>
@@ -123,7 +125,7 @@ export const WithSegmentAndLinks = (args, { argTypes }) => ({
   components: { Toolbar, Icon, Segment },
   template: `
     <div class="web-theme">
-      <span class="color-critical">&lt;ul&gt;</span> with class <span class="color-critical">.toolbar-actions</span>.
+      <span class="color-critical">ul</span> tag with class <span class="color-critical">.toolbar-actions</span>.
       <toolbar v-bind="$props">
         <segment :options="['Tab 1', 'Tab 2']"/>
         <template #right>

@@ -30,29 +30,25 @@ export default {
     /**
      * Props
      * */
-    value: { 
+    value: {
       description: 'Flag that indicates if confirmation dialog should be visible or not. When true, the confirmation dialog will be shown, the cancel or confirm buttons will close the confirmation and set this value to false.',
       control: {
         type: 'boolean',
       },
-      defaultValue: true,
     },
-    scrollTo: { 
+    scrollTo: {
       description: 'Flag that indicates if we should scroll to confirm dialog.',
       control: {
         type: 'boolean',
       },
-      defaultValue: false,
     },
     cancelLabel: {
       control: 'text',
       description: 'Label for cancel button',
-      defaultValue: 'Cancel',
     },
     confirmLabel: {
       control: 'text',
       description: 'Label for confirm button',
-      defaultValue: 'Ok',
     },
     confirmType: {
       control: {
@@ -73,8 +69,14 @@ export default {
     default: {
       control: 'text',
       description: 'Confirm Question',
-      defaultValue: 'Confirm Question',
     },
+  },
+  args: {
+    value: true,
+    scrollTo: false,
+    cancelLabel: 'Cancel',
+    confirmLabel: 'Ok',
+    default: 'Confirm Question',
   },
 };
 

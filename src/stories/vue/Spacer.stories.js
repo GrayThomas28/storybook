@@ -10,11 +10,9 @@ export default {
     noMargin: {
       control: 'boolean',
       description: 'No margin flag',
-      defaultValue: false,
     },
     type: {
       description: 'Color type.',
-      defaultValue: 'none',
       control: {
         type: 'select',
         options: [
@@ -36,8 +34,12 @@ export default {
     default: {
       control: 'text',
       description: 'Spacer Text',
-      defaultValue: '-- Spacer Text --',
     },
+  },
+  args: {
+    noMargin: false,
+    type: 'none',
+    default: '-- Spacer Text --',
   },
 };
 

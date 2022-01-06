@@ -46,7 +46,6 @@ export default {
     },
     disabled: {
       description: 'Flag that indicates if the CTA is disabled or not.',
-      defaultValue: false,
       control: {
         type: 'boolean',
       },
@@ -57,8 +56,11 @@ export default {
     default: {
       control: 'text',
       description: 'Button Text',
-      defaultValue: 'Text',
     },
+  },
+  args: {
+    disabled: false,
+    default: 'Text',
   },
 };
 

@@ -27,22 +27,24 @@ export default {
     name: {
       control: 'text',
       description: 'Input name',
-      defaultValue: undefined,
     },
     options: {
       description: 'Component options (array or object)',
-      defaultValue: {'yes': 'Yes', 'no': 'No'},
       control: {
         type: 'object',
       },
     },
     value: {
       description: '[v-model] value',
-      defaultValue: undefined,
       control: {
         type: 'text'
       },
     },
+  },
+  args: {
+    name: undefined,
+    options: {'yes': 'Yes', 'no': 'No'},
+    value: undefined,
   },
 };
 

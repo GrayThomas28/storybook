@@ -9,7 +9,6 @@ export default {
      */
     value: {
       description: '[v-model] Selected collapse key value. If the **v-model** matches the **collapse** prop then it will expand.',
-      defaultValue: undefined,
       control: {
         type: 'text'
       },
@@ -19,42 +18,36 @@ export default {
      */
     collapse: {
       description: 'Unique collapse key value assign to the component.',
-      defaultValue: 'collapse1',
       control: {
         type: 'text'
       },
     },
     title: {
       description: 'Title (prop or <slot>).',
-      defaultValue: 'Collapse title',
       control: {
         type: 'text'
       },
     },
     icon: {
       description: 'Icon name to show in title (only works if the title is sent as prop, <slot> will not show icon).',
-      defaultValue: 'ri-information-line',
       control: {
         type: 'text',
       }
     },
     clickable: {
       description: 'Flag that indicates if v-model value can be changed when the collapse is clicked.',
-      defaultValue: true,
       control: {
         type: 'boolean'
       },
     },
     highlighted: {
       description: 'Flag that indicates if the collapse needs to be highlighted or not',
-      defaultValue: false,
       control: {
         type: 'boolean'
       },
     },
     highlightType: {
       description: 'Highlight color type.',
-      defaultValue: 'critical',
       control: {
         type: 'select',
         options: ['tertiary', 'critical'],
@@ -62,7 +55,6 @@ export default {
     },
     maxHeight: {
       description: 'Maximum height allowed for the body to expand.',
-      defaultValue: 1500,
       control: {
         type: 'number',
       },
@@ -72,7 +64,6 @@ export default {
      */
     default: {
       description: 'Collpase body. Default <slot>',
-      defaultValue: 'Collapse body',
       control: {
         type: 'text',
       }
@@ -101,6 +92,17 @@ export default {
         category: 'Events',
       }
     },
+  },
+  args: {
+    value: undefined,
+    collapse: 'collapse1',
+    title: 'Collapse title',
+    icon: 'ri-information-line',
+    clickable: true,
+    highlighted: false,
+    highlightType: 'critical',
+    maxHeight: 1500,
+    default: 'Collapse body',
   },
 };
 
