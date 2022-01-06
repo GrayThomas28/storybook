@@ -428,7 +428,7 @@
           }
         }
 
-        if (data?.children?.length > 0) {
+        if (data && data.children && data.children.length > 0) {
           data.children.forEach((children, i) => {
             data.children[i] = this.highlightNodes(children);
           });
@@ -469,7 +469,7 @@
        * @since 1.0.15
        */
       pushNodes(node) {
-        if (node?.id !== 'base' && !this.selected.find(
+        if (node && node.id !== 'base' && !this.selected.find(
           x => x.ID === node.data.ID
         )) {
           this.selected.push(node.data);
