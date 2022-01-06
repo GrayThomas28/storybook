@@ -12,8 +12,10 @@ export default {
     default: {
       control: 'text',
       description: 'Item content.',
-      defaultValue: 'Item content (<b>HTML</b>)',
     },
+  },
+  args: {
+    default: 'Item content (<b>HTML</b>)',
   },
 };
 
@@ -40,7 +42,11 @@ export const WrappedInAList = (args, { argTypes }) => ({
   components: { ListItem },
   template: `
     <div class="web-theme">
-      <span class="color-critical">&lt;item-list&gt;</span> wrapped in a <span class="color-critical">&lt;div&gt;</span> container with class <span class="color-critical">.list</span>.
+      <span class="color-critical">list-item</span> tag
+      wrapped in a
+      <span class="color-critical">div</span> tag
+      container with class
+      <span class="color-critical">.list</span>.
       <div class="list">
         <list-item>Item 1</list-item>
         <list-item>Item 2</list-item>

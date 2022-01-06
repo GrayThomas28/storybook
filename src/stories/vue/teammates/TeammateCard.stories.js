@@ -9,22 +9,12 @@ export default {
      */
     teammate: {
       description: 'Teammate data object.',
-      defaultValue: {
-        id: 123,
-        firstname: 'Joe',
-        lastname: 'Doe',
-        fullname: 'Joe Doe',
-        email: 'joe@test.doe',
-        pin: '1234',
-        roles: [{display_name: 'Teammate'},{name: 'owner'}],
-      },
       control: {
         type: 'object',
       },
     },
     type: {
       description: 'Background color type.',
-      defaultValue: 'default',
       control: {
         type: 'select',
         options: [
@@ -42,7 +32,6 @@ export default {
     },
     textType: {
       description: 'Text color type.',
-      defaultValue: 'default',
       control: {
         type: 'select',
         options: [
@@ -59,7 +48,6 @@ export default {
     },
     initialsType: {
       description: 'Name initials background color type.',
-      defaultValue: 'tertiary',
       control: {
         type: 'select',
         options: [
@@ -71,21 +59,18 @@ export default {
     },
     showId: {
       description: 'Flag that indicates if id should be visible.',
-      defaultValue: false,
       control: {
         type: 'boolean',
       },
     },
     showEmail: {
       description: 'Flag that indicates if email should be visible.',
-      defaultValue: false,
       control: {
         type: 'boolean',
       },
     },
     showRoles: {
       description: 'Flag that indicates if roles should be visible.',
-      defaultValue: true,
       control: {
         type: 'boolean',
       },
@@ -107,6 +92,23 @@ export default {
         category: 'Events',
       }
     },
+  },
+  args: {
+    teammate: {
+      id: 123,
+      firstname: 'Joe',
+      lastname: 'Doe',
+      fullname: 'Joe Doe',
+      email: 'joe@test.doe',
+      pin: '1234',
+      roles: [{display_name: 'Teammate'},{name: 'owner'}],
+    },
+    type: 'default',
+    textType: 'default',
+    initialsType: 'tertiary',
+    showId: false,
+    showEmail: false,
+    showRoles: true,
   },
 };
 

@@ -9,7 +9,6 @@ export default {
      */
     value: {
       description: '[v-model] Selected roast profile IDs.',
-      defaultValue: [],
       control: {
         type: 'array'
       },
@@ -19,43 +18,12 @@ export default {
      */
     roastProfiles: {
       description: 'Roast profiles array.',
-      defaultValue: [
-        {
-          _id: 123,
-          name: 'Medium',
-          roastLevel: 2,
-          beanData: {
-            name: 'Cafe 1980',
-            cover: {
-              mime: 'image/jpg',
-              type: 'image',
-              subtype: 'jpg',
-              url: 'https://cdn.shopify.com/s/files/1/0049/7644/3503/articles/farm-to-cup1_1200x.progressive.jpg',
-            }
-          },
-        },
-        {
-          _id: 456,
-          name: 'Expreso',
-          roastLevel: 6,
-          beanData: {
-            name: 'Cafe 2020',
-            cover: {
-              mime: 'image/jpg',
-              type: 'image',
-              subtype: 'jpg',
-              url: 'https://static.reuters.com/resources/r/?m=02&d=20190703&t=2&i=1404056642&r=LYNXNPEF6210U&w=800',
-            }
-          },
-        }
-      ],
       control: {
         type: 'array',
       },
     },
     type: {
       description: 'Background color type.',
-      defaultValue: 'secondary',
       control: {
         type: 'select',
         options: [
@@ -72,7 +40,6 @@ export default {
     },
     ctaType: {
       description: 'CTA button color type.',
-      defaultValue: 'primary',
       control: {
         type: 'select',
         options: [
@@ -87,35 +54,30 @@ export default {
     },
     showStartRoast: {
       description: 'Flag that indicates if the cards should display the "Start roast" cta.',
-      defaultValue: false,
       control: {
         type: 'boolean',
       },
     },
     enableSelection: {
       description: 'Flag that indicates if roast profiles can be selected and binded to v-model.',
-      defaultValue: true,
       control: {
         type: 'boolean',
       },
     },
     showSelectionAsHidden: {
       description: 'Flag that indicates if the selected roast profiles should display as hidden.',
-      defaultValue: true,
       control: {
         type: 'boolean',
       },
     },
     attachmentHeight: {
       description: 'Bean cover image attachment height.',
-      defaultValue: '120px',
       control: {
         type: 'text',
       },
     },
     attachmentSize: {
       description: 'Bean cover attachment resolution size.',
-      defaultValue: '',
       control: {
         type: 'text',
       },
@@ -126,7 +88,6 @@ export default {
     default: {
       control: 'text',
       description: 'Start to roast button label',
-      defaultValue: 'Start Roast',
     },
     /**
      * Events
@@ -152,6 +113,47 @@ export default {
         category: 'Events',
       }
     },
+  },
+  args: {
+    value: [],
+    roastProfiles: [
+      {
+        _id: 123,
+        name: 'Medium',
+        roastLevel: 2,
+        beanData: {
+          name: 'Cafe 1980',
+          cover: {
+            mime: 'image/jpg',
+            type: 'image',
+            subtype: 'jpg',
+            url: 'https://cdn.shopify.com/s/files/1/0049/7644/3503/articles/farm-to-cup1_1200x.progressive.jpg',
+          }
+        },
+      },
+      {
+        _id: 456,
+        name: 'Expreso',
+        roastLevel: 6,
+        beanData: {
+          name: 'Cafe 2020',
+          cover: {
+            mime: 'image/jpg',
+            type: 'image',
+            subtype: 'jpg',
+            url: 'https://static.reuters.com/resources/r/?m=02&d=20190703&t=2&i=1404056642&r=LYNXNPEF6210U&w=800',
+          }
+        },
+      }
+    ],
+    type: 'secondary',
+    ctaType: 'primary',
+    showStartRoast: false,
+    enableSelection: true,
+    showSelectionAsHidden: true,
+    attachmentHeight: '120px',
+    attachmentSize: '',
+    default: 'Start Roast',
   },
 };
 

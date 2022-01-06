@@ -9,14 +9,6 @@ export default {
      */
     value: {
       description: '[v-model] message queue to notify (array of messages). Refresh page to see messages again.',
-      defaultValue: [
-        {textType: 'secondary', message: 'A simple notification message string'},
-        {type: 'critical', message: 'Critical object message'},
-        {type: 'tertiary', message: 'Warning message'},
-        {type: 'success', message: 'Success message'},
-        {textType: 'secondary', message: 'A message with <b>HTML</b> <u>content</u>.'},
-        {type: 'secondary', message: 'Secondary notification with <b>primary</b> text', textType: 'primary'},
-      ],
       control: {
         type: 'array'
       },
@@ -26,14 +18,12 @@ export default {
      */
     time: {
       description: 'Notification display time (in milliseconds)',
-      defaultValue: 3000,
       control: {
         type: 'number'
       },
     },
     type: {
       description: 'Default notification message background color type.',
-      defaultValue: 'primary',
       control: {
         type: 'select',
         options: [
@@ -48,7 +38,6 @@ export default {
     },
     textType: {
       description: 'Default notification message text color type.',
-      defaultValue: 'secondary',
       control: {
         type: 'select',
         options: [
@@ -99,6 +88,19 @@ export default {
         category: 'Events',
       }
     },
+  },
+  args: {
+    value: [
+      {textType: 'secondary', message: 'A simple notification message string'},
+      {type: 'critical', message: 'Critical object message'},
+      {type: 'tertiary', message: 'Warning message'},
+      {type: 'success', message: 'Success message'},
+      {textType: 'secondary', message: 'A message with <b>HTML</b> <u>content</u>.'},
+      {type: 'secondary', message: 'Secondary notification with <b>primary</b> text', textType: 'primary'},
+    ],
+    time: 3000,
+    type: 'primary',
+    textType: 'secondary',
   },
 };
 
