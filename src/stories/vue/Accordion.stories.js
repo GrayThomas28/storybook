@@ -10,16 +10,18 @@ export default {
     default: {
       control: 'text',
       description: 'Accordion Content',
-      defaultValue: `
-        <p>Accordion Content</p>
-      `,
     },
     title: {
       control: 'text',
       description: 'Accordion Title',
-      defaultValue: 'Title',
     },
   },
+  args: {
+    default: `
+      <p>Accordion Content</p>
+    `,
+    title: 'Title',
+  }
 };
 
 export const Example = (args, { argTypes }) => ({

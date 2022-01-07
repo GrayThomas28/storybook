@@ -30,7 +30,6 @@ export default {
     val: {
       control: 'text',
       description: 'Input Value',
-      defaultValue: 'yes',
     },
     value: {
       control: 'text',
@@ -42,9 +41,13 @@ export default {
     default: {
       control: 'text',
       description: 'Input Label',
-      defaultValue: 'Label',
     },
   },
+  args: {
+    name: 'name',
+    val: 'yes',
+    default: 'Label',
+  }
 };
 
 export const Example = (args, { argTypes }) => ({

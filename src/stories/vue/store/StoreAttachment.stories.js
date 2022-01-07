@@ -9,32 +9,18 @@ export default {
      */
     attachment: {
       description: 'Attachment data model object.',
-      defaultValue: {
-        ID: 404,
-        mime: 'image/jpg',
-        type: 'image',
-        subtype: 'jpg',
-        url: 'https://images.unsplash.com/photo-1589802829985-817e51171b92?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxleHBsb3JlLWZlZWR8Mnx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&q=60',
-        sizes: {
-          'medium': 'https://images.unsplash.com/photo-1589802829985-817e51171b92?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxleHBsb3JlLWZlZWR8Mnx8fGVufDB8fHx8&auto=format&fit=crop&w=500&q=60',
-          'thumbnail': 'https://images.unsplash.com/photo-1589802829985-817e51171b92?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxleHBsb3JlLWZlZWR8Mnx8fGVufDB8fHx8&auto=format&fit=crop&w=300&q=60',
-          'small': 'https://images.unsplash.com/photo-1589802829985-817e51171b92?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxleHBsb3JlLWZlZWR8Mnx8fGVufDB8fHx8&auto=format&fit=crop&w=100&q=60',
-        },
-      },
       control: {
         type: 'object',
       },
     },
     height: {
       description: 'Attachment height.',
-      defaultValue: '500px',
       control: {
         type: 'text',
       },
     },
     size: {
       description: 'Attachment size resolution variation.',
-      defaultValue: '',
       control: {
         type: 'select',
         options: [
@@ -47,7 +33,6 @@ export default {
     },
     fallbackUrl: {
       description: 'Fallback url if the attachment is invalid.',
-      defaultValue: undefined,
       control: {
         type: 'text',
       },
@@ -58,8 +43,25 @@ export default {
     default: {
       control: 'text',
       description: 'HTL content to display over the attachment (if the attachment is an image)',
-      defaultValue: '',
     },
+  },
+  args: {
+    attachment: {
+      ID: 404,
+      mime: 'image/jpg',
+      type: 'image',
+      subtype: 'jpg',
+      url: 'https://images.unsplash.com/photo-1589802829985-817e51171b92?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxleHBsb3JlLWZlZWR8Mnx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&q=60',
+      sizes: {
+        'medium': 'https://images.unsplash.com/photo-1589802829985-817e51171b92?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxleHBsb3JlLWZlZWR8Mnx8fGVufDB8fHx8&auto=format&fit=crop&w=500&q=60',
+        'thumbnail': 'https://images.unsplash.com/photo-1589802829985-817e51171b92?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxleHBsb3JlLWZlZWR8Mnx8fGVufDB8fHx8&auto=format&fit=crop&w=300&q=60',
+        'small': 'https://images.unsplash.com/photo-1589802829985-817e51171b92?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxleHBsb3JlLWZlZWR8Mnx8fGVufDB8fHx8&auto=format&fit=crop&w=100&q=60',
+      },
+    },
+    height: '500px',
+    size: '',
+    fallbackUrl: undefined,
+    default: '',
   },
 };
 

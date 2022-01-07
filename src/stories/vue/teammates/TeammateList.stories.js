@@ -9,51 +9,12 @@ export default {
      */
     teammates: {
       description: 'Array of teammate data object.',
-      defaultValue: [
-        {
-          id: 123,
-          firstname: 'Joe',
-          lastname: 'Doe',
-          fullname: 'Joe Doe',
-          email: 'joe@test.doe',
-          pin: '1234',
-          roles: [{display_name: 'Teammate'},{name: 'Operator'}],
-        },
-        {
-          id: 456,
-          firstname: 'Natalie',
-          lastname: 'Tron',
-          fullname: 'Natalie Tron',
-          email: 'natalie@test.tron',
-          pin: '1234',
-          roles: [{display_name: 'Teammate'},{name: 'Operator'}],
-        },
-        {
-          id: 901,
-          firstname: 'Otto',
-          lastname: 'Octavio',
-          fullname: 'Otto Octavio',
-          email: 'otto@test.octavio',
-          pin: '1234',
-          roles: [{display_name: 'Teammate'},{name: 'Operator'}],
-        },
-        {
-          id: 789,
-          firstname: 'Xavier',
-          lastname: 'Rains',
-          fullname: 'Xavier Rains',
-          email: 'xavier@test.rains',
-          pin: '1234',
-          roles: [{display_name: 'Teammate'},{name: 'Operator'}],
-        },
-      ],
       control: {
         type: 'array',
       },
     },
     type: {
       description: 'Background color type.',
-      defaultValue: 'default',
       control: {
         type: 'select',
         options: [
@@ -71,7 +32,6 @@ export default {
     },
     textType: {
       description: 'Text color type.',
-      defaultValue: 'default',
       control: {
         type: 'select',
         options: [
@@ -89,18 +49,12 @@ export default {
     },
     initialsTypes: {
       description: 'List of color types to apply to initials.',
-      defaultValue: [
-        'alternative',
-        'critical',
-        'tertiary',
-      ],
       control: {
         type: 'array',
       },
     },
     countType: {
       description: 'Teammates count background color type.',
-      defaultValue: 'light',
       control: {
         type: 'select',
         options: [
@@ -118,21 +72,18 @@ export default {
     },
     showId: {
       description: 'Flag that indicates if id should be visible.',
-      defaultValue: false,
       control: {
         type: 'boolean',
       },
     },
     showEmail: {
       description: 'Flag that indicates if email should be visible.',
-      defaultValue: false,
       control: {
         type: 'boolean',
       },
     },
     showRoles: {
       description: 'Flag that indicates if roles should be visible.',
-      defaultValue: true,
       control: {
         type: 'boolean',
       },
@@ -143,7 +94,6 @@ export default {
     default: {
       control: 'text',
       description: 'Teammates text',
-      defaultValue: 'Teammates',
     },
     /**
      * Events
@@ -162,6 +112,58 @@ export default {
         category: 'Events',
       }
     },
+  },
+  args: {
+    teammates: [
+      {
+        id: 123,
+        firstname: 'Joe',
+        lastname: 'Doe',
+        fullname: 'Joe Doe',
+        email: 'joe@test.doe',
+        pin: '1234',
+        roles: [{display_name: 'Teammate'},{name: 'Operator'}],
+      },
+      {
+        id: 456,
+        firstname: 'Natalie',
+        lastname: 'Tron',
+        fullname: 'Natalie Tron',
+        email: 'natalie@test.tron',
+        pin: '1234',
+        roles: [{display_name: 'Teammate'},{name: 'Operator'}],
+      },
+      {
+        id: 901,
+        firstname: 'Otto',
+        lastname: 'Octavio',
+        fullname: 'Otto Octavio',
+        email: 'otto@test.octavio',
+        pin: '1234',
+        roles: [{display_name: 'Teammate'},{name: 'Operator'}],
+      },
+      {
+        id: 789,
+        firstname: 'Xavier',
+        lastname: 'Rains',
+        fullname: 'Xavier Rains',
+        email: 'xavier@test.rains',
+        pin: '1234',
+        roles: [{display_name: 'Teammate'},{name: 'Operator'}],
+      },
+    ],
+    textType: 'default',
+    type: 'default',
+    initialsTypes: [
+      'alternative',
+      'critical',
+      'tertiary',
+    ],
+    showRoles: true,
+    default: 'Teammates',
+    countType: 'light',
+    showId: false,
+    showEmail: false,
   },
 };
 
