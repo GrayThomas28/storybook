@@ -34,7 +34,7 @@
   .container {
     margin: 0 auto;
     position: relative;
-    width: 100%;
+    width: 95%;
   	padding-bottom: 100%;
   	height: 0;
   }
@@ -297,7 +297,7 @@
             nodeObj.children = [{...nodeObj, children: null, size :1, color: this.nodeBackColor}];
             nodeObj.name = '';
           }
-          else nodeObj.size = 1;
+          else nodeObj.size = 1.2;
         }
 
         return nodeObj;
