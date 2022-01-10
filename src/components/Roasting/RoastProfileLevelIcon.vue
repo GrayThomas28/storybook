@@ -90,7 +90,7 @@
    * Roast profile Icon display component.
    *
    * @author Bellwether Coffee <https://www.bellwethercoffee.com/>
-   * @version 1.0.15
+   * @version 1.0.16
    */
   export default {
     name: 'roast-profile-level-icon',
@@ -126,7 +126,7 @@
        * @return {number}
        */
       level() {
-        return this.roastProfile?.roastLevel || -1;
+        return this.roastProfile.roastLevel ? this.roastProfile.roastLevel : -1;
       },
     }
   };

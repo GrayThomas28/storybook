@@ -24,7 +24,6 @@ export default {
     val: {
       control: 'text',
       description: 'Input Value',
-      defaultValue: 'yes',
     },
     value: {
       control: 'text',
@@ -36,8 +35,11 @@ export default {
     default: {
       control: 'text',
       description: 'Input Label',
-      defaultValue: 'Label',
     },
+  },
+  args: {
+    val: 'yes',
+    default: 'Label',
   },
 };
 
@@ -45,7 +47,7 @@ export const Example = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { RadioOption },
   template: `
-    <radio-option @change="change" v-bind="$props">
+    <radio-option @change="change" v-bind="$props" name="RadioOption">
       ${ args.default }
     </radio-option>
   `,

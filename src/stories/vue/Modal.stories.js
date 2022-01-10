@@ -17,7 +17,7 @@ export default {
     /**
      * Props
      * */
-    isOpened: { 
+    isOpened: {
       control: {
         type: 'boolean',
       },
@@ -28,21 +28,23 @@ export default {
     default: {
       control: 'text',
       description: 'Modal Content',
-      defaultValue: `
-        <p>Text</p>
-        <button class="btn-secondary">Button</button>
-      `,
     },
     title: {
       control: 'text',
       description: 'Modal Title Content',
-      defaultValue: 'Modal Title',
     },
     subtitle: {
       control: 'text',
       description: 'Modal Subtitle Content',
-      defaultValue: 'Modal Subtitle',
     },
+  },
+  args: {
+    default: `
+      <p>Text</p>
+      <button class="btn-secondary">Button</button>
+    `,
+    title: 'Modal Title',
+    subtitle: 'Modal Subtitle',
   },
 };
 
@@ -52,7 +54,7 @@ export const Example = (args, { argTypes }) => ({
   template: `
     <modal
       v-bind="$props"
-      isOpened={true}
+      :isOpened="true"
       @close="close"
       style="position: relative;"
     >
@@ -70,4 +72,3 @@ export const Import = () => ({
     </code>
   `,
 });
-

@@ -40,18 +40,20 @@ export default {
      */
     options: {
       description: 'Tab options (array or object)',
-      defaultValue: ['Segment 1', 'Segment 2', 'Segment 3'],
       control: {
         type: 'array',
       },
     },
     value: {
       description: '[v-model] Selected segment tab {index or object key}.',
-      defaultValue: undefined,
       control: {
         type: 'text'
       },
     },
+  },
+  args: {
+    options: ['Segment 1', 'Segment 2', 'Segment 3'],
+    value: undefined,
   },
 };
 

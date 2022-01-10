@@ -10,7 +10,6 @@ export default {
     tooltip: {
       control: 'text',
       description: 'Tooltip text',
-      defaultValue: 'Tooltip text',
     },
     position: {
       control: {
@@ -31,8 +30,11 @@ export default {
     default: {
       control: 'text',
       description: 'Text',
-      defaultValue: 'Hover over me',
     },
+  },
+  args: {
+    tooltip: 'Tooltip text',
+    default: 'Hover over me',
   },
 };
 

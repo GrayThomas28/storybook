@@ -38,28 +38,24 @@ export default {
     /**
      * Props
      * */
-    adminStyles: { 
+    adminStyles: {
       description: 'Flag that indicates if admin styles should be applied or not.',
       control: {
         type: 'boolean',
-        defaultValue: false,
       },
     },
     name: {
       control: 'text',
       description: 'Input name',
-      defaultValue: 'tag-cloud-name',
     },
     options: {
       description: 'Tag options (array or object)',
-      defaultValue: ['Tag Cloud 1', 'Tag Cloud 2', 'Tag Cloud 3'],
       control: {
         type: 'array',
       },
     },
     value: {
       description: '[v-model] value',
-      defaultValue: undefined,
       control: {
         type: 'text'
       },
@@ -70,8 +66,14 @@ export default {
     default: {
       control: 'text',
       description: 'Slot text after label',
-      defaultValue: '',
     },
+  },
+  args: {
+    adminStyles: false,
+    name: 'tag-cloud-name',
+    options: ['Tag Cloud 1', 'Tag Cloud 2', 'Tag Cloud 3'],
+    value: undefined,
+    default: '',
   },
 };
 

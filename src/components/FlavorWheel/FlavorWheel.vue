@@ -14,6 +14,7 @@
         @rootChanged="change"
         :style="containerStyle"
         v-if="data.children && data.children.length > 0"
+        disableSort
       >
         <template slot-scope="{ on, actions }">
           <highlightOnHover v-bind="{ on, actions }" />
@@ -33,7 +34,7 @@
   .container {
     margin: 0 auto;
     position: relative;
-    width: 100%;
+    width: 95%;
   	padding-bottom: 100%;
   	height: 0;
   }
@@ -50,40 +51,59 @@
   }
   .flavor-wheel text {
     fill: #fff;
+    text-transform: uppercase;
   }
-  .flavor-wheel svg .slice-1 text.node-info,
-  .flavor-wheel svg .slice-2 text.node-info {
-    font-size: 14px;
-  }
-  .flavor-wheel svg .slice-3 text.node-info {
+  .flavor-wheel svg .slice-1 text.node-info {
     font-size: 12px;
   }
-  @media (max-width: 800px) {
-    .flavor-wheel svg .slice-1 text.node-info,
-    .flavor-wheel svg .slice-2 text.node-info {
-      font-size: 12px;
+  .flavor-wheel svg .slice-2 text.node-info,
+  .flavor-wheel svg .slice-3 text.node-info {
+    font-size: 10px;
+  }
+  .flavor-wheel svg .slice-4 text.node-info {
+    font-size: 12px;
+    fill: black;
+    font-weight: 600;
+  }
+  /* ROASTER THEME */
+  .roaster-theme .flavor-wheel svg .slice-4 text.node-info {
+    fill: white;
+  }
+  .roaster-theme .flavor-wheel path {
+    stroke: #000;
+  }
+  /* RESPONSIVE MEDIA */
+  @media (max-width: 850px) {
+    .container {
+      width: 90%;
     }
-    .flavor-wheel svg .slice-3 text.node-info {
+    .flavor-wheel svg .slice-1 text.node-info,
+    .flavor-wheel svg .slice-4 text.node-info {
       font-size: 10px;
+    }
+    .flavor-wheel svg .slice-2 text.node-info,
+    .flavor-wheel svg .slice-3 text.node-info {
+      font-size: 8px;
     }
   }
   @media (max-width: 650px) {
-    .flavor-wheel svg .slice-1 text.node-info,
-    .flavor-wheel svg .slice-2 text.node-info {
-      font-size: 10px;
+    .container {
+      width: 80%;
     }
+    .flavor-wheel svg .slice-1 text.node-info,
+    .flavor-wheel svg .slice-4 text.node-info {
+      font-size: 9px;
+    }
+    .flavor-wheel svg .slice-2 text.node-info,
     .flavor-wheel svg .slice-3 text.node-info {
-      font-size: 8px;
+      font-size: 7px;
     }
   }
 </style>
 
 <script>
-  import {
-    highlightOnHover,
-    sunburst,
-  } from 'vue-d3-sunburst';
-  import "vue-d3-sunburst/dist/vue-d3-sunburst.css";
+  import { highlightOnHover, sunburst } from 'bellwethercoffee-vue-d3-sunburst';
+  import "bellwethercoffee-vue-d3-sunburst/dist/vue-d3-sunburst.css";
   import { Loader } from '../Loader';
 
   /**
@@ -178,10 +198,31 @@
         type: String,
         default: 'id',
       },
+      /**
+       *
+       * Roaster Theme.
+       * @since 1.0.15
+       * @var {boolean}
+       */
+      roasterTheme: {
+        type: Boolean,
+        default: false,
+      },
+      /**
+       *
+       * Sorting callback.
+       * @since 1.0.15
+       * @var {Function}
+       */
+      sort: {
+        type: Function,
+        default: (a,b) => a.priority - b.priority,
+      },
     },
     data() {
       return {
         data: {name: 'base', children: []},
+        nodeBackColor: this.roasterTheme ? '#00000000' : '#ffffff00',
         isLoading: true,
         times: {},
         nodes: [],
@@ -248,7 +289,17 @@
           children.forEach(child => {
              nodeObj.children.push(this.parseNodes(child, currentPath));
           });
-        } else nodeObj.size = 1;
+
+          nodeObj.children = nodeObj.children.sort(this.sort);
+        } else {
+
+          if(path.length == 3) {
+            nodeObj.children = [{...nodeObj, children: null, size :1, color: this.nodeBackColor}];
+            nodeObj.name = '';
+          }
+          else nodeObj.size = 1.2;
+        }
+
         return nodeObj;
       },
       /**
@@ -308,6 +359,9 @@
         cuppingNotes.forEach(node => {
           dataObj.children.push(this.parseNodes(node, ['base']));
         });
+
+        dataObj.children = dataObj.children.sort(this.sort);
+
         return dataObj;
       },
       /**
@@ -335,7 +389,7 @@
             this.pushSelected((x, selected) => x.nodeId === selected);
             break;
           case 'name':
-            this.pushSelected((x, selected) => x.name === selected);
+            this.pushSelected((x, selected) => x.admin_name === selected);
             break;
           case 'slug':
             this.pushSelected((x, selected) => x.slug === selected);
@@ -374,7 +428,7 @@
           }
         }
 
-        if (data?.children?.length > 0) {
+        if (data && data.children && data.children.length > 0) {
           data.children.forEach((children, i) => {
             data.children[i] = this.highlightNodes(children);
           });
@@ -392,7 +446,7 @@
           case 'id':
             return this.selected.map(node => node.nodeId);
           case 'name':
-            return this.selected.map(node => node.name);
+            return this.selected.map(node => node.admin_name);
           case 'slug':
             return this.selected.map(node => node.slug);
           case 'object':
@@ -415,7 +469,7 @@
        * @since 1.0.15
        */
       pushNodes(node) {
-        if (node?.id !== 'base' && !this.selected.find(
+        if (node && node.id !== 'base' && !this.selected.find(
           x => x.ID === node.data.ID
         )) {
           this.selected.push(node.data);
