@@ -7,7 +7,7 @@
         :data="data"
         :showLabels="true"
         :centralCircleRelativeSize="10"
-        :highlightOpacity="0.5"
+        :highlightOpacity="0.99"
         :getCategoryForColor="getColorValue"
         :colorScale="colorScale"
         @clickNode="clickNode"
@@ -16,9 +16,9 @@
         v-if="data.children && data.children.length > 0"
         disableSort
       >
-        <template slot-scope="{ on, actions }">
-          <highlightOnHover v-bind="{ on, actions }" />
-        </template>
+      <template slot-scope="{ on, actions }">
+
+      </template>
       </sunburst>
       <loader v-show="isLoading"/>
     </div>
@@ -224,7 +224,6 @@
         data: {name: 'base', children: []},
         nodeBackColor: this.roasterTheme ? '#00000000' : '#ffffff00',
         isLoading: true,
-        times: {},
         nodes: [],
         selected: [],
         selectedItems: this.value,
@@ -373,8 +372,6 @@
           let item = this.nodes.find(x => callback(x, selected));
           if (item) {
             this.selected.push(item);
-            if (this.times[item.ID]) this.times[item.ID] += 1;
-              else this.times[item.ID] = 1;
           }
         });
       },
@@ -456,13 +453,15 @@
         }
       },
       /**
-       * recursively removes nodes and its parents.
-       * @since 1.0.15
+       * recursively removes nodes and its childrens.
+       * @since 1.0.19
        */
       removeNodes(node) {
-        this.times[node.data.ID] = this.times[node.data.ID] - 1 < 0 ? 0 : this.times[node.data.ID] - 1;
-        if (this.times[node.data.ID] === 0 || !this.times[node.data.ID]) this.selected = this.selected.filter(x => x.ID !== node.data.ID);
-        if (node.parent) this.removeNodes(node.parent);
+        this.selected = this.selected.filter(x => x.ID !== node.data.ID);
+
+        if (node && node.children && node.children.length > 0) {
+          node.children.forEach(children => this.removeNodes(children));
+        }
       },
       /**
        * recursively adds nodes and its parents.
@@ -474,9 +473,6 @@
         )) {
           this.selected.push(node.data);
         }
-
-        if (this.times[node.data.ID]) this.times[node.data.ID] += 1;
-          else this.times[node.data.ID] = 1;
 
         if (node.parent) this.pushNodes(node.parent);
       },
@@ -500,7 +496,7 @@
        */
       change() {
         this.$emit('change');
-      }
+      },
     },
     created() {
       this.$emit('loaded');
