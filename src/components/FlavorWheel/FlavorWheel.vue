@@ -1,6 +1,10 @@
 <template>
   <div class="wrapper" :style="containerStyle">
-    <div id="container" class="container" :style="containerStyle">
+    <div
+      id="container"
+      :class="`container ${disabled ? 'disabled' : ''}`"
+      :style="containerStyle"
+      >
       <sunburst
         id="flavor-wheel"
         class="flavor-wheel"
@@ -37,7 +41,11 @@
   	padding-bottom: 100%;
   	height: 0;
   }
+  .disabled .flavor-wheel {
+    cursor: auto;
+  }
   .flavor-wheel {
+    cursor: pointer;
     position: absolute;
   	top: 0;
   	left: 0;
@@ -420,8 +428,10 @@
 
         if (data.color) {
           data.color = data.color.slice(0,7);
-          if (!this.selected.map(x => x.ID).includes(data.ID) && !this.hoverNodes.map(x => x.ID).includes(data.ID)) {
-            data.color = data.color + opacity;
+          if (!this.selected.map(x => x.ID).includes(data.ID)) {
+            if(this.hoverNodes.map(x => x.ID).includes(data.ID)) {
+              data.color = data.color + 90;
+            } else data.color = data.color + opacity;
           }
         }
 
@@ -513,7 +523,7 @@
        */
       mouseOverNode(node){
         this.hoverNodes = [];
-        if(node && node.node && node.node.data && node.node.data.ID && this.currentNode.ID !== node.node.data.ID) {
+        if(!this.disabled && node && node.node && node.node.data && node.node.data.ID && this.currentNode.ID !== node.node.data.ID) {
           this.pushHoverNode(node.node)
           this.currentNode = node.node.data;
           this.setUpWheel();
@@ -524,7 +534,7 @@
        * @since 1.0.18
        */
       mouseLeave(node){
-        if(this.hoverNodes.length > 0) {
+        if(this.hoverNodes.length > 0 && !this.disabled) {
           this.hoverNodes = [];
           this.setUpWheel();
         }
