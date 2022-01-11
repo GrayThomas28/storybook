@@ -7,18 +7,17 @@
         :data="data"
         :showLabels="true"
         :centralCircleRelativeSize="10"
-        :highlightOpacity="0.5"
         :getCategoryForColor="getColorValue"
         :colorScale="colorScale"
         @clickNode="clickNode"
+        @mouseOverNode="mouseOverNode"
+        @mouseLeave="mouseLeave"
         @rootChanged="change"
         :style="containerStyle"
         v-if="data.children && data.children.length > 0"
         disableSort
       >
-        <template slot-scope="{ on, actions }">
-          <highlightOnHover v-bind="{ on, actions }" />
-        </template>
+
       </sunburst>
       <loader v-show="isLoading"/>
     </div>
@@ -102,7 +101,7 @@
 </style>
 
 <script>
-  import { highlightOnHover, sunburst } from 'bellwethercoffee-vue-d3-sunburst';
+  import { sunburst } from 'bellwethercoffee-vue-d3-sunburst';
   import "bellwethercoffee-vue-d3-sunburst/dist/vue-d3-sunburst.css";
   import { Loader } from '../Loader';
 
@@ -114,7 +113,6 @@
   export default {
     name: 'flavor-wheel',
     components: {
-      highlightOnHover,
       sunburst,
       loader: Loader,
     },
@@ -164,7 +162,7 @@
        */
       opacity: {
         type: Number,
-        default: 0.5,
+        default: 0.45,
       },
       /**
        *
@@ -224,10 +222,11 @@
         data: {name: 'base', children: []},
         nodeBackColor: this.roasterTheme ? '#00000000' : '#ffffff00',
         isLoading: true,
-        times: {},
         nodes: [],
+        hoverNodes: [],
         selected: [],
         selectedItems: this.value,
+        currentNode: {},
       };
     },
     computed: {
@@ -373,8 +372,6 @@
           let item = this.nodes.find(x => callback(x, selected));
           if (item) {
             this.selected.push(item);
-            if (this.times[item.ID]) this.times[item.ID] += 1;
-              else this.times[item.ID] = 1;
           }
         });
       },
@@ -423,7 +420,7 @@
 
         if (data.color) {
           data.color = data.color.slice(0,7);
-          if (!this.selected.map(x => x.ID).includes(data.ID)) {
+          if (!this.selected.map(x => x.ID).includes(data.ID) && !this.hoverNodes.map(x => x.ID).includes(data.ID)) {
             data.color = data.color + opacity;
           }
         }
@@ -456,13 +453,15 @@
         }
       },
       /**
-       * recursively removes nodes and its parents.
-       * @since 1.0.15
+       * recursively removes nodes and its childrens.
+       * @since 1.0.18
        */
       removeNodes(node) {
-        this.times[node.data.ID] = this.times[node.data.ID] - 1 < 0 ? 0 : this.times[node.data.ID] - 1;
-        if (this.times[node.data.ID] === 0 || !this.times[node.data.ID]) this.selected = this.selected.filter(x => x.ID !== node.data.ID);
-        if (node.parent) this.removeNodes(node.parent);
+        this.selected = this.selected.filter(x => x.ID !== node.data.ID);
+
+        if (node && node.children && node.children.length > 0) {
+          node.children.forEach(children => this.removeNodes(children));
+        }
       },
       /**
        * recursively adds nodes and its parents.
@@ -474,9 +473,6 @@
         )) {
           this.selected.push(node.data);
         }
-
-        if (this.times[node.data.ID]) this.times[node.data.ID] += 1;
-          else this.times[node.data.ID] = 1;
 
         if (node.parent) this.pushNodes(node.parent);
       },
@@ -500,7 +496,39 @@
        */
       change() {
         this.$emit('change');
-      }
+      },
+      /**
+       * add a node to the hoverNodes array.
+       * @since 1.0.18
+       */
+      pushHoverNode(node) {
+        if(node) {
+          this.hoverNodes.push(node.data);
+          if(node.parent) this.pushHoverNode(node.parent);
+        }
+      },
+      /**
+       * hover current hover node and parents.
+       * @since 1.0.18
+       */
+      mouseOverNode(node){
+        this.hoverNodes = [];
+        if(node && node.node && node.node.data && node.node.data.ID && this.currentNode.ID !== node.node.data.ID) {
+          this.pushHoverNode(node.node)
+          this.currentNode = node.node.data;
+          this.setUpWheel();
+        }
+      },
+      /**
+       * clean hover nodes.
+       * @since 1.0.18
+       */
+      mouseLeave(node){
+        if(this.hoverNodes.length > 0) {
+          this.hoverNodes = [];
+          this.setUpWheel();
+        }
+      },
     },
     created() {
       this.$emit('loaded');
