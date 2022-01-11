@@ -120,9 +120,9 @@ export default {
     },
     attachmentSize: '',
     roastLevelTitle: undefined,
-    type: 'secondary',
+    type: 'dark',
     ctaType: 'primary',
-    showStartRoast: false,
+    showStartRoast: true,
     isHidden: false,
     attachmentHeight: '120px',
     fallbackUrl: undefined,
@@ -135,9 +135,11 @@ export const Example = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { RoastProfileCard },
   template: `
-    <roast-profile-card v-bind="$props" @roast="roast">
-      ${ args.default }
-    </roast-profile-card>
+    <div class="roaster-theme bg-primary" style="margin: -3rem -2rem; padding: 3rem 2rem;">
+      <roast-profile-card v-bind="$props" @roast="roast">
+        ${ args.default }
+      </roast-profile-card>
+    </div>
   `,
 });
 
