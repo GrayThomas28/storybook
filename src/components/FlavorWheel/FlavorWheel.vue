@@ -454,7 +454,7 @@
       },
       /**
        * recursively removes nodes and its childrens.
-       * @since 1.0.19
+       * @since 1.0.18
        */
       removeNodes(node) {
         this.selected = this.selected.filter(x => x.ID !== node.data.ID);
@@ -499,7 +499,7 @@
       },
       /**
        * add a node to the hoverNodes array.
-       * @since 1.0.19
+       * @since 1.0.18
        */
       pushHoverNode(node) {
         if(node) {
@@ -509,7 +509,7 @@
       },
       /**
        * hover current hover node and parents.
-       * @since 1.0.19
+       * @since 1.0.18
        */
       mouseOverNode(node){
         this.hoverNodes = [];
@@ -521,7 +521,7 @@
       },
       /**
        * clean hover nodes.
-       * @since 1.0.19
+       * @since 1.0.18
        */
       mouseLeave(node){
         if(this.hoverNodes.length > 0) {
