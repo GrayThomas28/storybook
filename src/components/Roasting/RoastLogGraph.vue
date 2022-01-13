@@ -348,8 +348,8 @@
 </style>
 
 <script>
-  import RiseRate from './../../classes/RoastLogRiseRate';
-  import Slope from './../../classes/RoastLogSlope';
+  import RiseRate from './../../classes/RoastRiseRate';
+  import Slope from './../../classes/RoastSlope';
   /**
    * Roast log graph component.
    *
