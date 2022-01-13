@@ -6,6 +6,7 @@
       v-click-outside="close"
     >
       <button
+        v-if="canClose"
         class="ri-close-line btn-close"
         @click="close"
       />
@@ -31,7 +32,7 @@
     props: {
       /**
        * Flag that indicates if modal is open or not.
-       * @since 1.0.19
+       * @since 1.0.181
        * @var {bool}
        */
       value: {
@@ -57,12 +58,21 @@
         type: String,
         default: '85vh',
       },
+      /**
+       * Flag that indicates if modal can be closed or not.
+       * @since 1.0.181
+       * @var {bool}
+       */
+      canClose: {
+        default: true,
+        type: Boolean,
+      },
     },
     data() {
       return {
         /**
          * Internal mutable variable for v-model value.
-         * @since 1.0.19
+         * @since 1.0.181
          * @var {bool}
          */
         isOpened: this.value,
@@ -72,7 +82,7 @@
       /**
        * Watches parent node value for changes and updates
        * internal prop.
-       * @since 1.0.19
+       * @since 1.0.181
        */
       value() {
         this.isOpened = this.value;
@@ -94,7 +104,7 @@
     methods: {
       /**
        * Toggles the modal.
-       * @since 1.0.19
+       * @since 1.0.181
        */
       toggle() {
         if (this.isOpened) {
@@ -105,7 +115,7 @@
       },
       /**
        * Opens the modal.
-       * @since 1.0.19
+       * @since 1.0.181
        */
       open() {
         this.isOpened = true;
@@ -117,6 +127,8 @@
        * @since 1.0.0
        */
       close() {
+        if (!this.canClose)
+          return;
         this.isOpened = false;
         this.$emit('input', this.isOpened);
         this.$emit('close');

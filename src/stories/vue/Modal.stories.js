@@ -7,7 +7,7 @@ export default {
   argTypes: {
     /**
      * Events
-     * */
+     */
     close: {
       action: 'close',
       description: 'Event triggered when modal is closed.',
@@ -37,9 +37,14 @@ export default {
         type: 'boolean',
       },
     },
+    canClose: {
+      control: {
+        type: 'boolean',
+      },
+    },
     /**
      * Slots
-     * */
+     */
     default: {
       control: 'text',
       description: 'Modal Content',
@@ -61,6 +66,7 @@ export default {
     title: 'Modal Title',
     subtitle: 'Modal Subtitle',
     value: true,
+    canClose: true,
   },
 };
 
