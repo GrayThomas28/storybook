@@ -1,4 +1,5 @@
 import Modal from '../../components/Modal/Modal.vue';
+import Cta from '../../components/Cta/Cta.vue';
 
 export default {
   title: 'Vue/Modal',
@@ -87,5 +88,42 @@ export const Import = () => ({
     <code>
       <span class="code-pink">import</span> <span class="code-yellow">{</span> Modal <span class="code-yellow">}</span> <span class="code-pink">from</span> <span class="code-yellow">'@bellwethercoffee/roasted-vue'</span>;
     </code>
+  `,
+});
+
+export const InteractableExample = (args, { argTypes }) => ({
+  components: { Modal, Cta },
+  data() {
+    return {
+      showModal: false,
+    };
+  },
+  methods: {
+    open() {
+      this.$refs.interactableModal.open();
+    },
+    close() {
+      this.$refs.interactableModal.close();
+    },
+    toggle() {
+      this.$refs.interactableModal.toggle();
+    },
+  },
+  template: `
+    <div>
+      <p>Click the open button to interact with a modal in this window.</p>
+      <div>
+        <cta @click="open">Open</cta>
+      </div>
+      <div>
+        <modal ref="interactableModal" v-model="showModal">
+          This is the interactable modal.
+          <div>
+            <cta @click="close" type="critical">Close me</cta>
+            <cta @click="toggle" type="tertiary">Toggle me</cta>
+          </div>
+        </modal>
+      </div>
+    </div>
   `,
 });
