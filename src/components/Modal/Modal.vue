@@ -84,8 +84,13 @@
        * internal prop.
        * @since 1.0.181
        */
-      value() {
+      value(value, oldValue) {
         this.isOpened = this.value;
+        if (!oldValue && value) {
+          this.$emit('open');
+        } else if (oldValue && !value) {
+          this.$emit('close');
+        }
       },
     },
     computed: {
