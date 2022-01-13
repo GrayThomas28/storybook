@@ -31,10 +31,10 @@
     props: {
       /**
        * Flag that indicates if modal is open or not.
-       * @since 1.0.0
+       * @since 1.0.19
        * @var {bool}
        */
-      isOpened: {
+      value: {
         type: Boolean,
         default: false,
       },
@@ -58,6 +58,26 @@
         default: '85vh',
       },
     },
+    data() {
+      return {
+        /**
+         * Internal mutable variable for v-model value.
+         * @since 1.0.19
+         * @var {bool}
+         */
+        isOpened: this.value,
+      };
+    },
+    watch: {
+      /**
+       * Watches parent node value for changes and updates
+       * internal prop.
+       * @since 1.0.19
+       */
+      value() {
+        this.isOpened = this.value;
+      },
+    },
     computed: {
       /**
        * Modal container style.
@@ -73,11 +93,32 @@
     },
     methods: {
       /**
+       * Toggles the modal.
+       * @since 1.0.19
+       */
+      toggle() {
+        if (this.isOpened) {
+          this.close();
+        } else {
+          this.open();
+        }
+      },
+      /**
+       * Opens the modal.
+       * @since 1.0.19
+       */
+      open() {
+        this.isOpened = true;
+        this.$emit('input', this.isOpened);
+        this.$emit('open');
+      },
+      /**
        * Closes the modal.
        * @since 1.0.0
        */
       close() {
         this.isOpened = false;
+        this.$emit('input', this.isOpened);
         this.$emit('close');
       },
     },

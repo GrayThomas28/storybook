@@ -9,7 +9,21 @@ export default {
      * */
     close: {
       action: 'close',
-      description: 'Closes the modal',
+      description: 'Event triggered when modal is closed.',
+      table: {
+        category: 'Events',
+      },
+    },
+    open: {
+      action: 'open',
+      description: 'Event triggered when modal is opened.',
+      table: {
+        category: 'Events',
+      },
+    },
+    input: {
+      action: 'input',
+      description: 'Event triggered to update v-model value.',
       table: {
         category: 'Events',
       },
@@ -17,7 +31,7 @@ export default {
     /**
      * Props
      * */
-    isOpened: {
+    value: {
       control: {
         type: 'boolean',
       },
@@ -45,6 +59,7 @@ export default {
     `,
     title: 'Modal Title',
     subtitle: 'Modal Subtitle',
+    value: true,
   },
 };
 
@@ -56,6 +71,8 @@ export const Example = (args, { argTypes }) => ({
       v-bind="$props"
       :isOpened="true"
       @close="close"
+      @input="input"
+      @open="open"
       style="position: relative;"
     >
       <template #title>${ args.title }</template>
