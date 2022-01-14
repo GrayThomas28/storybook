@@ -7,6 +7,7 @@
     >
       <button
         v-if="canClose"
+        type="button"
         class="ri-close-line btn-close"
         @click="close"
       />
@@ -25,7 +26,7 @@
   /**
    * Modal Component.
    * @author Bellwether Coffee <https://www.bellwethercoffee.com/>
-   * @version 1.0.0
+   * @version 1.0.182
    */
   export default {
     name: 'modal',

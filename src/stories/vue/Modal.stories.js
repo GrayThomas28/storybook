@@ -133,3 +133,36 @@ export const InteractableExample = (args, { argTypes }) => ({
     </div>
   `,
 });
+
+export const VModelExample = (args, { argTypes }) => ({
+  components: { Modal, Cta },
+  data() {
+    return {
+      showModal: false,
+    };
+  },
+  methods: {
+    open() {
+      this.showModal = true;
+    },
+    close() {
+      this.showModal = false;
+    },
+  },
+  template: `
+    <div>
+      <p>Click the open button to interact with a modal in this window, it will hide/open using v-model (value <span color="color-critical">{{showModal}}</span>).</p>
+      <div>
+        <modal v-model="showModal">
+          This is the interactable v-mdel modal.
+          <div>
+            <cta @click="close" type="critical">Close me</cta>
+          </div>
+        </modal>
+      </div>
+      <div>
+        <cta @click="open">Open</cta>
+      </div>
+    </div>
+  `,
+});
