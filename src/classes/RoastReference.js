@@ -1,4 +1,5 @@
 import FmUtils from './FmUtils';
+import CubicSpline from './CubicSpline';
 /**
  * Returns Roast reference temperature (interpolation) class.
  * @author Bellwether Coffee <https://www.bellwethercoffee.com/>
