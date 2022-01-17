@@ -1,11 +1,13 @@
 import FmUtils from './FmUtils';
 import CubicSpline from './CubicSpline';
+
 /**
  * Returns Roast reference temperature (interpolation) class.
  * @author Bellwether Coffee <https://www.bellwethercoffee.com/>
  * @version 1.0.19
  * 
  * @link https://github.com/bellwethercoffee/roaster-APP/blob/5ae183940879b2489fc0e35ae5f72566548643d1/utilsLibMod/lib/roastProfile.ts
+ * @link https://github.com/bellwethercoffee/bw-ios/blob/9e9d7025b46b726ee7a9534be9e0695b4fdfbe33/Bellwether%20Coffee/Plotter/Model/BWRoastProfile%2BCurvedApproximation.swift
  * 
  * @param {object} config
  *
@@ -43,7 +45,7 @@ module.exports = function(config) {
     steps = self._evenIntervals(steps, 80);
     steps = self._curvedRoastProfile(steps);
     steps = self._evenIntervals(steps);
-    steps = self._normalizedRoastProfile(steps);
+    //steps = self._normalizedRoastProfile(steps); // @fixme this method destroys data time looks buggy
     self._validateSteps(steps);
     steps = self._roundTemps(steps);
     return steps;
@@ -63,10 +65,10 @@ module.exports = function(config) {
     var evenSteps = []
     for (let i = 0; i <= core; i++) {
         let time = i * interval
-        evenSteps.push({temp: self._temp(time, profileSteps), time: time, skin: self._skin(time, profileSteps)})
+        evenSteps.push({temp: self._temp(time, profileSteps), time: time})
     }
     if (remainder != 0) {
-        evenSteps.push({temp: self._temp(duration, profileSteps), time: duration, skin: self._skin(duration, profileSteps)})
+        evenSteps.push({temp: self._temp(duration, profileSteps), time: duration})
     }
     return evenSteps
   };
@@ -83,10 +85,10 @@ module.exports = function(config) {
     duration = parseFloat(duration)
     //round up to find the interval length
     var interval = Math.ceil(duration / count);
-    let core = Math.floor(duration / interval); //@fixme - fatal if this is zero
+    let core = interval ? Math.floor(duration / interval) : 0; //@fixme - fatal if this is zero
 
     let remainder = Math.floor(duration) - interval * core;
-    return {interval, core, remainder}
+    return {interval, core, remainder};
   };
   /**
    * Returns temperature based on current time and steps.
@@ -117,34 +119,6 @@ module.exports = function(config) {
     return result;
   };
   /**
-   * Returns skin temperature based on current time and steps.
-   * @since 1.0.19
-   * 
-   * @param {int}   current
-   * @param {array} profileSteps
-   * 
-   * @return {float}
-   */
-  self._skin = function(current, profileSteps) {
-    let result;
-    for (let i = 0; i < profileSteps.length; i++) {
-      if (result)
-        break;
-      if (profileSteps[i].time >= current) {
-        if (i == 0) {
-          result = profileSteps[0].skin;
-        } else {
-          let deltaY = profileSteps[i].skin - profileSteps[i - 1].skin;
-          let deltaX = profileSteps[i].time - profileSteps[i - 1].time;
-          let m = deltaY / deltaX;
-          let k = profileSteps[i].skin - m * profileSteps[i].time;
-          result = m * current + k;
-        }
-      }
-    }
-    return result;
-  };
-  /**
    * Returns curved steps.
    * @since 1.0.19
    * 
@@ -158,7 +132,7 @@ module.exports = function(config) {
       return profileSteps;
     }
     let points = profileSteps.map(step => {
-      return {x: step.time, y: step.temp, skin: step.skin};
+      return {x: step.time, y: step.temp};
     })
     let cubicSpline = new CubicSpline(points);
 
@@ -174,10 +148,10 @@ module.exports = function(config) {
 
       let point = null
       if (time <= currentKeyPoint.time && currentKeyPoint.time < time + step) {
-        point = {temp: currentKeyPoint.temp, time: currentKeyPoint.time, skin: currentKeyPoint.skin};
+        point = {temp: currentKeyPoint.temp, time: currentKeyPoint.time};
         currentKeyPointIndex += 1;
       } else {
-        point = {temp: cubicSpline.getTemperature(time), time: time, skin: currentKeyPoint.skin};
+        point = {temp: cubicSpline.getTemperature(time), time: time};
       }
 
       time += step;
@@ -185,6 +159,28 @@ module.exports = function(config) {
       resultSteps.push(point);
     }
     return resultSteps;
+  };
+  /**
+   * Returns normalized profile steps.
+   * @since 1.0.19
+   * 
+   * @param {array} profileSteps
+   * 
+   * @return {array}
+   */
+  self._normalizedRoastProfile = function(profileSteps) {
+    var normalizedSteps = [];
+    for (let i = 0; i < profileSteps.length - 1; i++) {
+      let currentStep = profileSteps[i];
+      let nextStep = profileSteps[i + 1];
+      let normalizedStep = {temp: currentStep.temp, time: nextStep.time - currentStep.time};
+      normalizedSteps.push(normalizedStep);
+    }
+    let lastStep = profileSteps[profileSteps.length - 1];
+    if (lastStep) {
+      normalizedSteps.push({temp: lastStep.temp, time: 0});
+    }
+    return normalizedSteps;
   };
   /**
    * Validates roast profile steps.
@@ -223,6 +219,20 @@ module.exports = function(config) {
     if (temp < self.config.minRoastTemperature) {
       throw new Error(`Profile temperature ${self.fmUtils.cels100ToFa(temp)} is lower than the allowed minimum of ${self.fmUtils.cels100ToFa(self.config.minRoastTemperature)}`)
     }
+  };
+  /**
+   * Retuns profile steps with rounded temperature values.
+   * @since 1.0.19
+   * 
+   * @param {array} steps
+   * 
+   * @return {array}
+   */
+  self._roundTemps = function(steps) {
+    steps.forEach(step => {
+      step.temp = Math.round(step.temp * 10) / 10
+    });
+    return steps;
   };
   // Return class.
   return self;
