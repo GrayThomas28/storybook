@@ -523,7 +523,7 @@
        * Handles flavor wheel change event.
        * @since 1.0.15
        */
-      change(e) {
+      change() {
         this.$emit('change');
       },
       /**
