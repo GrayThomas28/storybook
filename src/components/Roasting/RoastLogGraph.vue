@@ -348,6 +348,7 @@
 </style>
 
 <script>
+  import Reference from './../../classes/RoastReference';
   import RiseRate from './../../classes/RoastRiseRate';
   import Slope from './../../classes/RoastSlope';
   /**
@@ -414,12 +415,19 @@
     },
     data() {
       return {
+        /**
+         * Log measurements with calculated data.
+         * @since 1.0.19
+         * @var {array}
+         */
         measurements : [],
+        calculatedReference: undefined,
         canvasContext: undefined,
         riseRate: undefined,
         roastTime: 0,
         pixelPerSecond: 1,
         slope: undefined,
+        reference: undefined,
         timeXAxisInMinutes: 0,
 
         pointsBean: [],
@@ -471,12 +479,20 @@
        * set measurements and set points on the graph.
        * @since 1.0.15
        */
-      parseMeasurements(newValue){
-        this.measurements = typeof newValue === 'string' ? JSON.parse(newValue): newValue;
+      parseMeasurements() {
+        this.measurements = typeof this.roastLog.measurements === 'string'
+          ? JSON.parse(this.roastLog.measurements)
+          : this.roastLog.measurements;
         this.riseRate = new RiseRate(this.measurements);
         this.measurements = this.riseRate.measurements;
         this.slope = new Slope(this.measurements);
         this.measurements = this.slope.measurements;
+        if (this.roastLog.profile && this.roastLog.profile.profile) {
+          this.reference = new Reference();
+          this.calculatedReference = typeof this.roastLog.profile.profile === 'string'
+            ? this.reference.normalizeSteps(JSON.parse(this.roastLog.measurements))
+            : this.reference.normalizeSteps(this.roastLog.profile.profile);
+        }
         this.getGraphPoints();
       },
       /**
@@ -489,6 +505,7 @@
         let newPointsBean = [];
         let newPointsDrum = [];
         let newPointsRor = [];
+        let newPointsRef = [];
 
         // Get minutes to show on X axis, below the graph.
         this.timeXAxisInMinutes = Math.ceil(this.measurements.at(-1).time / 60);
@@ -513,11 +530,17 @@
 
             newPointsRor.push(`${this.pixelPerSecond * this.measurements[e].time}, ${100 + Math.round(this.measurements[e].riseRate)}`);
           });
+
+          if ( this.calculatedReference && this.calculatedReference.length )
+            this.calculatedReference.forEach((step) => {
+              newPointsRef.push(`${this.pixelPerSecond * step.time}, ${Math.round(step.temp)}`);
+            });
         }
 
         this.pointsBean = newPointsBean;
         this.pointsDrum = newPointsDrum;
         this.pointsRor = newPointsRor;
+        this.pointsRef = newPointsRef;
       },
       /**
        * Display hover-axis onMouseMove, show current time + current temp
@@ -593,8 +616,8 @@
       },
     },
     mounted() {
-      if(this.roastLog?.measurements){
-        this.parseMeasurements(this.roastLog.measurements);
+      if (this.roastLog && this.roastLog.measurements) {
+        this.parseMeasurements();
       }
     },
   };
