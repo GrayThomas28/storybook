@@ -80,7 +80,7 @@
     opacity: 0.4;
   }
 
-  .roaster-theme .roast-profile-card .btn-primary {
+  .roaster-theme .roast-profile-card .btn-cta {
     font-weight: 600;
     padding: 0.8rem 2.4rem;
   }
