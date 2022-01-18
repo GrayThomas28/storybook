@@ -39,8 +39,10 @@
 <style>
   .flavor-wheel-pop-up {
     background: #00000080;
-    padding: 2px 5px;
+    padding: 4px 5px 2px 5px;
+    font-size: 10px;
     color: white;
+    text-transform: uppercase;
   }
   .flavor-wheel-component-wrapper {
     display: block;
