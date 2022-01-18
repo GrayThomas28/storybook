@@ -42,6 +42,11 @@ export default {
         type: 'boolean',
       },
     },
+    disabledDirective: {
+      control: {
+        type: 'boolean',
+      },
+    },
     /**
      * Slots
      */
@@ -67,6 +72,7 @@ export default {
     subtitle: 'Modal Subtitle',
     value: true,
     canClose: true,
+    disabledDirective: false,
   },
 };
 

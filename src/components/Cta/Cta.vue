@@ -81,8 +81,9 @@
        */
       classes() {
         return {
+          'btn-cta': true,
           [`btn-${this.type}`]: true,
-          [this.size === 'large' ? 'btn-large' : null] : true,
+          'btn-large': this.size === 'large',
         };
       },
     },

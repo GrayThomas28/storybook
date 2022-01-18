@@ -3,7 +3,7 @@
     <article
       class="modal-container"
       :style="containerStyle"
-      v-click-outside="close"
+      v-click-outside="directiveClose"
     >
       <button
         v-if="canClose"
@@ -26,7 +26,7 @@
   /**
    * Modal Component.
    * @author Bellwether Coffee <https://www.bellwethercoffee.com/>
-   * @version 1.0.182
+   * @version 1.0.184
    */
   export default {
     name: 'modal',
@@ -66,6 +66,16 @@
        */
       canClose: {
         default: true,
+        type: Boolean,
+      },
+      /**
+       * Flag that indicates if the directive that allows closing the modal when it is clicked outside the object is turned ON or OFF.
+       * When disabled, the user is forced to hide the modal by clicking the close button.
+       * @since 1.0.184
+       * @var {bool}
+       */
+      disabledDirective: {
+        default: false,
         type: Boolean,
       },
     },
@@ -138,6 +148,15 @@
         this.isOpened = false;
         this.$emit('input', this.isOpened);
         this.$emit('close');
+      },
+      /**
+       * Methods used to close the modal via directive.
+       * @since 1.0.184
+       */
+      directiveClose() {
+        if (this.disabledDirective)
+          return;
+        this.close();
       },
     },
     directives: {

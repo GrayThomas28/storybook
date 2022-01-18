@@ -1,8 +1,8 @@
 <template>
-  <div class="wrapper" :style="containerStyle">
+  <div class="flavor-wheel-component-wrapper" :style="containerStyle">
     <div
       id="container"
-      :class="`container ${disabled ? 'disabled' : ''}`"
+      :class="`flavor-wheel-component-container ${disabled ? 'flavor-wheel-component-disabled' : ''}`"
       :style="containerStyle"
       >
       <sunburst
@@ -30,18 +30,18 @@
 </template>
 
 <style>
-  .wrapper {
+  .flavor-wheel-component-wrapper {
     display: block;
     width: 100%;
   }
-  .container {
+  .flavor-wheel-component-container {
     margin: 0 auto;
     position: relative;
     width: 95%;
   	padding-bottom: 100%;
   	height: 0;
   }
-  .disabled .flavor-wheel {
+  .flavor-wheel-component-disabled .flavor-wheel {
     cursor: auto;
   }
   .flavor-wheel {
@@ -81,7 +81,7 @@
   }
   /* RESPONSIVE MEDIA */
   @media (max-width: 850px) {
-    .container {
+    .flavor-wheel-component-container {
       width: 90%;
     }
     .flavor-wheel svg .slice-1 text.node-info,
@@ -94,7 +94,7 @@
     }
   }
   @media (max-width: 650px) {
-    .container {
+    .flavor-wheel-component-container {
       width: 80%;
     }
     .flavor-wheel svg .slice-1 text.node-info,
