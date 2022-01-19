@@ -58,13 +58,13 @@
               fill="none"
               :points="this.pointsDrum"
             />
-            <!-- <polyline
+            <polyline
               v-if="showGraphRef"
               id="graph-ref"
               class="border-primary"
               fill="none"
               :points="this.pointsRef"
-            /> -->
+            />
             <polyline
               v-if="showGraphBean"
               id="graph-bean"
@@ -170,7 +170,7 @@
   .roast-log-graph {
     position: relative;
     height: auto !important;
-    overflow-x: scroll;
+    overflow: hidden;
   }
   /* Temp (left) + rise (right) axis */
   .roast-log-graph .temp-y-axis,
@@ -191,7 +191,7 @@
   /* Canvas */
   .roast-log-graph .canvas-container {
     width: 100%;
-    overflow-x: scroll;
+    overflow-x: auto;
   }
   .roast-log-graph .canvas {
     position: relative;
@@ -348,7 +348,7 @@
 </style>
 
 <script>
-  import Reference from './../../classes/RoastReference';
+  import RoastReference from './../../classes/RoastReference';
   import RiseRate from './../../classes/RoastRiseRate';
   import Slope from './../../classes/RoastSlope';
   /**
@@ -488,7 +488,7 @@
         this.slope = new Slope(this.measurements);
         this.measurements = this.slope.measurements;
         if (this.roastLog.profile && this.roastLog.profile.profile) {
-          this.reference = new Reference();
+          this.reference = new RoastReference();
           this.calculatedReference = typeof this.roastLog.profile.profile === 'string'
             ? this.reference.normalizeSteps(JSON.parse(this.roastLog.measurements))
             : this.reference.normalizeSteps(this.roastLog.profile.profile);

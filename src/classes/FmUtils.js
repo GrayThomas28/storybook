@@ -7,7 +7,7 @@
  *
  * @return {object}
  */
-module.exports = function() {
+export default function() {
   // Self reference
   var self = this;
   /**

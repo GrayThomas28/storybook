@@ -10,7 +10,7 @@
  *
  * @return {object}
  */
-module.exports = function(measurements) {
+export default function(measurements) {
   // Self reference
   var self = this;
 

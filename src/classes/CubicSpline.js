@@ -9,7 +9,7 @@
  *
  * @return {object}
  */
-module.exports = function(points) {
+export default function(points) {
   // Self reference
   var self = this;
   /**

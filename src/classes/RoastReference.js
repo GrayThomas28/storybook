@@ -13,7 +13,7 @@ import CubicSpline from './CubicSpline';
  *
  * @return {object}
  */
-module.exports = function(config) {
+export default function(config) {
   // Self reference
   var self = this;
   /**
