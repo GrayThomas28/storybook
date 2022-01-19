@@ -21,7 +21,14 @@
         v-if="data.children && data.children.length > 0"
         disableSort
       >
-
+        <template slot-scope="{ on, actions }">
+          <popUpOnHover v-bind="{ on, actions }"/>
+        </template>
+        <template slot="pop-up" slot-scope="{ data }">
+          <div class="flavor-wheel-pop-up" v-if="data.level && data.level === 2">
+            {{data.name}}
+          </div>
+        </template>
       </sunburst>
       <loader v-show="isLoading"/>
     </div>
@@ -30,6 +37,13 @@
 </template>
 
 <style>
+  .flavor-wheel-pop-up {
+    background: #00000080;
+    padding: 4px 5px 2px 5px;
+    font-size: 10px;
+    color: white;
+    text-transform: uppercase;
+  }
   .flavor-wheel-component-wrapper {
     display: block;
     width: 100%;
@@ -63,7 +77,9 @@
   .flavor-wheel svg .slice-1 text.node-info {
     font-size: 12px;
   }
-  .flavor-wheel svg .slice-2 text.node-info,
+  .flavor-wheel svg .slice-2 text.node-info {
+    font-size: 7.5px;
+  }
   .flavor-wheel svg .slice-3 text.node-info {
     font-size: 10px;
   }
@@ -88,7 +104,9 @@
     .flavor-wheel svg .slice-4 text.node-info {
       font-size: 10px;
     }
-    .flavor-wheel svg .slice-2 text.node-info,
+    .flavor-wheel svg .slice-2 text.node-info{
+      font-size: 7px;
+    }
     .flavor-wheel svg .slice-3 text.node-info {
       font-size: 8px;
     }
@@ -101,7 +119,9 @@
     .flavor-wheel svg .slice-4 text.node-info {
       font-size: 9px;
     }
-    .flavor-wheel svg .slice-2 text.node-info,
+    .flavor-wheel svg .slice-2 text.node-info {
+      font-size: 6.5px;
+    }
     .flavor-wheel svg .slice-3 text.node-info {
       font-size: 7px;
     }
@@ -109,7 +129,7 @@
 </style>
 
 <script>
-  import { sunburst } from 'bellwethercoffee-vue-d3-sunburst';
+  import { sunburst, popUpOnHover } from 'bellwethercoffee-vue-d3-sunburst';
   import "bellwethercoffee-vue-d3-sunburst/dist/vue-d3-sunburst.css";
   import { Loader } from '../Loader';
 
@@ -123,6 +143,7 @@
     components: {
       sunburst,
       loader: Loader,
+      popUpOnHover,
     },
     props: {
       /**
@@ -286,7 +307,7 @@
       parseNodes(node, path = []) {
         const {ID, children, name} = node;
         let currentPath = [...path, name];
-        let nodeObj = {...node, nodeId: ID, children: null};
+        let nodeObj = {...node, nodeId: ID, children: null, level: path.length};
         nodeObj.id = [...currentPath].reverse().join('-');
 
         this.nodes.push(nodeObj);
