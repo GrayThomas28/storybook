@@ -20,6 +20,7 @@
       <div class="canvas-container">
         <div
           id="canvas"
+          ref="canvasRef"
           class="canvas bg-light"
           @mousemove="this.onMouseMove"
           @mouseleave="this.onMouseLeave"
@@ -450,6 +451,8 @@
         tempDrum: undefined,
         tempRef: undefined,
         tempRoR: undefined,
+
+        resizeId: '',
       };
     },
     watch: {
@@ -500,8 +503,8 @@
        * @since 1.0.15
        */
       getGraphPoints() {
-        const canvas = document.getElementById('canvas');
-        const chart = document.getElementById('chart');
+        const canvas = this.$refs.canvasRef;
+        const chart = this.$refs.chart;
         let newPointsBean = [];
         let newPointsDrum = [];
         let newPointsRor = [];
@@ -519,6 +522,7 @@
           // to timeAxisInSeconds to allow scrolling of chart
           if ( chartWidth >= timeAxisInSeconds ) {
             this.pixelPerSecond = chartWidth / timeAxisInSeconds;
+            canvas.style.removeProperty('width');
           } else {
             canvas.style.width = timeAxisInSeconds + 'px';
           }
@@ -614,11 +618,34 @@
           this.showGraphRoR = !this.showGraphRoR;
         }
       },
+      /**
+       * call parse measurements if is valid. (set up and draw grap)
+       * @since 1.0.18
+       */
+      setUpGraph(){
+        if (this.roastLog && this.roastLog.measurements) {
+          this.parseMeasurements();
+        }
+      },
+      /**
+       * Function that handle resize of the window.
+       * @since 1.0.18
+       */
+      handleResize(){
+        clearTimeout(this.resizeId);
+        this.resizeId = setTimeout(() => {
+          this.setUpGraph();
+        }, 500);
+      },
+    },
+    created () {
+      window.addEventListener('resize', this.handleResize);
+    },
+    destroyed () {
+      window.removeEventListener('resize', this.handleResize);
     },
     mounted() {
-      if (this.roastLog && this.roastLog.measurements) {
-        this.parseMeasurements();
-      }
+      this.setUpGraph();
     },
   };
 </script>
