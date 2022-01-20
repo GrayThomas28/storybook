@@ -6,6 +6,7 @@
   "private": false,
   "author": "Bellwether Coffee",
   "scripts": {
+    "test": "jest",
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
     "lint": "vue-cli-service lint",
@@ -41,6 +42,7 @@
     "css-loader": "^3.6.0",
     "eslint": "^6.7.2",
     "eslint-plugin-vue": "^6.2.2",
+    "jest": "^27.4.7",
     "storybook-mobile": "^0.1.32",
     "styled-components": "^5.3.3",
     "vue-loader": "^15.9.8",
