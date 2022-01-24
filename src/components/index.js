@@ -16,6 +16,7 @@ export { Loader } from './Loader';
 export { Modal } from './Modal';
 export { NavMenu } from './NavMenu';
 export { Notificator } from './Notificator';
+export { Popover } from './Popover';
 export { RadioOption } from './RadioOption';
 export { RoastProfileCard, RoastProfileList, RoastProfileLevelIcon, RoastLogGraph } from './Roasting';
 export { Segment } from './Segment';
