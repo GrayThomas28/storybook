@@ -1,6 +1,6 @@
 <template>
   <div :class="wrapperCss" @click="hideMobile">
-    <div ref="popper" v-show="isVisible" :class="css" :style="style" @click.stop="preventHide">
+    <div ref="popper" v-show="isVisible" :class="css" :style="style" @click.stop>
       <slot></slot>
     </div>
   </div>
@@ -220,7 +220,8 @@
           return;
         this.popper.update();
         setTimeout(() => {
-          this.popper.update();
+          if (this.popper)
+            this.popper.update();
         }, 100);
       },
       /**
@@ -306,13 +307,6 @@
       hideMobile() {
         if (this.isMobile)
           this.isVisible = false;
-      },
-      /**
-       * Does nothing, prevents wrapper click from closing the popover.
-       * @since 1.0.19
-       */
-      preventHide() {
-        // Does nothing, prevents wrapper click from closing the popover.
       },
       /**
        * Checks if we are running on mobile or not.
