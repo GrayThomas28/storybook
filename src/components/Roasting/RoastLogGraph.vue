@@ -24,6 +24,7 @@
           class="canvas bg-light"
           @mousemove="this.onMouseMove"
           @mouseleave="this.onMouseLeave"
+          :style="canvasStyle"
         >
           <div class="canvas-grid">
             <ul class="flex grid-x-axis">
@@ -193,10 +194,6 @@
   .roast-log-graph .canvas-container {
     width: 100%;
     overflow-x: auto;
-  }
-
-  .roast-log-graph .canvas-container #canvas {
-    min-width: 780px;
   }
 
   .roast-log-graph .canvas {
@@ -418,6 +415,16 @@
           ];
         },
       },
+      /**
+       *
+       * Container min width.
+       * @since 1.0.18
+       * @var {string}
+       */
+      minWidth: {
+        type: String,
+        default: '780px',
+      },
     },
     data() {
       return {
@@ -459,6 +466,18 @@
 
         resizeId: '',
       };
+    },
+    computed: {
+      /**
+       * Container style.
+       * @since 1.0.18
+       * @return {object}
+       */
+      canvasStyle() {
+        return {
+          minWidth: this.minWidth,
+        };
+      },
     },
     watch: {
       'roastLog.measurements': {
