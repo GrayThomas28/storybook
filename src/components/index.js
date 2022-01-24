@@ -21,6 +21,7 @@ export { RadioOption } from './RadioOption';
 export { RoastProfileCard, RoastProfileList, RoastProfileLevelIcon, RoastLogGraph } from './Roasting';
 export { Segment } from './Segment';
 export { Spacer } from './Spacer';
+export { Stepper } from './Stepper';
 export { StoreAttachment } from './Store';
 export { TagCloud } from './TagCloud';
 export { TeammateCard, TeammateList } from './Teammates';
