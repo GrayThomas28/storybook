@@ -417,13 +417,13 @@
       },
       /**
        *
-       * Container min width.
+       * Container canvas min width.
        * @since 1.0.18
        * @var {string}
        */
       minWidth: {
-        type: String,
-        default: '780px',
+        type: [String,Number],
+        default: 780,
       },
     },
     data() {
@@ -475,7 +475,7 @@
        */
       canvasStyle() {
         return {
-          minWidth: this.minWidth,
+          minWidth: this.minWidth+'px',
         };
       },
     },
