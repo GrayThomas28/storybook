@@ -57,6 +57,15 @@ export default {
         ],
       },
     },
+    minWidth: {
+      control: 'number',
+    },
+    maxWidth: {
+      control: 'number',
+    },
+    mobileBreakpoint: {
+      control: 'number',
+    },
     /**
      * Slots
      */
@@ -69,6 +78,7 @@ export default {
     placement: 'bottom-start',
     trigger: 'click',
     type: 'light',
+    mobileBreakpoint: 425,
     default: 'Popover [slot] content.',
   },
 };
@@ -77,7 +87,7 @@ export const Example = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { Popover, Cta },
   template: `
-    <div class="flex align-center justify-center" style="height: 300px">
+    <div class="flex align-center " style="height: 300px">
       <cta id="target">#target button</cta>
       <popover v-bind="$props">${ args.default }</popover>
     </div>
