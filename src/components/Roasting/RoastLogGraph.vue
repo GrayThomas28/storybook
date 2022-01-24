@@ -24,6 +24,7 @@
           class="canvas bg-light"
           @mousemove="this.onMouseMove"
           @mouseleave="this.onMouseLeave"
+          :style="canvasStyle"
         >
           <div class="canvas-grid">
             <ul class="flex grid-x-axis">
@@ -194,6 +195,7 @@
     width: 100%;
     overflow-x: auto;
   }
+
   .roast-log-graph .canvas {
     position: relative;
     flex-direction: column;
@@ -413,6 +415,16 @@
           ];
         },
       },
+      /**
+       *
+       * Container canvas min width.
+       * @since 1.0.18
+       * @var {string}
+       */
+      minWidth: {
+        type: [String,Number],
+        default: 780,
+      },
     },
     data() {
       return {
@@ -454,6 +466,18 @@
 
         resizeId: '',
       };
+    },
+    computed: {
+      /**
+       * Container style.
+       * @since 1.0.18
+       * @return {object}
+       */
+      canvasStyle() {
+        return {
+          minWidth: this.minWidth+'px',
+        };
+      },
     },
     watch: {
       'roastLog.measurements': {
@@ -513,18 +537,14 @@
         // Get minutes to show on X axis, below the graph.
         this.timeXAxisInMinutes = Math.ceil(this.measurements.at(-1).time / 60);
 
-        if ( document.getElementById('chart') ) {
+        if ( chart ) {
           const chartWidth = chart.clientWidth;
           const timeAxisInSeconds = this.timeXAxisInMinutes * 60;
 
           // If chartWidth > timeAxisInSeconds calculate how many pixels
-          // represent 1 second on the time axis else set chartWidth equal
-          // to timeAxisInSeconds to allow scrolling of chart
+          // represent 1 second on the time axis
           if ( chartWidth >= timeAxisInSeconds ) {
             this.pixelPerSecond = chartWidth / timeAxisInSeconds;
-            canvas.style.removeProperty('width');
-          } else {
-            canvas.style.width = timeAxisInSeconds + 'px';
           }
 
           Object.keys(this.measurements).forEach(e => {
