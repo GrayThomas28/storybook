@@ -1,5 +1,5 @@
 <template>
-  <button :is="tag" :class="classes" :disabled="disabled" @click.stop="click">
+  <button :id="id" :is="tag" :class="classes" :disabled="disabled" @click.stop="click">
     <slot></slot>
   </button>
 </template>
@@ -8,12 +8,21 @@
   /**
    * CTA Component.
    * @author Bellwether Coffee <https://www.bellwethercoffee.com/>
-   * @version 1.0.0
+   * @version 1.0.19
    */
   export default {
     name: 'cta',
     inheritAttrs: false,
     props: {
+      /**
+       * DOM ID.
+       * @since 1.0.19
+       * @var {string}
+       */
+      id: {
+        type: String,
+        default: undefined,
+      },
       /**
        * CTA tag (button or a).
        * @since 1.0.0
