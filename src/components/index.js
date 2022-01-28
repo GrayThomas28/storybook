@@ -20,6 +20,7 @@ export { Popover } from './Popover';
 export { RadioOption } from './RadioOption';
 export { RoastProfileCard, RoastProfileList, RoastProfileLevelIcon, RoastLogGraph } from './Roasting';
 export { Segment } from './Segment';
+export { Slide, Slider } from './Slider';
 export { Spacer } from './Spacer';
 export { Stepper } from './Stepper';
 export { StoreAttachment } from './Store';

@@ -12,7 +12,7 @@
    * The icon names can also be looked up in roasted-styles:
    * https://bellwethercoffee.github.io/roasted-styles/#/icons
    * @author Bellwether Coffee <https://www.bellwethercoffee.com/>
-   * @version 1.0.0
+   * @version 1.0.19
    */
   export default {
     name: 'icon',
@@ -67,6 +67,7 @@
     computed: {
       classes() {
         return [
+          this.$options.name,
           this.name,
           'icon-' + this.color,
           'icon-' + this.size,
