@@ -1,6 +1,6 @@
 <template>
   <div class="stepper-component">
-    <div  v-if="showText || showCountdown" class="stepper-info flex align-start justify-content-between">
+    <div v-if="showText || showCountdown" class="stepper-info flex align-end justify-content-between">
       <strong v-if="showText && currentText" class="stepper-info-text">{{currentText}}</strong>
       <strong v-if="showCountdown && countdown" :class="countdownCss">{{countdown}}</strong>
     </div>
