@@ -4,7 +4,7 @@ import Slider from '../../components/Slider/Slider.vue';
 export default {
   title: 'Vue/Slider',
   description: 'Slider and slide Components.',
-  component: Slider, Slide,
+  component: Slider,
   argTypes: {
     /**
      * Props
