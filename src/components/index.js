@@ -9,6 +9,7 @@ export { Collapse } from './Collapse';
 export { Confirm } from './Confirm';
 export { Cta } from './Cta';
 export { DockedFooter } from './DockedFooter';
+export { Dropdown, DropdownOption } from './Dropdown';
 export { FlavorWheel } from './FlavorWheel';
 export { Icon } from './Icon';
 export { ListItem } from './ListItem';

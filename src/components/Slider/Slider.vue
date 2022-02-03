@@ -118,7 +118,6 @@
 
 <script>
   import Icon from './../Icon/Icon';
-  import Slide from './Slide';
   /**
    * Slider Component.
    * @author Bellwether Coffee <https://www.bellwethercoffee.com/>
@@ -130,7 +129,6 @@
     name: 'slider',
     components: {
       Icon,
-      Slide,
     },
     props: {
       /**
