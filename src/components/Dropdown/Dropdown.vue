@@ -71,9 +71,6 @@
     border-radius: 25px;
     transition: background-color 0.5s ease;
   }
-  .dropdown-component .dropdown-component-items::-webkit-scrollbar-thumb:hover {
-
-  }
   .dropdown-component .dropdown-component-items::-webkit-scrollbar-thumb:active {
     background-color: #E0E0E0;
   }
@@ -335,7 +332,7 @@
        * Blur component.
        * @since 1.0.19
        */
-      focus() {
+      blur() {
         this.isActive = false;
       },
     },
