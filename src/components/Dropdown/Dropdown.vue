@@ -288,7 +288,7 @@
        */
       select(item, event) {
         if (item.text === undefined || item.value === undefined)
-          throw new Error('Selected item does not have a "text" or a "value" attribute.');
+          throw new Error('Selected <dropdown-option> does not have a "text" or a "value" attribute.');
         this.selectedValue = item.value;
         this.selectedText = item.text;
         this.$emit('input', this.selectedValue);
