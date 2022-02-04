@@ -351,9 +351,10 @@
 </style>
 
 <script>
-  import RoastReference from './../../classes/RoastReference';
-  import RiseRate from './../../classes/RoastRiseRate';
-  import Slope from './../../classes/RoastSlope';
+  import {
+    RoastReference,
+    RoastRiseRate as RiseRate,
+    RoastSlope as Slope } from './../../classes';
   /**
    * Roast log graph component.
    *
