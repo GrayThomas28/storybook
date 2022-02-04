@@ -112,6 +112,7 @@
       /**
        * Listens to click event and emits selectedOptionKey.
        * @since 1.0.7
+       * @param {object} option
        */
       onClick(option) {
         this.selectedOptionKey = option;
@@ -124,7 +125,9 @@
       },
       /**
        * sets sidebar active and suboption.
-       * @since 1.0.18
+       * @since 1.0.19
+       * @param {int} option
+       * @param {int} suboption
        */
       setSuboptionSelected(option, suboption) {
         this.selectedOptionKey = this.options[option].options[suboption];
@@ -162,14 +165,13 @@
           }
 
           //display if extraUrls on suboption is selected.
-          if(
+          if (
               this.options[option].options[suboption].extraUrls
               && this.options[option].options[suboption].extraUrls.length > 0
             ) {
             for ( let extraUrlIndex in this.options[option].options[suboption].extraUrls) {
               let extraUrl = this.options[option].options[suboption].extraUrls[extraUrlIndex];
-              let regexUrl =  new RegExp(extraUrl);
-              if(extraUrl === currentPath || (extraUrl && currentPath.match(regexUrl))){
+              if (extraUrl === currentPath || (extraUrl && currentPath.match(RegExp(extraUrl)))) {
                 this.setSuboptionSelected(option, suboption);
                 return;
               }
