@@ -61,7 +61,7 @@
   import Icon from './../Icon/Icon.vue';
   /**
    * NavMenu.
-   * 
+   *
    * @author Bellwether Coffee <https://www.bellwethercoffee.com/>
    * @version 1.0.7
    */
@@ -108,6 +108,30 @@
         },
       },
     },
+    methods: {
+      /**
+       * Listens to click event and emits selectedOptionKey.
+       * @since 1.0.7
+       */
+      onClick(option) {
+        this.selectedOptionKey = option;
+
+        if ( option.options ) {
+          this.selectedParentKey = option;
+        }
+
+        this.$emit('click', this.selectedOptionKey);
+      },
+      /**
+       * sets sidebar active and suboption.
+       * @since 1.0.18
+       */
+      setSuboptionSelected(option, suboption) {
+        this.selectedOptionKey = this.options[option].options[suboption];
+        this.selectedParentKey = this.options[option];
+        this.isSidebarActive = true;
+      },
+    },
     created() {
       /**
        * Check for active route and if sidebar should be displayed.
@@ -133,11 +157,23 @@
 
           // Display sidebar if suboption is selected
           if ( suboptionUrl != undefined && suboptionUrl === currentPath) {
-            this.selectedOptionKey = this.options[option].options[suboption];
-            this.selectedParentKey = this.options[option];
-            this.isSidebarActive = true;
-
+            this.setSuboptionSelected(option, suboption);
             return;
+          }
+
+          //display if extraUrls on suboption is selected.
+          if(
+              this.options[option].options[suboption].extraUrls
+              && this.options[option].options[suboption].extraUrls.length > 0
+            ) {
+            for ( let extraUrlIndex in this.options[option].options[suboption].extraUrls) {
+              let extraUrl = this.options[option].options[suboption].extraUrls[extraUrlIndex];
+              let regexUrl =  new RegExp(extraUrl);
+              if(extraUrl === currentPath || (extraUrl && currentPath.match(regexUrl))){
+                this.setSuboptionSelected(option, suboption);
+                return;
+              }
+            }
           }
         }
       }
@@ -150,21 +186,5 @@
         }
       }
     },
-    methods: {
-      /**
-       * Listens to click event and emits selectedOptionKey.
-       * @since 1.0.7
-       */
-      onClick(option) {
-        this.selectedOptionKey = option;
-
-        if ( option.options ) {
-          this.selectedParentKey = option;
-        }
-
-        this.$emit('click', this.selectedOptionKey);
-      },
-    },
   }
 </script>
-
