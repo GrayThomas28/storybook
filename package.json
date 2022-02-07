@@ -1,6 +1,6 @@
 {
   "name": "@bellwethercoffee/roasted-vue",
-  "version": "1.0.188",
+  "version": "1.0.189",
   "main": "src/index.js",
   "module": "src/index.js",
   "private": false,
