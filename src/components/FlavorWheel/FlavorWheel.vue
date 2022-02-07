@@ -136,7 +136,7 @@
   /**
    * FlavorWheel Component.
    * @author Bellwether Coffee <https://www.bellwethercoffee.com/>
-   * @version 1.0.189
+   * @version 1.0.1813
    */
   export default {
     name: 'flavor-wheel',
@@ -360,15 +360,15 @@
         if ( window.flavorWheelCache ) return window.flavorWheelCache;
 
         // Check if we have the data already loaded on session
-        if ( window.sessionStorage && window.sessionStorage.getItem('flavorWheelData')) {
-            window.flavorWheelCache =  JSON.parse(window.sessionStorage.getItem('flavorWheelData'));
+        if ( window.sessionStorage && window.sessionStorage.getItem('flavorWheelDataV2')) {
+            window.flavorWheelCache =  JSON.parse(window.sessionStorage.getItem('flavorWheelDataV2'));
             return window.flavorWheelCache;
         }
         // fetch data from api.
         const data = await this.fetchData();
 
         if (data && Object.keys(data).length >= 1) {
-          window.sessionStorage.setItem('flavorWheelData', JSON.stringify(data));
+          window.sessionStorage.setItem('flavorWheelDataV2', JSON.stringify(data));
           window.flavorWheelCache = data;
         }
 
