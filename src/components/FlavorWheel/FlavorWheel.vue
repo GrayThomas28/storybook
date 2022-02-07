@@ -136,7 +136,7 @@
   /**
    * FlavorWheel Component.
    * @author Bellwether Coffee <https://www.bellwethercoffee.com/>
-   * @version 1.0.13
+   * @version 1.0.189
    */
   export default {
     name: 'flavor-wheel',
@@ -213,7 +213,7 @@
        */
       disabled: {
         type: Boolean,
-        default: true,
+        default: false,
       },
       /**
        *
