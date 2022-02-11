@@ -66,9 +66,11 @@ export default {
     isPointSelected: false,
     chargeTemp: 0,
     currentPoint: {},
+    currentPointIndex: -1,
     addPointClicked: false,
     endTemp: 0,
     endTime: 0,
+    originValues: [],
   }),
   props: {
     /**
@@ -127,6 +129,42 @@ export default {
     },
   },
   computed: {
+    /**
+     * Update minute value format in action panel
+     * @since 1.0.185
+     * @return {object}
+     */
+    currentPointMinutes: {
+      get() {
+        return Math.floor(this.currentPoint.time / 60);
+      },
+      set(value) {
+        this.$set(
+          this.currentPoint,
+          "time",
+          +value * 60 + (this.currentPoint.time % 60)
+        );
+      },
+    },
+    /**
+     * Update current second value format in action panel
+     * @since 1.0.185
+     * @return {object}
+     */
+    currentPointSeconds: {
+      get() {
+        const currentPoint = { ...this.currentPoint };
+        return (currentPoint.time % 60).toString().padStart(2, "0");
+      },
+      set(value) {
+        const currentPoint = { ...this.currentPoint };
+        currentPoint.time =
+          Math.floor(this.currentPoint.time / 60) * 60 +
+          (+value.substr(-2) % 60);
+        this.currentPoint = currentPoint;
+        this.value[0].values[this.currentPointIndex] = this.currentPoint;
+      },
+    },
     /**
      * Return the default chart styles
      * @since 1.0.185
@@ -227,10 +265,25 @@ export default {
   },
   methods: {
     /**
+     * Validate temperature changes
+     * @since 1.0.185
+     */
+    validateTemperature() {
+      const originPoint = this.originValues.find(
+        (item) => item.time === this.currentPoint.time
+      );
+      if (this.currentPoint.value > originPoint?.value + 50) {
+        this.currentPoint.value = originPoint.value;
+      } else if (this.currentPoint.value < originPoint?.value - 50) {
+        this.currentPoint.value = originPoint.value;
+      }
+    },
+    /**
      * Update temperature by Action panel input
      * @since 1.0.185
      */
     updateTemperature(e) {
+      this.validateTemperature();
       this.$emit("input", this.value);
       this.renderChart();
     },
@@ -259,6 +312,7 @@ export default {
      * @since 1.0.185
      */
     temperaturePlus() {
+      this.validateTemperature();
       this.currentPoint.value++;
       this.updateChart();
     },
@@ -267,6 +321,7 @@ export default {
      * @since 1.0.185
      */
     temperatureMinus() {
+      this.validateTemperature();
       this.currentPoint.value--;
       this.updateChart();
     },
@@ -280,6 +335,7 @@ export default {
         (value) => value.time === this.currentPoint.time
       );
       this.value[0].values.splice(index, 1);
+      this.originValues.splice(index, 1);
       this.$emit("input", this.value);
       this.renderChart();
       this.isPointSelected = false;
@@ -289,6 +345,12 @@ export default {
      * @since 1.0.185
      */
     applyTempChange() {
+      if (
+        this.chargeTemp > this.originValues[0].value + 50 ||
+        this.chargeTemp < this.originValues[0].value - 50
+      ) {
+        this.chargeTemp = this.originValues[0].value;
+      }
       this.value[0].values[0].value = Number(this.chargeTemp);
       this.$emit("input", this.value);
       this.renderChart();
@@ -300,6 +362,12 @@ export default {
      */
     applyCompletionCriteria() {
       const lastIndex = this.value[0].values.length - 1;
+      if (
+        this.endTemp > this.originValues[lastIndex].value + 50 ||
+        this.endTemp < this.originValues[lastIndex].value - 50
+      ) {
+        this.endTemp = this.originValues[lastIndex].value;
+      }
       this.value[0].values[lastIndex].value = Number(this.endTemp);
       this.$emit("input", this.value);
       this.renderChart();
@@ -395,6 +463,8 @@ export default {
       };
       const width = chartWidth - margin.left - margin.right;
       const height = chartHeight - margin.top - margin.bottom;
+      const circleRadius = 6;
+      const tempChangeOptionScope = 100;
 
       /**
        * @private
@@ -452,6 +522,7 @@ export default {
        */
       const g = svg
         .append("g")
+        .attr("id", "roast-profile-editor-graph")
         .attr("transform", `translate(${margin.left}, ${margin.top})`);
 
       /**
@@ -559,7 +630,6 @@ export default {
         .enter()
         .append("g")
         .attr("class", "line-group");
-
       /**
        * @private
        * Draw the roast profile editor line
@@ -604,11 +674,9 @@ export default {
        * Add the empty rect for interactive events
        */
       const overlay = g.append("rect");
-
-      /**
-       * @private
-       * Add tooltip and vertical line
-       */
+      let addPointValueX;
+      let addPointValueY;
+      let addPointIndex;
       overlay
         .attr("class", "roast-profile-editor-overlay")
         .attr("width", width)
@@ -620,6 +688,7 @@ export default {
         .on("mousemove", function () {
           const [mouseX, mouseY] = d3.mouse(this);
           const xPoint = xScale.invert(mouseX);
+          const yPoint = yScale.invert(mouseY);
           const focusDataPoints = []; /* all dots on focused xAxis */
 
           /**
@@ -637,6 +706,58 @@ export default {
             series: longestSeries,
             xPoint,
           });
+          /**
+           * When Add Point button is already clicked
+           * @since 1.0.185
+           */
+          if (c.addPointClicked) {
+            const values = data[0].values;
+            const focusedIndex = values.findIndex((v) => v.x === focusPoint);
+            /**
+             * Calculate y position on the graph
+             * @since 1.0.185
+             */
+            let yPoint;
+            if (focusPoint < xPoint) {
+              const rate =
+                (values[focusedIndex + 1].y - values[focusedIndex].y) /
+                (values[focusedIndex + 1].x - values[focusedIndex].x);
+              yPoint = values[focusedIndex].y + (xPoint - focusPoint) * rate;
+              addPointIndex = focusedIndex;
+            } else {
+              const rate =
+                (values[focusedIndex].y - values[focusedIndex - 1].y) /
+                (values[focusedIndex].x - values[focusedIndex - 1].x);
+              yPoint =
+                values[focusedIndex - 1].y +
+                (values[focusedIndex].x -
+                  values[focusedIndex - 1].x -
+                  focusPoint +
+                  xPoint) *
+                  rate;
+              addPointIndex = focusedIndex - 1;
+            }
+            addPointValueX = xPoint;
+            addPointValueY = yPoint;
+            /**
+             * Rerender circle on the graph when moving mouse
+             * @since 1.0.185
+             */
+            g.selectAll(".roast-profile-editor-add-point-hover").remove();
+            g.append("g")
+              .append("circle")
+              .attr("class", "roast-profile-editor-add-point-hover")
+              .attr("cx", xScale(xPoint))
+              .attr("cy", yScale(yPoint))
+              .attr("r", circleRadius)
+              .attr("fill", "#FFFFFF") // background color white
+              .style("stroke", "black") // border color black
+              .style("stroke-width", "1.93139px") // Border width
+              .style("cursor", "pointer") // cursor
+              .on("click", function (event) {
+                onAddPoint();
+              });
+          }
 
           /**
            * @private
@@ -654,8 +775,6 @@ export default {
              * Draw a circle on focus point
              * @since 1.0.185
              */
-            const circleRadius = 6;
-            const tempChangeOptionScope = 120;
             g.append("g")
               .append("circle")
               .attr("class", "roast-profile-editor-dot-hover")
@@ -675,6 +794,7 @@ export default {
                 );
                 const newValue = [...c.value];
                 c.currentPoint = newValue[0].values[index];
+                c.currentPointIndex = index;
                 c.currentPoint.value = Number(
                   newValue[0].values[index].value
                 ).toFixed(0);
@@ -687,6 +807,7 @@ export default {
                 g.selectAll(
                   ".roast-profile-editor-select-option-scope"
                 ).remove();
+
                 /**
                  * Fill the selected circle when clicking it
                  * @since 1.0.185
@@ -704,14 +825,19 @@ export default {
                  * Draw the possible point scope
                  * @since 1.0.185
                  */
-
                 g.append("rect")
                   .attr("class", "roast-profile-editor-select-option-scope")
                   .attr("fill", "#9E9E9E")
                   .attr("x", xScale(d.x - 12))
-                  .attr("y", yScale(d.y) - tempChangeOptionScope / 2)
-                  .attr("width", 24)
-                  .attr("height", tempChangeOptionScope)
+                  .attr(
+                    "y",
+                    yScale(
+                      parseInt(c.originValues[index].value) +
+                        tempChangeOptionScope / 2
+                    )
+                  )
+                  .attr("width", xScale(24))
+                  .attr("height", yScale(0) - yScale(tempChangeOptionScope))
                   .attr("rx", 12)
                   .style("opacity", ".2")
                   .style("cursor", "pointer")
@@ -846,7 +972,74 @@ export default {
           c.isPointSelected = false;
           g.selectAll(".roast-profile-editor-dot-selected").remove();
           g.selectAll(".roast-profile-editor-select-option-scope").remove();
+          if (c.addPointClicked) {
+            onAddPoint();
+          }
         });
+      function onAddPoint() {
+        const newValue = [...c.value];
+        const addPointNewData = {
+          time: parseInt(addPointValueX),
+          value: parseInt(addPointValueY),
+        };
+        newValue[0].values.splice(addPointIndex + 1, 0, addPointNewData);
+        c.originValues.splice(
+          addPointIndex + 1,
+          0,
+          JSON.parse(JSON.stringify(addPointNewData))
+        );
+        c.currentPoint = addPointNewData;
+        c.currentPointIndex = addPointIndex + 1;
+        c.isPointSelected = true;
+        c.addPointClicked = false;
+        c.$emit("input", newValue);
+        setTimeout(() => {
+          /**
+           * Fill the selected circle when clicking it
+           * @since 1.0.185
+           */
+          d3.select("#roast-profile-editor-graph")
+            .append("circle")
+            .attr("class", "roast-profile-editor-dot-selected")
+            .attr("cx", xScale(addPointNewData.time))
+            .attr("cy", yScale(addPointNewData.value))
+            .attr("r", circleRadius + 1.9)
+            .attr("fill", "#000000")
+            .style("cursor", "pointer");
+          /**
+           * Draw the possible point scope
+           * @since 1.0.185
+           */
+          d3.select("#roast-profile-editor-graph")
+            .append("rect")
+            .attr("class", "roast-profile-editor-select-option-scope")
+            .attr("fill", "#9E9E9E")
+            .attr("x", xScale(addPointNewData.time - 12))
+            .attr(
+              "y",
+              yScale(
+                parseInt(c.originValues[addPointIndex + 1].value) +
+                  tempChangeOptionScope / 2
+              )
+            )
+            .attr("width", xScale(24))
+            .attr("height", yScale(0) - yScale(tempChangeOptionScope))
+            .attr("rx", 12)
+            .style("opacity", ".2")
+            .style("cursor", "pointer")
+            .on("click", function () {
+              const [mouseX, mouseY] = d3.mouse(this);
+              const yPoint = yScale.invert(mouseY);
+              const index = c.value[0].values.findIndex(
+                (value) => value.time === addPointNewData.time
+              );
+              const newValue = [...c.value];
+              newValue[0].values[index].value = Number(yPoint).toFixed(0);
+              c.isPointSelected = false;
+              c.$emit("input", newValue);
+            });
+        }, 10);
+      }
     },
   },
   mounted() {
@@ -855,9 +1048,11 @@ export default {
      */
     this.renderChart();
     if (this.value[0] && this.value[0].values) {
-      this.chargeTemp = this.value[0].values[0].value;
+      this.originValues = _.cloneDeep(this.value[0].values);
       const lastIndex = this.value[0].values.length - 1;
+      this.chargeTemp = this.value[0].values[0].value;
       this.endTemp = this.value[0].values[lastIndex].value;
+      this.endTime = this.value[0].values[lastIndex].time;
     }
   },
   watch: {
@@ -865,6 +1060,7 @@ export default {
       this.chargeTemp = this.value[0].values[0].value;
       const lastIndex = this.value[0].values.length - 1;
       this.endTemp = this.value[0].values[lastIndex].value;
+      this.endTime = this.value[0].values[lastIndex].time;
       this.renderChart();
     },
   },
@@ -894,8 +1090,12 @@ export default {
           <div class="roast-profile-editor-charge-temp-modal">
             <div>
               <h3>Charge Temp</h3>
-              <div class="roast-profile-editor-input-value">
-                <input type="number" v-model="chargeTemp" />
+              <div class="roast-profile-editor-input-wrapper">
+                <input
+                  type="number"
+                  v-model="chargeTemp"
+                  class="roast-profile-editor-temp-input"
+                />
                 <span>°F</span>
               </div>
             </div>
@@ -911,7 +1111,9 @@ export default {
             >{{ endTemp }} °F</span
           >
           <icon name="ri-time-line" color="secondary" />
-          <span class="roast-profile-editor-action-value">9:00</span>
+          <span class="roast-profile-editor-action-value"
+            >{{ Math.floor(endTime / 60) }}:{{ (endTime % 60).toString().padStart(2, "0") }}</span
+          >
           <icon name="ri-arrow-drop-down-line" color="secondary" />
         </div>
       </div>
@@ -939,14 +1141,30 @@ export default {
             <div class="roast-profile-editor-completion-criteria-value-section">
               <div>
                 <p>End temp</p>
-                <div class="roast-profile-editor-input-value">
-                  <input type="number" v-model="endTemp" />
+                <div class="roast-profile-editor-input-wrapper">
+                  <input
+                    type="number"
+                    v-model="endTemp"
+                    class="roast-profile-editor-temp-input"
+                  />
                   <span>°F</span>
                 </div>
               </div>
               <div>
                 <p>End time</p>
-                <div class="roast-profile-editor-input-value">9:00</div>
+                <div class="roast-profile-editor-input-wrapper">
+                  <input
+                    type="number"
+                    v-model="currentPointMinutes"
+                    class="roast-profile-editor-minute-input"
+                  />
+                  <span class="roast-profile-editor-time-divider">:</span>
+                  <input
+                    type="number"
+                    v-model="currentPointSeconds"
+                    class="roast-profile-editor-second-input"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -968,18 +1186,35 @@ export default {
             color="primary"
             @click="temperatureMinus"
           />
-          <div class="roast-profile-editor-input-value">
+          <div class="roast-profile-editor-input-wrapper">
             <input
               type="number"
               v-model="currentPoint.value"
               @change="updateTemperature($event)"
               v-on:keyup.enter="updateTemperature($event)"
+              class="roast-profile-editor-temp-input"
             />
             <span>°F</span>
           </div>
           <icon name="ri-add-line" color="primary" @click="temperaturePlus" />
           <icon name="ri-subtract-line" color="primary" />
-          <div class="roast-profile-editor-input-value">1:30</div>
+          <div class="roast-profile-editor-input-wrapper">
+            <input
+              type="number"
+              v-model="currentPointMinutes"
+              @change="updateTemperature($event)"
+              v-on:keyup.enter="updateTemperature($event)"
+              class="roast-profile-editor-minute-input"
+            />
+            <span class="roast-profile-editor-time-divider">:</span>
+            <input
+              type="number"
+              v-model="currentPointSeconds"
+              @change="updateTemperature($event)"
+              v-on:keyup.enter="updateTemperature($event)"
+              class="roast-profile-editor-second-input"
+            />
+          </div>
           <icon name="ri-add-line" color="primary" />
           <div class="roast-profile-editor-delete-point" @click="deletePoint">
             <icon name="ri-delete-bin-line" color="primary" />
@@ -1046,6 +1281,7 @@ export default {
   align-items: center;
   gap: 0.5rem;
   padding: 12px 16px;
+  cursor: pointer;
 }
 .roast-profile-editor-add-point,
 .roast-profile-editor-edit-value {
@@ -1067,8 +1303,9 @@ export default {
   display: flex;
   align-items: center;
   gap: 1rem;
+  cursor: pointer;
 }
-.roast-profile-editor-input-value {
+.roast-profile-editor-input-wrapper {
   background: #ffffff;
   border: 1px solid #e0e0e0;
   box-sizing: border-box;
@@ -1082,7 +1319,7 @@ export default {
   position: relative;
 }
 
-.roast-profile-editor-input-value input {
+.roast-profile-editor-input-wrapper input {
   border: none;
   width: 100%;
   height: 100%;
@@ -1091,15 +1328,27 @@ export default {
   margin-bottom: 0;
   text-align: right;
 }
-.roast-profile-editor-input-value input::-webkit-outer-spin-button,
-.roast-profile-editor-input-value input::-webkit-inner-spin-button {
+.roast-profile-editor-input-wrapper input.roast-profile-editor-minute-input,
+.roast-profile-editor-input-wrapper input.roast-profile-editor-second-input {
+  padding-right: 0px;
+}
+.roast-profile-editor-input-wrapper input.roast-profile-editor-second-input {
+  text-align: left;
+}
+.roast-profile-editor-input-wrapper input::-webkit-outer-spin-button,
+.roast-profile-editor-input-wrapper input::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
-.roast-profile-editor-input-value span {
+.roast-profile-editor-input-wrapper span {
   position: absolute;
   right: 22px;
   top: 9px;
+}
+.roast-profile-editor-input-wrapper span.roast-profile-editor-time-divider {
+  position: relative;
+  right: 0px;
+  top: 0px;
 }
 .roast-profile-editor-edit-value i {
   cursor: pointer;
@@ -1109,6 +1358,7 @@ export default {
   display: flex;
   align-items: center;
   gap: 1rem;
+  cursor: pointer;
 }
 
 .roast-profile-editor-charge-temp-modal {
