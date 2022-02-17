@@ -1,8 +1,16 @@
 <template>
   <div class="flavor-pills-component">
-    <div class="pill" v-for="flavor in selectedTree">
-      {{flavor.name}}
-      <icon name="ri-close-line" class="ml-auto" color="secondary"/>
+    <div class="pill" v-for="flavor in selectedTree" :style="{
+        background: flavor.color,
+      }">
+        {{flavor.name}}
+      <icon
+        name="ri-close-line"
+        class="ml-auto"
+        color="secondary"
+        @click.native="() => handleClick(flavor)"
+        v-if="!disabled"
+      />
     </div>
   </div>
 </template>
@@ -18,7 +26,6 @@
     justify-content: center;
     align-items: center;
     flex: 1;
-    background: #EC405A;
     padding: 5px 8px;
     color: white;
     font-family: Avenir Next;
@@ -28,6 +35,7 @@
   }
   .flavor-pills-component .pill i {
     margin-left: 5px;
+    cursor: pointer;
   }
 </style>
 
@@ -58,11 +66,6 @@
         default: false,
       },
     },
-    data() {
-      return {
-
-      };
-    },
     watch: {
       /**
        * Watches value and updates selected.
@@ -70,6 +73,36 @@
        */
       value() {
         this.selectedItems = this.value;
+        this.setSelected();
+        this.setSelectedTree();
+      },
+    },
+    methods: {
+      /**
+       * remove the node passed as a param and remove all its parents
+       * if there are no other siblings
+       * @param {object} node
+       * @since 1.0.19
+       */
+      removePath(node) {
+        if (
+          node.parent_id
+          && !this.selected.find(x => Number(x.parent_id) === Number(node.parent_id)
+          && x.ID !== node.ID)
+        ) {
+          this.removePath(this.selected.find(x => x.ID === Number(node.parent_id)));
+        }
+        this.removeNode(node);
+      },
+      /**
+       * makes the necessary steps to update pills after clicking on a pill's 'x' button.
+       * @param {object} node
+       * @since 1.0.19
+       */
+      handleClick(node) {
+        this.removePath(node);
+        this.setSelectedTree();
+        this.$emit('input', this.selectedNodes());
       },
     },
     async mounted() {

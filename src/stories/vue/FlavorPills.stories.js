@@ -1,4 +1,5 @@
 import FlavorPills from '../../components/FlavorPills/FlavorPills.vue';
+import FlavorWheel from '../../components/FlavorWheel/FlavorWheel.vue';
 
 export default {
   title: 'Vue/FlavorPills',
@@ -104,6 +105,44 @@ export const RoasterThemeFlavorPills = (args, { argTypes }) => ({
       >
         ${ args.default }
       </flavor-pills>
+    </div>
+  `,
+});
+
+export const ExampleWithFlavorWheel = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { FlavorPills, FlavorWheel },
+  data: () => ({
+    /**
+     * mantain the same reactive array on both componets
+     * to se how they work together.
+     * @var {array}
+     * @since 1.0.19
+     */
+    selected : args.value
+  }),
+  template: `
+    <div>
+      <div class="flex justify-center">
+        <flavor-pills
+          v-model="selected"
+          :disabled="disabled"
+          :field="field"
+          :apiUrl="apiUrl"
+        >
+          ${ args.default }
+        </flavor-pills>
+      </div>
+      <div class="flex justify-center">
+        <flavor-wheel
+          v-model="selected"
+          :disabled="disabled"
+          :field="field"
+          :apiUrl="apiUrl"
+        >
+          ${ args.default }
+        </flavor-wheel>
+      </div>
     </div>
   `,
 });

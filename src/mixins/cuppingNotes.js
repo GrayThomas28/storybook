@@ -77,9 +77,10 @@ export default {
        */
       cuppingNotes: [],
       /**
-       * Loaded cupping notes catalog.
+       * this will have the resume of the promise to get the data after other
+       * component gets the data sends an event to tell data is ready.
        * @since 1.0.19
-       * @var {array}
+       * @var {function}|{null}
        */
       resumePromise: null,
     };
@@ -100,7 +101,6 @@ export default {
      */
     async fetchData() {
       try {
-        console.log("call to api");
         const response = await fetch( this.apiUrl + this.endpoint, {
             method: 'GET',
             headers: {
@@ -175,6 +175,7 @@ export default {
     },
     /**
      * finds selected objects from props value and store it into internal data.
+     * @param {function} callback
      * @since 1.0.19
      */
     pushSelected(callback) {
@@ -228,7 +229,7 @@ export default {
     selectedNodes() {
       switch (this.field) {
         case 'id':
-          return this.selected.map(node => node.nodeId);
+          return this.selected.map(node => node.ID);
         case 'name':
           return this.selected.map(node => node.admin_name);
         case 'slug':
@@ -236,19 +237,31 @@ export default {
         case 'object':
           return this.selected;
         default:
-          return this.selected.map(node => node.nodeId);
+          return this.selected.map(node => node.ID);
       }
     },
+    /**
+     * removes a given node from selected array.
+     * @since 1.0.19
+     * @param {object} node
+     */
+    removeNode(node) {
+      this.selected = this.selected.filter(x => x.ID !== node.ID);
+    },
+    /**
+     * method that will be used on the api call listener.
+     * this will call the resumePromise if exists
+     * (if it was actually waiting for data)
+     * @since 1.0.19
+     */
     handleRequestingCuppingNodesEvent() {
       if (this.resumePromise) this.resumePromise();
     },
   },
   created () {
-    console.log("eventCreated");
     window.addEventListener(this.cuppinNotesEventName, this.handleRequestingCuppingNodesEvent);
   },
   destroyed () {
-    console.log("eventDestroyed");
     window.removeEventListener(this.cuppinNotesEventName, this.handleRequestingCuppingNodesEvent);
   },
 };
