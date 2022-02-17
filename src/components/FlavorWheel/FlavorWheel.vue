@@ -213,7 +213,6 @@
         data: {name: 'base', children: []},
         nodeBackColor: this.roasterTheme ? '#00000000' : '#ffffff00',
         isLoading: true,
-        nodes: [],
         hoverNodes: [],
         currentNode: {},
       };
@@ -265,12 +264,10 @@
        * @return {object}
        */
       parseNodes(node, path = []) {
-        const {ID, children, name} = node;
+        const {children, name} = node;
         let currentPath = [...path, name];
-        let nodeObj = {...node, nodeId: ID, children: null, level: path.length};
+        let nodeObj = {...node, children: null, level: path.length};
         nodeObj.id = [...currentPath].reverse().join('-');
-
-        this.nodes.push(nodeObj);
 
         if (children && children.length >= 1) {
           nodeObj.children = [];
@@ -296,11 +293,11 @@
        * @return {object}
        */
       async requestParsedData() {
-        const cuppingNotes = await this.requestData();
+        this.cuppingNotes = await this.requestData();
 
         let dataObj = {name: 'base', children: []};
 
-        cuppingNotes.forEach(node => {
+        this.cuppingNotes.forEach(node => {
           dataObj.children.push(this.parseNodes(node, ['base']));
         });
 

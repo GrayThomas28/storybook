@@ -41,7 +41,7 @@ export default {
     /**
      *
      * Allows click events.
-     * @since 1.0.15
+     * @since 1.0.19
      * @var {String}
      */
     field: {
@@ -64,19 +64,43 @@ export default {
        * @var {array}
        */
       selected: [],
+      /**
+       * Selected flavors (cupping notes). only the last child of each tree.
+       * @since 1.0.19
+       * @var {array}
+       */
+      selectedTree: [],
+      /**
+       * Loaded cupping notes catalog.
+       * @since 1.0.19
+       * @var {array}
+       */
+      cuppingNotes: [],
+      /**
+       * Loaded cupping notes catalog.
+       * @since 1.0.19
+       * @var {array}
+       */
+      resumePromise: null,
     };
   },
   computed: {
-
+    /**
+     * constant name that will be used on the events for getting cuppingnotes from api.
+     * @since 1.0.19
+     * @return {string}
+     */
+    cuppinNotesEventName: () =>  'isRequestingCuppingNotesEvent',
   },
   methods: {
     /**
      * fetch data from api.
-     * @since 1.0.15
+     * @since 1.0.19
      * @return {array}
      */
     async fetchData() {
       try {
+        console.log("call to api");
         const response = await fetch( this.apiUrl + this.endpoint, {
             method: 'GET',
             headers: {
@@ -92,49 +116,95 @@ export default {
     },
     /**
      * get data from cache, session or api call, store data.
-     * @since 1.0.15
+     * @since 1.0.19
      * @return {array}
      */
     async requestData() {
+
       // Check if we have the data already loaded on window
       if ( window.flavorWheelCache ) return window.flavorWheelCache;
 
       // Check if we have the data already loaded on session
       if ( window.sessionStorage && window.sessionStorage.getItem('flavorWheelDataV2')) {
-          window.flavorWheelCache =  JSON.parse(window.sessionStorage.getItem('flavorWheelDataV2'));
-          return window.flavorWheelCache;
+        window.flavorWheelCache =  JSON.parse(window.sessionStorage.getItem('flavorWheelDataV2'));
+        return window.flavorWheelCache;
       }
+
+      // check that only one component is making petition to api.
+      if (window.isRequestingCuppingNotes) {
+        await (async () => {
+          return new Promise((res) => {
+            this.resumePromise = () => res(true);
+          });
+        })();
+        // call again the function so it can get cuppingnotes from cache or sessionStorage.
+        return this.requestData();
+      }
+
       // fetch data from api.
+      window.isRequestingCuppingNotes = true;
       const data = await this.fetchData();
 
       if (data && Object.keys(data).length >= 1) {
         window.sessionStorage.setItem('flavorWheelDataV2', JSON.stringify(data));
         window.flavorWheelCache = data;
       }
+      window.isRequestingCuppingNotes = false;
+      window.dispatchEvent(new Event(this.cuppinNotesEventName))
 
       return window.flavorWheelCache;
     },
     /**
+     * finds an object within a given tree element with a given comparison callback.
+     * @since 1.0.19
+     * @param {object} element
+     * @param {function} comparison
+     * @return {object}|{null}
+     */
+    findInTree(element, comparison) {
+      if (comparison(element)) {
+        return element;
+      } else if (element.children != null) {
+        let found = null
+        for (let i=0; found == null && i < element.children.length; i++) {
+          found = this.findInTree(element.children[i], comparison);
+        }
+        return found;
+      }
+      return null;
+    },
+    /**
      * finds selected objects from props value and store it into internal data.
-     * @since 1.0.15
+     * @since 1.0.19
      */
     pushSelected(callback) {
       this.selectedItems.forEach(selected => {
-        let item = this.nodes.find(x => callback(x, selected));
-        if (item) {
-          this.selected.push(item);
-        }
+        let item = this.findInTree(
+          {children: this.cuppingNotes},
+          x => callback(x, selected)
+        );
+        if (item) this.selected.push(item);
       });
     },
     /**
      * depending on field prop it transform elements to objects.
-     * @since 1.0.15
+     * @since 1.0.19
+     */
+    setSelectedTree() {
+      this.selectedTree = [...this.selected];
+      this.selected.forEach(node => {
+        this.selectedTree = this.selectedTree.filter(x => x.ID != node.parent_id);
+      });
+    },
+    /**
+     * depending on field prop it transform elements to objects.
+     * @since 1.0.19
      */
     setSelected() {
       this.selected = [];
       switch (this.field) {
         case 'id':
-          this.pushSelected((x, selected) => x.nodeId === selected);
+          this.pushSelected((x, selected) => x.ID === selected);
           break;
         case 'name':
           this.pushSelected((x, selected) => x.admin_name === selected);
@@ -143,16 +213,16 @@ export default {
           this.pushSelected((x, selected) => x.slug === selected);
           break;
         case 'object':
-          this.pushSelected((x, selected) => x.nodeId === selected.ID);
+          this.pushSelected((x, selected) => x.ID === selected.ID);
           break;
         default:
-          this.pushSelected((x, selected) => x.nodeId === selected);
+          this.pushSelected((x, selected) => x.ID === selected);
           break;
       }
     },
     /**
      * selected nodes format and return formatted data.
-     * @since 1.0.15
+     * @since 1.0.19
      * @return {array}
      */
     selectedNodes() {
@@ -169,5 +239,16 @@ export default {
           return this.selected.map(node => node.nodeId);
       }
     },
+    handleRequestingCuppingNodesEvent() {
+      if (this.resumePromise) this.resumePromise();
+    },
+  },
+  created () {
+    console.log("eventCreated");
+    window.addEventListener(this.cuppinNotesEventName, this.handleRequestingCuppingNodesEvent);
+  },
+  destroyed () {
+    console.log("eventDestroyed");
+    window.removeEventListener(this.cuppinNotesEventName, this.handleRequestingCuppingNodesEvent);
   },
 };
