@@ -71,6 +71,8 @@ export default {
     endTemp: 0,
     endTime: 0,
     originValues: [],
+    history: [],
+    historyIndex: 0,
   }),
   props: {
     /**
@@ -163,6 +165,33 @@ export default {
           (+value.substr(-2) % 60);
         this.currentPoint = currentPoint;
         this.value[0].values[this.currentPointIndex] = this.currentPoint;
+      },
+    },
+    /**
+     * Update minute value format in action panel
+     * @since 1.0.185
+     * @return {object}
+     */
+    lastPointMinutes: {
+      get() {
+        return Math.floor(this.endTime / 60);
+      },
+      set(value) {
+        this.endTime = value * 60 + (this.endTime % 60);
+      },
+    },
+    /**
+     * Update current second value format in action panel
+     * @since 1.0.185
+     * @return {object}
+     */
+    lastPointSeconds: {
+      get() {
+        return (this.endTime % 60).toString().padStart(2, "0");
+      },
+      set(value) {
+        this.endTime =
+          Math.floor(this.endTime / 60) * 60 + (+value.substr(-2) % 60);
       },
     },
     /**
@@ -269,13 +298,31 @@ export default {
      * @since 1.0.185
      */
     validateTemperature() {
-      const originPoint = this.originValues.find(
-        (item) => item.time === this.currentPoint.time
-      );
+      const originPoint = this.originValues[this.currentPointIndex];
       if (this.currentPoint.value > originPoint?.value + 50) {
         this.currentPoint.value = originPoint.value;
       } else if (this.currentPoint.value < originPoint?.value - 50) {
         this.currentPoint.value = originPoint.value;
+      }
+    },
+    /**
+     * Validate time changes
+     * @since 1.0.185
+     */
+    validateTime() {
+      const originPoint = this.originValues[this.currentPointIndex];
+      if (
+        this.currentPointIndex === 0 ||
+        this.currentPointIndex === this.originValues.length - 1
+      ) {
+        this.currentPoint.time = originPoint.time;
+      }
+      const prevPointTime = this.originValues[this.currentPointIndex - 1].time;
+      const nextPointTime = this.originValues[this.currentPointIndex + 1].time;
+      if (this.currentPoint.time >= nextPointTime) {
+        this.currentPoint.time = originPoint.time;
+      } else if (this.currentPoint.time < prevPointTime) {
+        this.currentPoint.time = originPoint.time;
       }
     },
     /**
@@ -284,6 +331,7 @@ export default {
      */
     updateTemperature(e) {
       this.validateTemperature();
+      this.validateTime();
       this.$emit("input", this.value);
       this.renderChart();
     },
@@ -314,6 +362,24 @@ export default {
     temperaturePlus() {
       this.validateTemperature();
       this.currentPoint.value++;
+      this.updateChart();
+    },
+    /**
+     * Click Time Plus button
+     * @since 1.0.185
+     */
+    timePlus() {
+      this.currentPoint.time++;
+      this.validateTime();
+      this.updateChart();
+    },
+    /**
+     * Click Time Minus button
+     * @since 1.0.185
+     */
+    timeMinus() {
+      this.currentPoint.time--;
+      this.validateTime();
       this.updateChart();
     },
     /**
@@ -362,13 +428,22 @@ export default {
      */
     applyCompletionCriteria() {
       const lastIndex = this.value[0].values.length - 1;
+      const maxTime = 60 * 20; // max 20 mins
       if (
         this.endTemp > this.originValues[lastIndex].value + 50 ||
         this.endTemp < this.originValues[lastIndex].value - 50
       ) {
         this.endTemp = this.originValues[lastIndex].value;
+        return;
+      } else {
+        this.value[0].values[lastIndex].value = Number(this.endTemp);
       }
-      this.value[0].values[lastIndex].value = Number(this.endTemp);
+      if (this.endTime > maxTime) {
+        this.endTime = this.originValues[lastIndex].time;
+        return;
+      } else {
+        this.value[0].values[lastIndex].time = Number(this.endTime);
+      }
       this.$emit("input", this.value);
       this.renderChart();
       this.$refs.completionCriteriaRef.toggle();
@@ -409,6 +484,42 @@ export default {
           flip: { behavior: ["left", "right"] },
         },
       });
+    },
+    /**
+     * Update State
+     * @since 1.0.185
+     */
+    saveState(state) {
+      if (this.historyIndex < this.history.length - 1) {
+        this.history.splice(this.historyIndex);
+      }
+      this.history.push(state);
+      this.historyIndex = this.history.length - 1;
+    },
+    /**
+     * Undo event
+     * @since 1.0.185
+     */
+    onUndo() {
+      if (this.historyIndex < 1) {
+        this.value[0].values = this.originValues;
+        this.renderChart();
+      } else {
+        this.historyIndex -= 1;
+        this.value = this.history[this.historyIndex];
+      }
+    },
+    /**
+     * Redo event
+     * @since 1.0.185
+     */
+    onRedo() {
+      if (this.historyIndex >= this.history.length - 1) {
+        return;
+      } else {
+        this.historyIndex += 1;
+        this.value = this.history[this.historyIndex];
+      }
     },
     /**
      * Return tooltip content as html
@@ -847,8 +958,9 @@ export default {
                     const index = series.values.findIndex(
                       (value) => value.x === d.x
                     );
-                    const newValue = [...c.value];
+                    const newValue = _.cloneDeep(c.value);
                     newValue[0].values[index].value = Number(yPoint).toFixed(0);
+                    c.saveState(newValue);
                     c.isPointSelected = false;
                     c.$emit("input", newValue);
                   });
@@ -1053,6 +1165,8 @@ export default {
       this.chargeTemp = this.value[0].values[0].value;
       this.endTemp = this.value[0].values[lastIndex].value;
       this.endTime = this.value[0].values[lastIndex].time;
+      this.history.push(this.value);
+      this.historyIndex = 0;
     }
   },
   watch: {
@@ -1112,7 +1226,9 @@ export default {
           >
           <icon name="ri-time-line" color="secondary" />
           <span class="roast-profile-editor-action-value"
-            >{{ Math.floor(endTime / 60) }}:{{ (endTime % 60).toString().padStart(2, "0") }}</span
+            >{{ Math.floor(endTime / 60) }}:{{
+              (endTime % 60).toString().padStart(2, "0")
+            }}</span
           >
           <icon name="ri-arrow-drop-down-line" color="secondary" />
         </div>
@@ -1155,13 +1271,13 @@ export default {
                 <div class="roast-profile-editor-input-wrapper">
                   <input
                     type="number"
-                    v-model="currentPointMinutes"
+                    v-model="lastPointMinutes"
                     class="roast-profile-editor-minute-input"
                   />
                   <span class="roast-profile-editor-time-divider">:</span>
                   <input
                     type="number"
-                    v-model="currentPointSeconds"
+                    v-model="lastPointSeconds"
                     class="roast-profile-editor-second-input"
                   />
                 </div>
@@ -1197,7 +1313,7 @@ export default {
             <span>°F</span>
           </div>
           <icon name="ri-add-line" color="primary" @click="temperaturePlus" />
-          <icon name="ri-subtract-line" color="primary" />
+          <icon name="ri-subtract-line" color="primary" @click="timeMinus" />
           <div class="roast-profile-editor-input-wrapper">
             <input
               type="number"
@@ -1215,17 +1331,43 @@ export default {
               class="roast-profile-editor-second-input"
             />
           </div>
-          <icon name="ri-add-line" color="primary" />
+          <icon name="ri-add-line" color="primary" @click="timePlus" />
           <div class="roast-profile-editor-delete-point" @click="deletePoint">
             <icon name="ri-delete-bin-line" color="primary" />
             <span class="roast-profile-editor-action-value">Delete Point</span>
           </div>
         </div>
         <div class="roast-profile-editor-undo-redo">
-          <icon name="ri-arrow-go-back-line" color="primary" />
-          <span class="roast-profile-editor-action-value">Undo</span>
-          <icon name="ri-arrow-go-forward-line" color="primary" />
-          <span class="roast-profile-editor-action-value">Redo</span>
+          <div
+            :class="{
+              'roast-profile-editor-disabled':
+                history.length === 1 || historyIndex < 1,
+            }"
+            @click="onUndo"
+          >
+            <icon
+              name="ri-arrow-go-back-line"
+              :color="history.length === 1 || historyIndex < 1 ? '' : 'primary'"
+            />
+            <span class="roast-profile-editor-action-value">Undo</span>
+          </div>
+          <div
+            v-bind:class="{
+              'roast-profile-editor-disabled':
+                !history.length || historyIndex === history.length - 1,
+            }"
+            @click="onRedo"
+          >
+            <icon
+              name="ri-arrow-go-forward-line"
+              :color="
+                !history.length || historyIndex === history.length - 1
+                  ? ''
+                  : 'primary'
+              "
+            />
+            <span class="roast-profile-editor-action-value">Redo</span>
+          </div>
         </div>
       </div>
     </div>
@@ -1301,9 +1443,13 @@ export default {
 }
 .roast-profile-editor-undo-redo {
   display: flex;
-  align-items: center;
+  gap: 1rem;
+}
+.roast-profile-editor-undo-redo > div {
+  display: flex;
   gap: 1rem;
   cursor: pointer;
+  align-items: center;
 }
 .roast-profile-editor-input-wrapper {
   background: #ffffff;
@@ -1510,5 +1656,10 @@ export default {
 
 .roast-profile-editor-line-chart .hidden {
   display: none;
+}
+
+.roast-profile-editor-disabled {
+  cursor: not-allowed;
+  color: #9e9e9e;
 }
 </style>

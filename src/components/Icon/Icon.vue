@@ -33,6 +33,7 @@
             'secondary',
             'success',
             'tertiary',
+            '',
           ].indexOf(value) !== -1;
         },
       },
