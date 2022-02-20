@@ -1,6 +1,6 @@
 <template>
   <div class="flavor-pills-component">
-    <div class="pill" v-for="flavor in selectedTree" :style="{
+    <div class="flavor-pills-component-pill" v-for="flavor in selectedTree" :style="{
         background: flavor.color,
       }">
         {{flavor.name}}
@@ -20,7 +20,7 @@
     position: relative;
     width: 100%;
   }
-  .flavor-pills-component .pill {
+  .flavor-pills-component .flavor-pills-component-pill {
     width: auto;
     display: inline-flex;
     justify-content: center;
@@ -33,7 +33,7 @@
     font-size: 14px;
     margin: 4px;
   }
-  .flavor-pills-component .pill i {
+  .flavor-pills-component .flavor-pills-component-pill i {
     margin-left: 5px;
     cursor: pointer;
   }

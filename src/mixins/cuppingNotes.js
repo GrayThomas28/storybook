@@ -1,5 +1,5 @@
 /**
- * roastLog mixin.
+ * cuppingNotes mixin.
  * it can be used on components that uses cuppingNotes.
  * has methods that helps to get and parse data.
  *
