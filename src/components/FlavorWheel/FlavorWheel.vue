@@ -130,13 +130,14 @@
 
 <script>
   import { sunburst, popUpOnHover } from 'bellwethercoffee-vue-d3-sunburst';
-  import "bellwethercoffee-vue-d3-sunburst/dist/vue-d3-sunburst.css";
+  import 'bellwethercoffee-vue-d3-sunburst/dist/vue-d3-sunburst.css';
   import { Loader } from '../Loader';
+  import cuppingNotesMixin from '../../mixins/cuppingNotes';
 
   /**
    * FlavorWheel Component.
    * @author Bellwether Coffee <https://www.bellwethercoffee.com/>
-   * @version 1.0.1813
+   * @version 1.0.9
    */
   export default {
     name: 'flavor-wheel',
@@ -145,25 +146,8 @@
       loader: Loader,
       popUpOnHover,
     },
+    mixins: [ cuppingNotesMixin ],
     props: {
-      /**
-       * Base url domain (can be changed to switch environments).
-       * @since 1.0.15
-       * @var {string}
-       */
-      apiUrl: {
-        type: String,
-        default: 'https://store.bellwethercoffee.com/',
-      },
-      /**
-       * Endpoint
-       * @since 1.0.15
-       * @var {string}
-       */
-      endpoint: {
-        type: String,
-        default: 'wp-json/bellwether/v2/cupping-notes',
-      },
       /**
        * Container height.
        * @since 1.0.13
@@ -195,18 +179,6 @@
       },
       /**
        *
-       * initial highligthed nodes. not reactive. array[string].
-       * @since 1.0.13
-       * @var {array}
-       */
-      value: {
-        type: Array,
-        default() {
-          return [];
-        },
-      },
-      /**
-       *
        * Allows click events.
        * @since 1.0.13
        * @var {boolean}
@@ -214,16 +186,6 @@
       disabled: {
         type: Boolean,
         default: false,
-      },
-      /**
-       *
-       * Allows click events.
-       * @since 1.0.15
-       * @var {String}
-       */
-      field: {
-        type: String,
-        default: 'id',
       },
       /**
        *
@@ -239,7 +201,7 @@
        *
        * Sorting callback.
        * @since 1.0.15
-       * @var {Function}
+       * @var {function}
        */
       sort: {
         type: Function,
@@ -248,13 +210,37 @@
     },
     data() {
       return {
+        /**
+         * an object that will be filled with cuppingNotes,
+         * this basic structure is compatible with sunburst.
+         * @since 1.0.19
+         * @var {object}
+         */
         data: {name: 'base', children: []},
+        /**
+         * background color depending on the roasterTheme (white or black)
+         * @since 1.0.19
+         * @var {string}
+         */
         nodeBackColor: this.roasterTheme ? '#00000000' : '#ffffff00',
+        /**
+         * is true when getting cuppingNotes.
+         * @since 1.0.19
+         * @var {bool}
+         */
         isLoading: true,
-        nodes: [],
+        /**
+         * current hover tree, node and all the ancestors(parents to the last one) .
+         * @since 1.0.19
+         * @var {array}
+         */
         hoverNodes: [],
-        selected: [],
-        selectedItems: this.value,
+        /**
+         *
+         * current hover node
+         * @since 1.0.19
+         * @var {object}
+         */
         currentNode: {},
       };
     },
@@ -286,6 +272,7 @@
       /**
        * Function to get color value
        * @since 1.0.13
+       * @param {object} data
        * @return {string}
        */
       getColorValue(data) {
@@ -294,6 +281,7 @@
       /**
        * Function to return color value
        * @since 1.0.13
+       * @param {object} color
        * @return {object}
        */
       colorScale(color) {
@@ -302,15 +290,15 @@
       /**
        * parse nodes data that comes from api to use it within the component.
        * @since 1.0.15
+       * @param {object} node
+       * @param {array} path
        * @return {object}
        */
       parseNodes(node, path = []) {
-        const {ID, children, name} = node;
+        const {children, name} = node;
         let currentPath = [...path, name];
-        let nodeObj = {...node, nodeId: ID, children: null, level: path.length};
+        let nodeObj = {...node, children: null, level: path.length};
         nodeObj.id = [...currentPath].reverse().join('-');
-
-        this.nodes.push(nodeObj);
 
         if (children && children.length >= 1) {
           nodeObj.children = [];
@@ -321,7 +309,7 @@
           nodeObj.children = nodeObj.children.sort(this.sort);
         } else {
 
-          if(path.length == 3) {
+          if (path.length == 3) {
             nodeObj.children = [{...nodeObj, children: null, size :1, color: this.nodeBackColor}];
             nodeObj.name = '';
           }
@@ -331,102 +319,22 @@
         return nodeObj;
       },
       /**
-       * fetch data from api.
-       * @since 1.0.15
-       * @return {array}
-       */
-      async fetchData() {
-        try {
-          const response = await fetch( this.apiUrl + this.endpoint, {
-              method: 'GET',
-              headers: {
-                'Content-Type': 'application/json'
-              },
-          } );
-          let data = await response.json();
-
-          return data;
-        } catch (e) {
-          console.error( 'Flavor Wheel: Failed to request cupping notes from Beacon API.', e );
-        }
-      },
-      /**
-       * get data from cache, session or api call, store data.
-       * @since 1.0.15
-       * @return {array}
-       */
-      async requestData() {
-        // Check if we have the data already loaded on window
-        if ( window.flavorWheelCache ) return window.flavorWheelCache;
-
-        // Check if we have the data already loaded on session
-        if ( window.sessionStorage && window.sessionStorage.getItem('flavorWheelDataV2')) {
-            window.flavorWheelCache =  JSON.parse(window.sessionStorage.getItem('flavorWheelDataV2'));
-            return window.flavorWheelCache;
-        }
-        // fetch data from api.
-        const data = await this.fetchData();
-
-        if (data && Object.keys(data).length >= 1) {
-          window.sessionStorage.setItem('flavorWheelDataV2', JSON.stringify(data));
-          window.flavorWheelCache = data;
-        }
-
-        return window.flavorWheelCache;
-      },
-      /**
        * parse data that comes from api.
        * @since 1.0.15
        * @return {object}
        */
       async requestParsedData() {
-        const cuppingNotes = await this.requestData();
+        this.cuppingNotes = await this.requestData();
 
         let dataObj = {name: 'base', children: []};
 
-        cuppingNotes.forEach(node => {
+        this.cuppingNotes.forEach(node => {
           dataObj.children.push(this.parseNodes(node, ['base']));
         });
 
         dataObj.children = dataObj.children.sort(this.sort);
 
         return dataObj;
-      },
-      /**
-       * finds selected objects from props value and store it into internal data.
-       * @since 1.0.15
-       */
-      pushSelected(callback) {
-        this.selectedItems.forEach(selected => {
-          let item = this.nodes.find(x => callback(x, selected));
-          if (item) {
-            this.selected.push(item);
-          }
-        });
-      },
-      /**
-       * depending on field prop it transform elements to objects.
-       * @since 1.0.15
-       */
-      setSelected() {
-        this.selected = [];
-        switch (this.field) {
-          case 'id':
-            this.pushSelected((x, selected) => x.nodeId === selected);
-            break;
-          case 'name':
-            this.pushSelected((x, selected) => x.admin_name === selected);
-            break;
-          case 'slug':
-            this.pushSelected((x, selected) => x.slug === selected);
-            break;
-          case 'object':
-            this.pushSelected((x, selected) => x.nodeId === selected.ID);
-            break;
-          default:
-            this.pushSelected((x, selected) => x.nodeId === selected);
-            break;
-        }
       },
       /**
        * sets highligthed nodes and set into data var.
@@ -438,6 +346,7 @@
       /**
        * set opacity and highligth to nodes througth colors recursively.
        * @since 1.0.15
+       * @param {object} data
        * @return {object}
        */
       highlightNodes(data) {
@@ -450,7 +359,7 @@
         if (data.color) {
           data.color = data.color.slice(0,7);
           if (!this.selected.map(x => x.ID).includes(data.ID)) {
-            if(this.hoverNodes.map(x => x.ID).includes(data.ID)) {
+            if (this.hoverNodes.map(x => x.ID).includes(data.ID)) {
               data.color = data.color + 90;
             } else data.color = data.color + opacity;
           }
@@ -465,30 +374,21 @@
         return data;
       },
       /**
-       * selected nodes format and return formatted data.
-       * @since 1.0.15
-       * @return {array}
-       */
-      selectedNodes() {
-        switch (this.field) {
-          case 'id':
-            return this.selected.map(node => node.nodeId);
-          case 'name':
-            return this.selected.map(node => node.admin_name);
-          case 'slug':
-            return this.selected.map(node => node.slug);
-          case 'object':
-            return this.selected;
-          default:
-            return this.selected.map(node => node.nodeId);
-        }
-      },
-      /**
        * recursively removes nodes and its childrens.
-       * @since 1.0.18
+       * @param {object} node
+       * @since 1.0.19
        */
       removeNodes(node) {
         this.selected = this.selected.filter(x => x.ID !== node.data.ID);
+
+        // this small block sends the parent to the end of the array, so it appears last on pills.
+        if (node && node.data && node.data.parent_id) {
+          let parent = this.selected.find(x => x.ID === Number(node.data.parent_id));
+          if (parent) {
+            this.selected = this.selected.filter(x=> x.ID !== parent.ID);
+            this.selected.push(parent);
+          }
+        }
 
         if (node && node.children && node.children.length > 0) {
           node.children.forEach(children => this.removeNodes(children));
@@ -496,6 +396,7 @@
       },
       /**
        * recursively adds nodes and its parents.
+       * @param {object} node
        * @since 1.0.15
        */
       pushNodes(node) {
@@ -509,6 +410,7 @@
       },
       /**
        * Handles a click node event. Emits event. return selected elements.
+       * @param {object} e
        * @since 1.0.15
        */
       clickNode(e) {
@@ -530,21 +432,23 @@
       },
       /**
        * add a node to the hoverNodes array.
+       * @param {object} node
        * @since 1.0.18
        */
       pushHoverNode(node) {
-        if(node) {
+        if (node) {
           this.hoverNodes.push(node.data);
-          if(node.parent) this.pushHoverNode(node.parent);
+          if (node.parent) this.pushHoverNode(node.parent);
         }
       },
       /**
        * hover current hover node and parents.
+       * @param {object} node
        * @since 1.0.18
        */
-      mouseOverNode(node){
+      mouseOverNode(node) {
         this.hoverNodes = [];
-        if(!this.disabled && node && node.node && node.node.data && node.node.data.ID && this.currentNode.ID !== node.node.data.ID) {
+        if (!this.disabled && node && node.node && node.node.data && node.node.data.ID && this.currentNode.ID !== node.node.data.ID) {
           this.pushHoverNode(node.node)
           this.currentNode = node.node.data;
           this.setUpWheel();
@@ -552,10 +456,11 @@
       },
       /**
        * clean hover nodes.
+       * @param {object} node
        * @since 1.0.18
        */
-      mouseLeave(node){
-        if(this.hoverNodes.length > 0 && !this.disabled) {
+      mouseLeave(node) {
+        if (this.hoverNodes.length > 0 && !this.disabled) {
           this.hoverNodes = [];
           this.setUpWheel();
         }
