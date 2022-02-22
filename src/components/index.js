@@ -10,6 +10,7 @@ export { Confirm } from './Confirm';
 export { Cta } from './Cta';
 export { DockedFooter } from './DockedFooter';
 export { Dropdown, DropdownOption } from './Dropdown';
+export { FlavorPills } from './FlavorPills';
 export { FlavorWheel } from './FlavorWheel';
 export { Icon } from './Icon';
 export { ListItem } from './ListItem';
