@@ -40,7 +40,7 @@
 </style>
 
 <script>
-  import { Loader, Icon } from '../';
+  import { Icon } from './../Icon';
   import cuppingNotesMixin from '../../mixins/cuppingNotes';
   /**
    * FlavorPills Component.
@@ -50,7 +50,6 @@
   export default {
     name: 'flavor-pills',
     components: {
-      Loader,
       Icon,
     },
     mixins: [ cuppingNotesMixin ],
