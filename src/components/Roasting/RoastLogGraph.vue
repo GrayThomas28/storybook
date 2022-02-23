@@ -17,7 +17,7 @@
         ></li>
       </ul>
 
-      <div class="canvas-container">
+      <div class="canvas-container" ref="canvasContainer">
         <div
           id="canvas"
           ref="canvasRef"
@@ -109,44 +109,6 @@
             <span>{{Math.floor(time).toString().padStart(2,'0') + ':00'}}</span>
           </li>
         </ul>
-        <div class="toggle-graphs flex justify-space-between">
-          <button
-            class="inline-flex align-center border-strong"
-            :class="showGraphBean ? ' bg-light border-primary' : ' border-secondary'"
-            @click="toggleShowGraph('showGraphBean')"
-            :disabled="!showGraphRef && !showGraphDrum && !showGraphRoR ? true : false"
-          >
-            <span class="graph-type inline-block bg-alternative"></span>
-            <small><strong>Bean probe</strong></small>
-          </button>
-          <button
-            class="inline-flex align-center border-strong"
-            :class="showGraphRef ? ' bg-light border-primary' : ' border-secondary'"
-            @click="toggleShowGraph('showGraphRef')"
-            :disabled="!showGraphBean && !showGraphDrum && !showGraphRoR ? true : false"
-          >
-            <span class="graph-type inline-block bg-primary"></span>
-            <small><strong>Reference temp</strong></small>
-          </button>
-          <button
-            class="inline-flex align-center border-strong"
-            :class="showGraphDrum ? ' bg-light border-primary' : ' border-secondary'"
-            @click="toggleShowGraph('showGraphDrum')"
-            :disabled="!showGraphBean && !showGraphRef && !showGraphRoR ? true : false"
-          >
-            <span class="graph-type inline-block bg-tertiary"></span>
-            <small><strong>Drum temp</strong></small>
-          </button>
-          <button
-            class="inline-flex align-center border-strong"
-            :class="showGraphRoR ? ' bg-light border-primary' : ' border-secondary'"
-            @click="toggleShowGraph('showGraphRoR')"
-            :disabled="!showGraphBean && !showGraphRef && !showGraphDrum ? true : false"
-          >
-            <span class="graph-type inline-block bg-critical"></span>
-            <small><strong>Rate of rise</strong></small>
-          </button>
-        </div>
       </div>
 
       <ul class="rise-y-axis flex flex-column-reverse color-critical">
@@ -157,6 +119,45 @@
           v-html="$options.filters.degrees(rise)"
         ></li>
       </ul>
+    </div>
+
+    <div class="toggle-graphs flex justify-space-between">
+      <button
+        class="inline-flex align-center border-strong"
+        :class="showGraphBean ? ' bg-light border-primary' : ' border-secondary'"
+        @click="toggleShowGraph('showGraphBean')"
+        :disabled="!showGraphRef && !showGraphDrum && !showGraphRoR ? true : false"
+      >
+        <span class="graph-type inline-block bg-alternative"></span>
+        <small><strong>Bean probe</strong></small>
+      </button>
+      <button
+        class="inline-flex align-center border-strong"
+        :class="showGraphRef ? ' bg-light border-primary' : ' border-secondary'"
+        @click="toggleShowGraph('showGraphRef')"
+        :disabled="!showGraphBean && !showGraphDrum && !showGraphRoR ? true : false"
+      >
+        <span class="graph-type inline-block bg-primary"></span>
+        <small><strong>Reference temp</strong></small>
+      </button>
+      <button
+        class="inline-flex align-center border-strong"
+        :class="showGraphDrum ? ' bg-light border-primary' : ' border-secondary'"
+        @click="toggleShowGraph('showGraphDrum')"
+        :disabled="!showGraphBean && !showGraphRef && !showGraphRoR ? true : false"
+      >
+        <span class="graph-type inline-block bg-tertiary"></span>
+        <small><strong>Drum temp</strong></small>
+      </button>
+      <button
+        class="inline-flex align-center border-strong"
+        :class="showGraphRoR ? ' bg-light border-primary' : ' border-secondary'"
+        @click="toggleShowGraph('showGraphRoR')"
+        :disabled="!showGraphBean && !showGraphRef && !showGraphDrum ? true : false"
+      >
+        <span class="graph-type inline-block bg-critical"></span>
+        <small><strong>Rate of rise</strong></small>
+      </button>
     </div>
 
     <button class="flex align-center justify-center landscape-view">
@@ -292,6 +293,9 @@
     line-height: 1;
     padding: 3px 22px 1px;
   }
+  .roast-log-graph-container {
+    width: 100%;
+  }
   /* Time axis */
   .roast-log-graph-container .time-x-axis {
     position: relative;
@@ -325,15 +329,27 @@
     }
   }
   /* Toggle Graphs Buttons */
+  .toggle-graphs {
+    padding: 25px 45px;
+  }
   .toggle-graphs button {
     padding: 7.5px 11.5px;
   }
   .toggle-graphs button:disabled {
     opacity: .3;
   }
-  @media only screen and (max-width: 700px) {
+  @media only screen and (max-width: 500px) {
     .toggle-graphs {
       display: none;
+    }
+  }
+  @media only screen and (max-width: 700px) {
+    .toggle-graphs {
+      flex-wrap: wrap;
+    }
+    .toggle-graphs button {
+      width: 45%;
+      margin: 10px 0;
     }
   }
   .landscape-view {
@@ -442,7 +458,6 @@
         pixelPerSecond: 1,
         slope: undefined,
         reference: undefined,
-        timeXAxisInMinutes: 0,
 
         pointsBean: [],
         pointsDrum: [],
@@ -466,6 +481,20 @@
         tempRoR: undefined,
 
         resizeId: '',
+        /**
+         *
+         * Container canvas width. will be updated depending on data.
+         * @since 1.0.19
+         * @var {number}|{null}
+         */
+        canvasWidth: null,
+        /**
+         *
+         * Last canvas width. it's a helper to know that width change after render updates.
+         * @since 1.0.19
+         * @var {number}|{null}
+         */
+        lastCanvasWidth: null,
       };
     },
     computed: {
@@ -477,12 +506,33 @@
       canvasStyle() {
         return {
           minWidth: this.minWidth+'px',
+          ...(this.canvasWidth ? {width: this.canvasWidth+'px'} : {}),
         };
+      },
+      /**
+       * Get minutes to show on X axis, below the graph.
+       * @since 1.0.19
+       * @return {number}
+       */
+      timeXAxisInMinutes() {
+        return (
+          this.measurements
+          && this.measurements.at(-1)
+          && this.measurements.at(-1).time
+        ) ? Math.ceil(this.measurements.at(-1).time / 60) : 0;
+      },
+      /**
+       * Represents the value of timeXAxisInMinutes in seconds.
+       * @since 1.0.19
+       * @return {number}
+       */
+      timeAxisInSeconds() {
+        return this.timeXAxisInMinutes * 60;
       },
     },
     watch: {
       'roastLog.measurements': {
-        handler(newValue){
+        handler(newValue) {
           this.parseMeasurements(newValue);
         }
       },
@@ -491,9 +541,7 @@
       /**
        * Returns value with the degree symbol.
        * @since 1.0.15
-       *
        * @param {mixed} value
-       *
        * @return {string}
        */
       degrees(value) {
@@ -521,46 +569,36 @@
             ? this.reference.normalizeSteps(JSON.parse(this.roastLog.measurements))
             : this.reference.normalizeSteps(this.roastLog.profile.profile);
         }
-        this.getGraphPoints();
+        this.drawCanvas();
       },
       /**
        * Return graph points for each graph
        * @since 1.0.15
        */
       getGraphPoints() {
-        const canvas = this.$refs.canvasRef;
-        const chart = this.$refs.chart;
         let newPointsBean = [];
         let newPointsDrum = [];
         let newPointsRor = [];
         let newPointsRef = [];
 
-        // Get minutes to show on X axis, below the graph.
-        this.timeXAxisInMinutes = Math.ceil(this.measurements.at(-1).time / 60);
-
-        if ( chart ) {
-          const chartWidth = chart.clientWidth;
-          const timeAxisInSeconds = this.timeXAxisInMinutes * 60;
-
-          // If chartWidth > timeAxisInSeconds calculate how many pixels
-          // represent 1 second on the time axis
-          if ( chartWidth >= timeAxisInSeconds ) {
-            this.pixelPerSecond = chartWidth / timeAxisInSeconds;
-          }
-
-          Object.keys(this.measurements).forEach(e => {
-            newPointsBean.push(`${this.pixelPerSecond * this.measurements[e].time}, ${Math.round(this.measurements[e].temp)}`);
-
-            newPointsDrum.push(`${this.pixelPerSecond * this.measurements[e].time}, ${Math.round(this.measurements[e].skin)}`);
-
-            newPointsRor.push(`${this.pixelPerSecond * this.measurements[e].time}, ${100 + Math.round(this.measurements[e].riseRate)}`);
-          });
-
-          if ( this.calculatedReference && this.calculatedReference.length )
-            this.calculatedReference.forEach((step) => {
-              newPointsRef.push(`${this.pixelPerSecond * step.time}, ${Math.round(step.temp)}`);
-            });
+        // If chartWidth > timeAxisInSeconds calculate how many pixels
+        // represent 1 second on the time axis
+        if ( this.$refs.chart && this.$refs.chart.clientWidth >= this.timeAxisInSeconds ) {
+          this.pixelPerSecond = this.$refs.chart.clientWidth / this.timeAxisInSeconds;
         }
+
+        Object.keys(this.measurements).forEach(e => {
+          newPointsBean.push(`${this.pixelPerSecond * this.measurements[e].time}, ${Math.round(this.measurements[e].temp)}`);
+
+          newPointsDrum.push(`${this.pixelPerSecond * this.measurements[e].time}, ${Math.round(this.measurements[e].skin)}`);
+
+          newPointsRor.push(`${this.pixelPerSecond * this.measurements[e].time}, ${100 + Math.round(this.measurements[e].riseRate)}`);
+        });
+
+        if ( this.calculatedReference && this.calculatedReference.length )
+          this.calculatedReference.forEach((step) => {
+            newPointsRef.push(`${this.pixelPerSecond * step.time}, ${Math.round(step.temp)}`);
+          });
 
         this.pointsBean = newPointsBean;
         this.pointsDrum = newPointsDrum;
@@ -568,8 +606,22 @@
         this.pointsRef = newPointsRef;
       },
       /**
+       * change the size of the canvas to match the window responsiveness.
+       * @since 1.0.19
+       */
+      drawCanvas() {
+        this.canvasWidth = this.$refs.chart && (
+          this.timeAxisInSeconds
+          && !isNaN(this.timeAxisInSeconds)
+          && this.$refs.canvasContainer
+          && this.$refs.canvasContainer.clientWidth
+          && this.$refs.canvasContainer.clientWidth < this.timeAxisInSeconds
+        ) ? this.timeAxisInSeconds : null;
+      },
+      /**
        * Display hover-axis onMouseMove, show current time + current temp
        * @since 1.0.15
+       * @param {object} e (Event)
        */
       onMouseMove(e) {
         this.showHover = true;
@@ -627,6 +679,7 @@
       /**
        * Toggle visibility for each graph
        * @since 1.0.15
+       * @param {string} graph
        */
       toggleShowGraph(graph) {
         if ( graph === 'showGraphBean' ) {
@@ -643,7 +696,7 @@
        * call parse measurements if is valid. (set up and draw grap)
        * @since 1.0.18
        */
-      setUpGraph(){
+      setUpGraph() {
         if (this.roastLog && this.roastLog.measurements) {
           this.parseMeasurements();
         }
@@ -652,7 +705,7 @@
        * Function that handle resize of the window.
        * @since 1.0.18
        */
-      handleResize(){
+      handleResize() {
         clearTimeout(this.resizeId);
         this.resizeId = setTimeout(() => {
           this.setUpGraph();
@@ -668,5 +721,14 @@
     mounted() {
       this.setUpGraph();
     },
+    updated() {
+      this.$nextTick(() => {
+        // re-render graph points only if size changed.
+        if (this.$refs.chart && this.lastCanvasWidth !== this.$refs.chart.clientWidth) {
+          this.lastCanvasWidth = this.$refs.chart.clientWidth;
+          this.getGraphPoints();
+        }
+      })
+    }
   };
 </script>
