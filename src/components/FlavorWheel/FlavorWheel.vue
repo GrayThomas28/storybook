@@ -14,6 +14,7 @@
         :getCategoryForColor="getColorValue"
         :colorScale="colorScale"
         @clickNode="clickNode"
+        @touchend.native.prevent="touchend"
         @mouseOverNode="mouseOverNode"
         @mouseLeave="mouseLeave"
         @rootChanged="change"
@@ -410,18 +411,36 @@
       },
       /**
        * Handles a click node event. Emits event. return selected elements.
-       * @param {object} e
-       * @since 1.0.15
+       * @param {object} node
+       * @since 1.0.19
        */
-      clickNode(e) {
+      handleClickNode(node){
         if (!this.disabled) {
-          if (this.selected.find(x => x.ID === e.node.data.ID)) {
-            this.removeNodes(e.node);
-          } else this.pushNodes(e.node);
+          if (this.selected.find(x => x.ID === node.data.ID)) {
+            this.removeNodes(node);
+          } else this.pushNodes(node);
 
           this.setUpWheel();
           this.$emit('input', this.selectedNodes());
         }
+      },
+      /**
+       * click handler.
+       * select or unselect wheel nodes.
+       * @param {object} e (event)
+       * @since 1.0.19
+       */
+      clickNode(e) {
+        this.handleClickNode(e.node);
+      },
+      /**
+       * touchend event handler 'click' for mobile.
+       * select or unselect wheel nodes.
+       * @param {object} e (event)
+       * @since 1.0.19
+       */
+      touchend(e) {
+        this.handleClickNode(e.target.__data__);
       },
       /**
        * Handles flavor wheel change event.
