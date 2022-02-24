@@ -414,7 +414,7 @@
        * @param {object} node
        * @since 1.0.19
        */
-      handleClickNode(node){
+      handleClickNode(node) {
         if (!this.disabled) {
           if (this.selected.find(x => x.ID === node.data.ID)) {
             this.removeNodes(node);
