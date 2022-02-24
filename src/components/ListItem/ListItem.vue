@@ -10,13 +10,10 @@
         display: flex;
         padding: 1.7rem 1.9rem;
     }
-    .web-theme .list .list-item:nth-child(even) {
+    .web-theme .list-item:hover {
         background-color: #F5F5F5;
     }
-    .web-theme .list-item:hover {
-        background-color: #92D2E6;
-    }
-    .web-theme .list .list-item:hover:nth-child(even) {
+    .web-theme .list-item:active {
         background-color: #92D2E6;
     }
 </style>
