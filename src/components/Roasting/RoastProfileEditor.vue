@@ -401,9 +401,10 @@ export default {
         (value) => value.time === this.currentPoint.time
       );
       this.value[0].values.splice(index, 1);
+      const newHistoryValue = _.cloneDeep(this.value);
+      this.saveState(newHistoryValue);
       this.originValues.splice(index, 1);
-      this.$emit("input", this.value);
-      this.renderChart();
+      this.$emit("input", newHistoryValue);
       this.isPointSelected = false;
     },
     /**
@@ -418,8 +419,9 @@ export default {
         this.chargeTemp = this.originValues[0].value;
       }
       this.value[0].values[0].value = Number(this.chargeTemp);
-      this.$emit("input", this.value);
-      this.renderChart();
+      const newValue = _.cloneDeep(this.value);
+      this.saveState(newValue);
+      this.$emit("input", newValue);
       this.$refs.chargeTempRef.toggle();
     },
     /**
@@ -444,8 +446,9 @@ export default {
       } else {
         this.value[0].values[lastIndex].time = Number(this.endTime);
       }
-      this.$emit("input", this.value);
-      this.renderChart();
+      const newValue = _.cloneDeep(this.value);
+      this.$emit("input", newValue);
+      this.saveState(newValue);
       this.$refs.completionCriteriaRef.toggle();
     },
     /**
@@ -486,14 +489,15 @@ export default {
       });
     },
     /**
-     * Update State
+     * Save current state
      * @since 1.0.185
      */
     saveState(state) {
+      const newState = _.cloneDeep(state)
       if (this.historyIndex < this.history.length - 1) {
-        this.history.splice(this.historyIndex);
+        this.history.splice(this.historyIndex + 1);
       }
-      this.history.push(state);
+      this.history.push(newState);
       this.historyIndex = this.history.length - 1;
     },
     /**
@@ -502,7 +506,7 @@ export default {
      */
     onUndo() {
       if (this.historyIndex < 1) {
-        this.value[0].values = this.originValues;
+        this.value = this.history[0];
         this.renderChart();
       } else {
         this.historyIndex -= 1;
@@ -1089,7 +1093,7 @@ export default {
           }
         });
       function onAddPoint() {
-        const newValue = [...c.value];
+        const newValue = _.cloneDeep(c.value);
         const addPointNewData = {
           time: parseInt(addPointValueX),
           value: parseInt(addPointValueY),
@@ -1104,6 +1108,7 @@ export default {
         c.currentPointIndex = addPointIndex + 1;
         c.isPointSelected = true;
         c.addPointClicked = false;
+        c.saveState(newValue);
         c.$emit("input", newValue);
         setTimeout(() => {
           /**
@@ -1165,7 +1170,8 @@ export default {
       this.chargeTemp = this.value[0].values[0].value;
       this.endTemp = this.value[0].values[lastIndex].value;
       this.endTime = this.value[0].values[lastIndex].time;
-      this.history.push(this.value);
+      const initialHistoryValue = _.cloneDeep(this.value);
+      this.history.push(initialHistoryValue);
       this.historyIndex = 0;
     }
   },
