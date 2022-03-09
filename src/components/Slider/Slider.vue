@@ -162,7 +162,7 @@
     },
     data() {
       return {
-        currentPosition: 0,
+        currentPosition: this.value ? this.value : 0,
       };
     },
     computed: {
@@ -309,13 +309,7 @@
       },
     },
     mounted() {
-      this.slideElements[0].classList.add('active');
-      // set currentPosition in case we have a value and it's valid.
-      if (this.value && this.value > 0 && this.value < this.slides.length) {
-          this.currentPosition = this.value - 1;
-          // next will set up all the classes on the slides.
-          this.next();
-      }
+      this.slideElements[this.currentPosition].classList.add('active');
     },
   };
 </script>
