@@ -22,8 +22,8 @@
           id="canvas"
           ref="canvasRef"
           class="canvas bg-light"
-          @mousemove="this.onMouseMove"
-          @mouseleave="this.onMouseLeave"
+          @mousemove="onMouseMove"
+          @mouseleave="onMouseLeave"
           :style="canvasStyle"
         >
           <div class="canvas-grid">
@@ -75,33 +75,6 @@
               :points="this.pointsBean"
             />
           </svg>
-          <div
-            v-if="showHover"
-            id="hover-axis"
-            class="flex direction-column align-center justify-space-between hover-axis"
-          >
-            <ul class="flex flex-wrap current-temperature">
-              <li v-if="showGraphBean && showTempBean" class="flex align-center">
-                <span class="graph-type inline-block bg-alternative"></span>
-                <small><strong>{{Math.round(this.tempBean)}}° (Bean)</strong></small>
-              </li>
-              <li v-if="showGraphDrum && showTempDrum" class="flex align-center">
-                <span class="graph-type inline-block bg-tertiary"></span>
-                <small><strong>{{Math.round(this.tempDrum)}}° (Drum)</strong></small>
-              </li>
-              <li v-if="showGraphRef && showTempRef" class="flex align-center">
-                <span class="graph-type inline-block bg-primary"></span>
-                <small><strong>305° (Ref)</strong></small>
-              </li>
-              <li v-if="showGraphRoR && showTempRoR" class="flex align-center">
-                <span class="graph-type inline-block bg-critical"></span>
-                <small><strong>{{Math.round(this.tempRoR)}}° (RoR)</strong></small>
-              </li>
-            </ul>
-            <button class="current-time">
-              <small><strong>{{this.roastTime}}</strong></small>
-            </button>
-          </div>
         </div>
         <ul class="time-x-axis flex align-self-stretch">
           <li class="ref-start">00:00</li>
@@ -119,6 +92,33 @@
           v-html="$options.filters.degrees(rise)"
         ></li>
       </ul>
+      <div
+        v-if="showHover"
+        id="hover-axis"
+        class="flex direction-column align-center justify-space-between hover-axis"
+      >
+        <ul class="flex flex-wrap current-temperature" ref="currentTemperatureRef">
+          <li v-if="showGraphBean && showTempBean" class="flex align-center">
+            <span class="graph-type inline-block bg-alternative"></span>
+            <small><strong>{{Math.round(this.tempBean)}}° (Bean)</strong></small>
+          </li>
+          <li v-if="showGraphDrum && showTempDrum" class="flex align-center">
+            <span class="graph-type inline-block bg-tertiary"></span>
+            <small><strong>{{Math.round(this.tempDrum)}}° (Drum)</strong></small>
+          </li>
+          <li v-if="showGraphRef && showTempRef" class="flex align-center">
+            <span class="graph-type inline-block bg-primary"></span>
+            <small><strong>305° (Ref)</strong></small>
+          </li>
+          <li v-if="showGraphRoR && showTempRoR" class="flex align-center">
+            <span class="graph-type inline-block bg-critical"></span>
+            <small><strong>{{Math.round(this.tempRoR)}}° (RoR)</strong></small>
+          </li>
+        </ul>
+        <button class="current-time">
+          <small><strong>{{this.roastTime}}</strong></small>
+        </button>
+      </div>
     </div>
 
     <div class="toggle-graphs flex justify-space-between">
@@ -174,6 +174,7 @@
     position: relative;
     height: auto !important;
     overflow: hidden;
+    padding: 26px 0;
   }
   /* Temp (left) + rise (right) axis */
   .roast-log-graph .temp-y-axis,
@@ -241,9 +242,12 @@
     transform: scaleY(-1);
   }
   .roast-log-graph .chart polyline {
-    stroke-width: 4px;
+    stroke-width: 2px;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+  .roast-log-graph .chart polyline#graph-ref {
+    stroke-width: 4px;
   }
   /* Graph Type */
   .graph-type {
@@ -259,7 +263,7 @@
     top: 0;
     left: 0;
     width: 230px;
-    height: 100%;
+    height: 555px;
     transform: translate(-50%, 0);
     pointer-events: none;
   }
@@ -272,10 +276,11 @@
     position: absolute;
     top: 0;
     left: calc(50% - 2px);
-    width: 2px;
+    width: 3px;
     height: 100%;
     content: '';
-    border: 2px dashed #BDBDBD;
+    background-image: linear-gradient(to bottom, #ccc 0%, #BDBDBD 50%, transparent 50%);
+    background-size: 1px 10px;
   }
   .hover-axis .current-temperature,
   .hover-axis .current-time  {
@@ -284,6 +289,7 @@
   }
   .hover-axis .current-temperature {
     padding: 3px 10px 2px;
+    width: 100%;
   }
   .hover-axis .current-temperature li {
     width: 105px;
@@ -627,9 +633,28 @@
         this.showHover = true;
 
         const hoverAxis = document.getElementById('hover-axis');
+        // offsetx plus the spacing on indicators's size on the left.
+        let letfOffsetX = Number(e.offsetX) + 45;
+        // offset minus horizontal scroll if exists
+        if (this.$refs.canvasContainer && this.$refs.canvasContainer.scrollLeft > 0)
+          letfOffsetX -= this.$refs.canvasContainer.scrollLeft;
 
         if ( hoverAxis != null ) {
-          hoverAxis.style.left = e.offsetX + 'px';
+          hoverAxis.style.left = letfOffsetX + 'px';
+          // temperature hover section will stay on the border instead of hiding.
+          if (
+            this.$refs.currentTemperatureRef
+            && (e.offsetX - this.$refs.canvasContainer.scrollLeft) < 75
+          ) {
+              this.$refs.currentTemperatureRef.style.marginLeft =  150 - ((e.offsetX - this.$refs.canvasContainer.scrollLeft) *2) +'px';
+          } else if (
+            this.$refs.currentTemperatureRef
+            && this.$refs.canvasRef
+            && letfOffsetX > (this.$refs.canvasContainer.offsetWidth - 75)
+          ) {
+              let marginRightAdded = 150 - ((this.$refs.canvasContainer.offsetWidth - (e.offsetX - this.$refs.canvasContainer.scrollLeft)) * 2 );
+              this.$refs.currentTemperatureRef.style.marginRight = marginRightAdded > 0 ?  marginRightAdded+'px' : 0;
+          }
 
           // Display current time
           this.roastTime = new Date(0);
@@ -637,7 +662,7 @@
           this.roastTime = this.roastTime.toISOString().replace(/.*(\d{2}:\d{2}).*/, "$1");
 
           if ( hoverAxis != null ) {
-            hoverAxis.style.left = e.offsetX + 'px';
+            hoverAxis.style.left = letfOffsetX + 'px';
 
             // Display current time
             this.roastTime = new Date(0);
