@@ -174,7 +174,7 @@
     position: relative;
     height: auto !important;
     overflow: hidden;
-    padding: 26px 0;
+    padding: 26px 0 0 0;
   }
   /* Temp (left) + rise (right) axis */
   .roast-log-graph .temp-y-axis,
