@@ -122,7 +122,7 @@
    * Slider Component.
    * @author Bellwether Coffee <https://www.bellwethercoffee.com/>
    * @version 1.0.19
-   * 
+   *
    * @link https://codepen.io/vaishak101/pen/KKywedb
    */
   export default {
@@ -169,7 +169,7 @@
       /**
        * Returns the DOM style to be applied to the slides container.
        * @since 1.0.19
-       * 
+       *
        * @return {object}
        */
       slidesStyle() {
@@ -180,7 +180,7 @@
       /**
        * Returns the list of slide components found.
        * @since 1.0.19
-       * 
+       *
        * @return {array}
        */
       slides() {
@@ -191,7 +191,7 @@
       /**
        * Returns the list of slide DOM elements found.
        * @since 1.0.19
-       * 
+       *
        * @return {array}
        */
       slideElements() {
@@ -202,7 +202,7 @@
       /**
        * Returns the maximum position allowed to display.
        * @since 1.0.19
-       * 
+       *
        * @return {int}
        */
       maxPosition() {
@@ -211,7 +211,7 @@
       /**
        * Returns the DOM styles to apply to button icons.
        * @since 1.0.19
-       * 
+       *
        * @return {object}
        */
       iconStyle() {
@@ -223,7 +223,7 @@
       /**
        * Returns the DOM styles to apply to buttons.
        * @since 1.0.19
-       * 
+       *
        * @return {object}
        */
       buttonStyle() {
@@ -237,20 +237,33 @@
        * Watches for parent index change and slides to new index.
        * @since 1.0.19
        */
-      value() {
+      value(newValue, prev) {
         if (this.value < 0 || this.value >= this.slides.length) {
           this.$emit('input', this.currentPosition);
         } else {
-          let prevSlide = this.currentPosition;
-          this.currentPosition = this.value;
-          this.slideElements[this.currentPosition].classList.add('right-slide');
-          this.slideElements[this.currentPosition].classList.add('active');
-          this.slideElements[prevSlide].classList.add('prev-slide');
-          this.slideElements[prevSlide].classList.add('left-slide-out');
+          if (newValue > this.currentPosition) {
+            this.currentPosition = newValue > 0 ? newValue - 1  : 0;
+            this.next();
+          } else if (newValue < this.currentPosition) {
+            this.currentPosition = newValue < this.slides.length - 1 ? newValue + 1  : this.slides - 1;
+            this.prev();
+          }
         }
       },
     },
     methods: {
+      /**
+       * clean all classes on the slides items.
+       * @since 1.0.19
+       */
+      setClasses() {
+        this.slideElements.forEach((slide) => slide.classList.remove('prev-slide'));
+        this.slideElements.forEach((slide) => slide.classList.remove('left-slide-out'));
+        this.slideElements.forEach((slide) => slide.classList.remove('right-slide-out'));
+        this.slideElements.forEach((slide) => slide.classList.remove('right-slide'));
+        this.slideElements.forEach((slide) => slide.classList.remove('left-slide'));
+        this.slideElements.forEach((slide) => slide.classList.remove('active'));
+      },
       /**
        * Moves to the previous slide.
        * @since 1.0.19
@@ -263,12 +276,7 @@
         }
         let prevSlide;
         this.currentPosition == this.maxPosition ? (prevSlide = 0) : (prevSlide = this.currentPosition + 1);
-        this.slideElements.forEach((slide) => slide.classList.remove('prev-slide'));
-        this.slideElements.forEach((slide) => slide.classList.remove('left-slide-out'));
-        this.slideElements.forEach((slide) => slide.classList.remove('right-slide-out'));
-        this.slideElements.forEach((slide) => slide.classList.remove('right-slide'));
-        this.slideElements.forEach((slide) => slide.classList.remove('left-slide'));
-        this.slideElements.forEach((slide) => slide.classList.remove('active'));
+        this.setClasses();
         this.slideElements[this.currentPosition].classList.add('left-slide');
         this.slideElements[this.currentPosition].classList.add('active');
         this.slideElements[prevSlide].classList.add('prev-slide');
@@ -287,16 +295,10 @@
         } else {
           this.currentPosition++;
         }
-        let prevSlide;
-        this.currentPosition == 0
-          ? (prevSlide = this.maxPosition)
-          : (prevSlide = this.currentPosition - 1);
-        this.slideElements.forEach((slide) => slide.classList.remove('prev-slide'));
-        this.slideElements.forEach((slide) => slide.classList.remove('left-slide-out'));
-        this.slideElements.forEach((slide) => slide.classList.remove('right-slide-out'));
-        this.slideElements.forEach((slide) => slide.classList.remove('right-slide'));
-        this.slideElements.forEach((slide) => slide.classList.remove('left-slide'));
-        this.slideElements.forEach((slide) => slide.classList.remove('active'));
+        let prevSlide = this.currentPosition == 0
+          ? this.maxPosition
+          : this.currentPosition - 1;
+        this.setClasses();
         this.slideElements[this.currentPosition].classList.add('right-slide');
         this.slideElements[this.currentPosition].classList.add('active');
         this.slideElements[prevSlide].classList.add('prev-slide');
@@ -307,7 +309,7 @@
       },
     },
     mounted() {
-      this.slideElements[0].classList.add('active');
+      this.slideElements[this.currentPosition].classList.add('active');
     },
   };
 </script>
