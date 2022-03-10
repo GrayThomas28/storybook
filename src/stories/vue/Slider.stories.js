@@ -112,3 +112,30 @@ export const Import = () => ({
     </code>
   `,
 });
+
+export const ExampleStartingInTwoAndVmodel = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { Slider, Slide },
+  data() {
+    return {
+      sliderNumber: 2,
+    };
+  },
+  template: `
+    <div style="width:100;">
+      <label>Slide Number</label>
+      <input type="number" v-model.number="sliderNumber" />
+      <slider height="${ args.height }" buttonHeight="${ args.buttonHeight }" v-model="sliderNumber">
+        <slide>
+          <div style="background: url('https://iso.500px.com/wp-content/uploads/2015/07/landscapers_cover.jpeg'); width:100%; height:400px;background-position: center;background-size: cover;"></div>
+        </slide>
+        <slide>
+          <div style="background: url('https://iso.500px.com/wp-content/uploads/2016/03/stock-photo-137144955.jpg'); width:100%; height:400px;background-position: center;background-size: cover;"></div>
+        </slide>
+        <slide>
+          <div style="background: url('https://iso.500px.com/wp-content/uploads/2014/06/W4A2827-1-3000x2000.jpg'); width:100%; height:400px;background-position: center;background-size: cover;"></div>
+        </slide>
+      </slider>
+    </div>
+  `,
+});
