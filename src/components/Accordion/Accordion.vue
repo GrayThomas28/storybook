@@ -1,6 +1,6 @@
 <template>
   <details class="accordion accordion-component">
-    <summary class="accordion-summary" v-if="title">
+    <summary class="accordion-summary" v-if="title || this.$slots.title">
       <slot name="title"></slot>
     </summary>
     <div class="accordion-content">
