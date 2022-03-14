@@ -160,3 +160,32 @@ export const RoasterThemeRoastProfileCard = (args, { argTypes }) => ({
     </div>
   `,
 });
+export const DummyBean = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { RoastProfileCard },
+  data() {
+    return {
+      dummy: {
+        _id: 123,
+        name: 'Custom roast profile',
+        roastLevel: 5,
+        beanData: {
+          name: 'Custom bean',
+          cover: {
+            mime: 'image/jpg',
+            type: 'image',
+            subtype: 'jpg',
+            url: 'https://cdn.shopify.com/s/files/1/0049/7644/3503/articles/farm-to-cup1_1200x.progressive.jpg',
+          },
+          is_dummy: true,
+        },
+      },
+    };
+  },
+  template: `
+    <div>
+      <p>When a bean has its <span class="bg-primary color-secondary" style="padding: 1px 5px;">is_dummy</span> property set to <span class="bg-primary color-secondary" style="padding: 1px 5px;">true</span>, only the roast profile name is considered for as the title.</p>
+      <roast-profile-card :roast-profile="dummy" roastLevelTitle="Dark"></roast-profile-card>
+    </div>
+  `,
+});
