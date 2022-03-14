@@ -60,7 +60,7 @@
    * Roast profile list display component.
    * 
    * @author Bellwether Coffee <https://www.bellwethercoffee.com/>
-   * @version 1.0.0
+   * @version 1.0.1821
    */
   export default {
     name: 'roast-profile-list',
