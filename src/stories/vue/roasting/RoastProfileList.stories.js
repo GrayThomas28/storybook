@@ -82,6 +82,12 @@ export default {
         type: 'text',
       },
     },
+    roastProfileLevelTitles: {
+      description: 'Roast profiles level titles array (for custom string titles).',
+      control: {
+        type: 'array',
+      },
+    },
     /**
      * Slots
      */
@@ -144,6 +150,21 @@ export default {
             url: 'https://static.reuters.com/resources/r/?m=02&d=20190703&t=2&i=1404056642&r=LYNXNPEF6210U&w=800',
           }
         },
+      },
+      {
+        _id: 657,
+        name: 'Custom profile',
+        roastLevel: 4,
+        beanData: {
+          name: 'Custom bean',
+          cover: {
+            mime: 'image/jpg',
+            type: 'image',
+            subtype: 'jpg',
+            url: 'https://i.pinimg.com/736x/d9/d1/ab/d9d1abf76791a872cc889045189f82ee.jpg',
+          },
+          is_dummy: true,
+        },
       }
     ],
     type: 'secondary',
@@ -154,6 +175,7 @@ export default {
     attachmentHeight: '120px',
     attachmentSize: '',
     default: 'Start Roast',
+    roastProfileLevelTitles: [],
   },
 };
 
@@ -185,12 +207,27 @@ export const RoasterThemeRoastProfileList = (args, { argTypes }) => ({
   `,
 });
 
-export const WebThemeRoastProfileList = (args, { argTypes }) => ({
+export const CustomProfileLevels = (args, { argTypes }) => ({
   props: Object.keys(argTypes),
   components: { RoastProfileList },
+  data() {
+    return {
+      levelTitles: [
+        'Very soft',
+        'Soft',
+        'Normal blend',
+        'Blend',
+        'Strong',
+        'Very strong',
+        'Super strong',
+        'Up to the moon',
+      ],
+    };
+  },
   template: `
     <div class="web-theme" style="margin: -3rem -2rem; padding: 3rem 2rem;">
-      <roast-profile-list v-bind="$props">
+      <p>The example below uses property <span class="bg-primary color-secondary" style="padding: 1px 5px;">roast-profile-level-titles</span> to replace the title of the roast level for custom string, it is great for localization.</p>
+      <roast-profile-list v-bind="$props" :roast-profile-level-titles="levelTitles">
         ${ args.default }
       </roast-profile-list>
     </div>
