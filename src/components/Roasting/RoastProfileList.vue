@@ -23,6 +23,7 @@
         :is-hidden="enableSelection && showSelectionAsHidden && isRoastProfileHidden(roastProfile._id)"
         :attachment-height="attachmentHeight"
         :attachment-size="attachmentSize"
+        :roast-level-title="getProfileLevelTitle(roastProfile.roastLevel)"
         @roast="onRoast"
       ><slot></slot></roast-profile-card>
     </div>
@@ -59,7 +60,7 @@
    * Roast profile list display component.
    * 
    * @author Bellwether Coffee <https://www.bellwethercoffee.com/>
-   * @version 1.0.0
+   * @version 1.0.1821
    */
   export default {
     name: 'roast-profile-list',
@@ -176,6 +177,17 @@
         type: String,
         default: undefined,
       },
+      /**
+       * Roast profile level string definitions.
+       * @since 1.0.1821
+       * @var {array}
+       */
+      roastProfileLevelTitles: {
+        type: Array,
+        default() {
+          return [];
+        },
+      },
     },
     data() {
       return {
@@ -224,6 +236,23 @@
         return this.selectedRoastProfiles.find((id) => {
           return id === roastProfileId;
         }) !== undefined;
+      },
+      /**
+       * Returns the string definition for a roast level.
+       * @since 1.0.1821
+       * 
+       * @param {int} roastLevel
+       * 
+       * @return {string}|{undefined}
+       */
+      getProfileLevelTitle(roastLevel) {
+        return roastLevel === undefined
+          || isNaN(roastLevel)
+          || this.roastProfileLevelTitles === undefined
+          || this.roastProfileLevelTitles.length === 0
+          || roastLevel >= this.roastProfileLevelTitles.length
+            ? undefined
+            : this.roastProfileLevelTitles[roastLevel];
       },
     },
   };
