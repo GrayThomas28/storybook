@@ -100,7 +100,7 @@
    * Roast profile card display component.
    *
    * @author Bellwether Coffee <https://www.bellwethercoffee.com/>
-   * @version 1.0.14
+   * @version 1.0.1821
    */
   export default {
     name: 'roast-profile-card',
@@ -279,7 +279,7 @@
        */
       profileCardTitle() {
         var title = [];
-        if (this.beanName)
+        if (this.beanName && !this.beanIsDummy)
           title.push(this.beanName);
         if (this.roastProfile.name) {
           if (title.length)
@@ -296,6 +296,15 @@
        */
       beanCover() {
         return this.roastProfile.beanData && this.roastProfile.beanData.cover ? this.roastProfile.beanData.cover : undefined;
+      },
+      /**
+       * Returns bean is dummy flag.
+       * @since 1.0.1821
+       *
+       * @return {bool}
+       */
+      beanIsDummy() {
+        return this.roastProfile.beanData && this.roastProfile.beanData.is_dummy ? true : false;
       },
     },
     methods: {
