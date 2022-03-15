@@ -31,6 +31,36 @@ export default {
         type: 'text',
       },
     },
+    showToggles: {
+      description: 'When true it will show toogles, default is true.',
+      control: {
+        type: 'boolean',
+      },
+    },
+    showBean: {
+      description: 'When true it shows the Bean curve.',
+      control: {
+        type: 'boolean',
+      },
+    },
+    showDrum: {
+      description: 'When true it shows the Drum curve.',
+      control: {
+        type: 'boolean',
+      },
+    },
+    showRef: {
+      description: 'When true it shows the Ref curve.',
+      control: {
+        type: 'boolean',
+      },
+    },
+    showRoR: {
+      description: 'When true it shows the RoR curve.',
+      control: {
+        type: 'boolean',
+      },
+    },
   },
   args: {
     roastLog: {
