@@ -18,29 +18,6 @@
     width: 100%;
     min-height: 52px;
   }
-  .toolbar .segment {
-    border-top: none;
-    border-left: none;
-    border-right: none;
-    border-bottom: none;
-    background-color: transparent;
-  }
-  .toolbar .segment li {
-    font-size: 1.6rem;
-    font-weight: 400;
-    border-bottom: 4px solid transparent;
-  }
-  .toolbar .segment li:hover {
-    border-bottom: 4px solid #E0E0E0;
-    background-color: transparent;
-    color: #000;
-  }
-  .toolbar .segment li.active {
-    border-bottom: 4px solid #000;
-    background-color: transparent;
-    color: #000;
-    font-weight: 600;
-  }
   .toolbar ul.toolbar-actions {
     display: flex;
   }
@@ -128,7 +105,7 @@
       /**
        * Returns toolbar main element's CSS classes.
        * @since 1.0.5
-       * 
+       *
        * @return {array}
        */
       css() {
@@ -144,7 +121,7 @@
       /**
        * Returns container element's CSS classes.
        * @since 1.0.5
-       * 
+       *
        * @return {array}
        */
       containerCss() {

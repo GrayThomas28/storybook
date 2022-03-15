@@ -1,4 +1,5 @@
 import Segment from '../../components/Segment/Segment.vue';
+import Toolbar from '../../components/Toolbar/Toolbar.vue';
 
 export default {
   title: 'Vue/Segment',
@@ -77,5 +78,36 @@ export const Import = () => ({
     <code>
       <span class="code-pink">import</span> <span class="code-yellow">{</span> Segment <span class="code-yellow">}</span> <span class="code-pink">from</span> <span class="code-yellow">'@bellwethercoffee/roasted-vue'</span>;
     </code>
+  `,
+});
+
+export const WithToolbarComponent = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { Toolbar, Segment },
+  template: `
+    <div class="web-theme">
+      <p>
+        segment will look like this within a toolbar.
+      </p>
+      <toolbar v-bind="$props">
+        <segment :options="['Tab 1', 'Tab 2']"/>
+      </toolbar>
+    </div>
+  `,
+});
+
+export const SemengtToolbarStyle = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { Toolbar, Segment },
+  template: `
+    <segment :options="['Tab 1', 'Tab 2', 'Tab 3']" type="toolbar"/>
+  `,
+});
+
+export const SemengtAlternativeStyle = (args, { argTypes }) => ({
+  props: Object.keys(argTypes),
+  components: { Toolbar, Segment },
+  template: `
+    <segment :options="['Tab 1', 'Tab 2', 'Tab 3']" type="alternative"/>
   `,
 });
