@@ -47,28 +47,28 @@
           </div>
           <svg id="chart" ref="chart" class="chart">
             <polyline
-              v-if="showGraphRoR"
+              v-if="showGraphRoR && showRoR"
               id="graph-ror"
               class="border-critical"
               fill="none"
               :points="this.pointsRor"
             />
             <polyline
-              v-if="showGraphDrum"
+              v-if="showGraphDrum && showDrum"
               id="graph-drum"
               class="border-tertiary"
               fill="none"
               :points="this.pointsDrum"
             />
             <polyline
-              v-if="showGraphRef"
+              v-if="showGraphRef && showRef"
               id="graph-ref"
               class="border-primary"
               fill="none"
               :points="this.pointsRef"
             />
             <polyline
-              v-if="showGraphBean"
+              v-if="showGraphBean && showBean"
               id="graph-bean"
               class="border-alternative"
               fill="none"
@@ -98,19 +98,19 @@
         class="flex direction-column align-center justify-space-between hover-axis"
       >
         <ul class="flex flex-wrap current-temperature" ref="currentTemperatureRef">
-          <li v-if="showGraphBean && showTempBean" class="flex align-center">
+          <li v-if="showGraphBean && showTempBean && showBean" class="flex align-center">
             <span class="graph-type inline-block bg-alternative"></span>
             <small><strong>{{Math.round(this.tempBean)}}° (Bean)</strong></small>
           </li>
-          <li v-if="showGraphDrum && showTempDrum" class="flex align-center">
+          <li v-if="showGraphDrum && showTempDrum && showDrum" class="flex align-center">
             <span class="graph-type inline-block bg-tertiary"></span>
             <small><strong>{{Math.round(this.tempDrum)}}° (Drum)</strong></small>
           </li>
-          <li v-if="showGraphRef && showTempRef" class="flex align-center">
+          <li v-if="showGraphRef && showTempRef && showRef" class="flex align-center">
             <span class="graph-type inline-block bg-primary"></span>
             <small><strong>305° (Ref)</strong></small>
           </li>
-          <li v-if="showGraphRoR && showTempRoR" class="flex align-center">
+          <li v-if="showGraphRoR && showTempRoR && showRoR" class="flex align-center">
             <span class="graph-type inline-block bg-critical"></span>
             <small><strong>{{Math.round(this.tempRoR)}}° (RoR)</strong></small>
           </li>
@@ -121,7 +121,7 @@
       </div>
     </div>
 
-    <div class="toggle-graphs flex justify-space-between">
+    <div class="toggle-graphs flex justify-space-between" v-if="showToggles">
       <button
         class="inline-flex align-center border-strong"
         :class="showGraphBean ? ' bg-light border-primary' : ' border-secondary'"
@@ -447,6 +447,51 @@
       minWidth: {
         type: [String,Number],
         default: 780,
+      },
+      /**
+       * When true it shows the toogle buttons.
+       * @since 1.0.19
+       * @var {boolean}
+       */
+      showToggles: {
+        type: Boolean,
+        default: true,
+      },
+      /**
+       * When true it shows the Bean curve.
+       * @since 1.0.19
+       * @var {boolean}
+       */
+      showBean: {
+        type: Boolean,
+        default: true,
+      },
+      /**
+       * When true it shows the Drum curve.
+       * @since 1.0.19
+       * @var {boolean}
+       */
+      showDrum: {
+        type: Boolean,
+        default: true,
+      },
+      /**
+       * When true it shows the Ref curve.
+       * @since 1.0.19
+       * @var {boolean}
+       */
+      showRef: {
+        type: Boolean,
+        default: true,
+      },
+      /**
+       * When true it shows the RoR curve.
+       * @since 1.0.19
+       * @var {boolean}
+       */
+      showRoR: {
+        type: Boolean,
+        default: true,
       },
     },
     data() {
