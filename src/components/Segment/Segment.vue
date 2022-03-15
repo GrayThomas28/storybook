@@ -1,5 +1,5 @@
 <template>
-  <ul class="segment">
+  <ul :class="`segment${type ? ` segment-${type}` : ''}`">
     <li
       v-for="(item, tab) in options"
       :key="item.id"
@@ -40,6 +40,21 @@
           return [];
         }
       },
+      /**
+       * style of segment.
+       * @since 1.0.19
+       * @var {string}
+       */
+      type: {
+        type: String,
+        default: undefined,
+        validator: (value) => {
+          return [
+              'alternative',
+              'toolbar',
+          ].indexOf(value) !== -1;
+        },
+      },
     },
     data() {
       return {
@@ -64,9 +79,9 @@
       /**
        * Returns the list of css classes to assign to a segment tab.
        * @since 1.0.0
-       * 
+       *
        * @param {mixed} tab
-       * 
+       *
        * @return {array}
        */
       getTabCss( tab )
@@ -81,7 +96,7 @@
       /**
        * Selects a tab within the segment and emit events.
        * @since 1.0.0
-       * 
+       *
        * @param {mixed} tab
        */
       selectTab( tab ) {
