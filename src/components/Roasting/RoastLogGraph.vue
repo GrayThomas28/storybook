@@ -108,7 +108,7 @@
           </li>
           <li v-if="showGraphRef && showTempRef && showRef" class="flex align-center">
             <span class="graph-type inline-block bg-primary"></span>
-            <small><strong>305° (Ref)</strong></small>
+            <small><strong>{{Math.round(this.tempDrum)}}° (Ref)</strong></small>
           </li>
           <li v-if="showGraphRoR && showTempRoR && showRoR" class="flex align-center">
             <span class="graph-type inline-block bg-critical"></span>
@@ -615,10 +615,14 @@
         this.slope = new Slope(this.measurements);
         this.measurements = this.slope.measurements;
         if (this.roastLog.profile && this.roastLog.profile.profile) {
-          this.reference = new RoastReference();
-          this.calculatedReference = typeof this.roastLog.profile.profile === 'string'
-            ? this.reference.normalizeSteps(JSON.parse(this.roastLog.measurements))
-            : this.reference.normalizeSteps(this.roastLog.profile.profile);
+          if (typeof this.roastLog.profile.profile === 'string')
+            this.roastLog.profile.profile = JSON.parse(this.roastLog.profile.profile);
+          if (typeof this.roastLog.profile.profile.profile === 'string')
+            this.roastLog.profile.profile.profile = JSON.parse(this.roastLog.profile.profile.profile);
+          if (this.roastLog.profile.profile.profile.steps) {
+            this.reference = new RoastReference();
+            this.calculatedReference = this.reference.normalizeSteps(this.roastLog.profile.profile.profile.steps);
+          }
         }
         this.drawCanvas();
       },
