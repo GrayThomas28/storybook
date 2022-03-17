@@ -108,7 +108,7 @@
           </li>
           <li v-if="showGraphRef && showTempRef && showRef" class="flex align-center">
             <span class="graph-type inline-block bg-primary"></span>
-            <small><strong>{{Math.round(this.tempDrum)}}° (Ref)</strong></small>
+            <small><strong>{{Math.round(this.tempRef)}}° (Ref)</strong></small>
           </li>
           <li v-if="showGraphRoR && showTempRoR && showRoR" class="flex align-center">
             <span class="graph-type inline-block bg-critical"></span>
@@ -580,6 +580,32 @@
       timeAxisInSeconds() {
         return this.timeXAxisInMinutes * 60;
       },
+      /**
+      * Returns the profile inside profile unencripted,
+      * this contains data of the bean and the profile steps.
+      * @since 1.0.19
+      *
+      * @return {object}|{undefined}
+      */
+      profileProfile() {
+        if (!this.roastLog.profile) return undefined;
+        return  typeof this.roastLog.profile.profile === 'string'
+          ? JSON.parse(this.roastLog.profile.profile) : this.roastLog.profile.profile;
+      },
+      /**
+      * Return profile of the steps unencripted.
+      * this can be found here.
+      * profile -> profile(encripted) -> profile(encripted).
+      * it contains the steps as an array and preheat info.
+      * @since 1.0.19
+      *
+      * @return {object}|{undefined}
+      */
+      profileProfileProfile() {
+        if (!this.profileProfile.profile) return undefined;
+        return (typeof this.profileProfile.profile === 'string')
+          ? JSON.parse(this.profileProfile.profile) : this.profileProfile.profile;
+      }
     },
     watch: {
       'roastLog.measurements': {
@@ -614,15 +640,9 @@
         this.measurements = this.riseRate.measurements;
         this.slope = new Slope(this.measurements);
         this.measurements = this.slope.measurements;
-        if (this.roastLog.profile && this.roastLog.profile.profile) {
-          if (typeof this.roastLog.profile.profile === 'string')
-            this.roastLog.profile.profile = JSON.parse(this.roastLog.profile.profile);
-          if (typeof this.roastLog.profile.profile.profile === 'string')
-            this.roastLog.profile.profile.profile = JSON.parse(this.roastLog.profile.profile.profile);
-          if (this.roastLog.profile.profile.profile.steps) {
-            this.reference = new RoastReference();
-            this.calculatedReference = this.reference.normalizeSteps(this.roastLog.profile.profile.profile.steps);
-          }
+        if (this.profileProfileProfile && this.profileProfileProfile.steps) {
+          this.reference = new RoastReference();
+          this.calculatedReference = this.reference.normalizeSteps(this.profileProfileProfile.steps);
         }
         this.drawCanvas();
       },
@@ -738,6 +758,14 @@
                 if ( this.measurements[measurement].time === currentTime ) {
                   this.tempRoR = this.measurements[measurement].riseRate;
                 }
+              }
+
+            }
+            if (this.showGraphRef) {
+              for ( let point in this.calculatedReference ) {
+                if ( this.calculatedReference[point].time <= currentTime ) {
+                  this.tempRef = this.calculatedReference[point].temp;
+                } else break;
               }
             }
           }
