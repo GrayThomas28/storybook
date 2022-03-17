@@ -28,7 +28,6 @@
     flex: 1;
     padding: 5px 8px;
     color: white;
-    font-family: Avenir Next;
     font-weight: 600;
     font-size: 14px;
     margin: 4px;

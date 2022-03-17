@@ -570,7 +570,12 @@
           this.measurements
           && this.measurements.at(-1)
           && this.measurements.at(-1).time
-        ) ? Math.ceil(this.measurements.at(-1).time / 60) : 0;
+        ) ? Math.ceil(this.measurements.at(-1).time / 60) : (
+          this.profile
+          && this.profile.steps
+          && this.profile.steps.at(-1)
+          && this.profile.steps.at(-1).time
+        ) ? Math.ceil(this.profile.steps.at(-1).time / 60) : 0;
       },
       /**
        * Represents the value of timeXAxisInMinutes in seconds.
@@ -621,17 +626,19 @@
     },
     methods: {
       /**
-       * set measurements and set points on the graph.
-       * @since 1.0.15
+       * set measurements, steps, and set points on the graph.
+       * @since 1.0.19
        */
-      parseMeasurements() {
-        this.measurements = typeof this.roastLog.measurements === 'string'
-          ? JSON.parse(this.roastLog.measurements)
-          : this.roastLog.measurements;
-        this.riseRate = new RiseRate(this.measurements);
-        this.measurements = this.riseRate.measurements;
-        this.slope = new Slope(this.measurements);
-        this.measurements = this.slope.measurements;
+      setUpGraph() {
+        if (this.roastLog && this.roastLog.measurements) {
+          this.measurements = typeof this.roastLog.measurements === 'string'
+            ? JSON.parse(this.roastLog.measurements)
+            : this.roastLog.measurements;
+          this.riseRate = new RiseRate(this.measurements);
+          this.measurements = this.riseRate.measurements;
+          this.slope = new Slope(this.measurements);
+          this.measurements = this.slope.measurements;
+        }
         if (this.profile && this.profile.steps) {
           this.reference = new RoastReference();
           this.calculatedReference = this.reference.normalizeSteps(this.profile.steps);
@@ -653,14 +660,13 @@
         if ( this.$refs.chart && this.$refs.chart.clientWidth >= this.timeAxisInSeconds ) {
           this.pixelPerSecond = this.$refs.chart.clientWidth / this.timeAxisInSeconds;
         }
-
-        Object.keys(this.measurements).forEach(e => {
-          newPointsBean.push(`${this.pixelPerSecond * this.measurements[e].time}, ${Math.round(this.measurements[e].temp)}`);
-
-          newPointsDrum.push(`${this.pixelPerSecond * this.measurements[e].time}, ${Math.round(this.measurements[e].skin)}`);
-
-          newPointsRor.push(`${this.pixelPerSecond * this.measurements[e].time}, ${100 + Math.round(this.measurements[e].riseRate)}`);
-        });
+        if (this.measurements) {
+          Object.keys(this.measurements).forEach(e => {
+            newPointsBean.push(`${this.pixelPerSecond * this.measurements[e].time}, ${Math.round(this.measurements[e].temp)}`);
+            newPointsDrum.push(`${this.pixelPerSecond * this.measurements[e].time}, ${Math.round(this.measurements[e].skin)}`);
+            newPointsRor.push(`${this.pixelPerSecond * this.measurements[e].time}, ${100 + Math.round(this.measurements[e].riseRate)}`);
+          });
+        }
 
         if ( this.calculatedReference && this.calculatedReference.length )
           this.calculatedReference.forEach((step) => {
@@ -784,15 +790,6 @@
           this.showGraphDrum = !this.showGraphDrum;
         } else if ( graph === 'showGraphRoR' ) {
           this.showGraphRoR = !this.showGraphRoR;
-        }
-      },
-      /**
-       * call parse measurements if is valid. (set up and draw grap)
-       * @since 1.0.18
-       */
-      setUpGraph() {
-        if (this.roastLog && this.roastLog.measurements) {
-          this.parseMeasurements();
         }
       },
       /**
