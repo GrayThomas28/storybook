@@ -581,18 +581,6 @@
         return this.timeXAxisInMinutes * 60;
       },
       /**
-      * Returns the profile inside profile unencripted,
-      * this contains data of the bean and the profile steps.
-      * @since 1.0.19
-      *
-      * @return {object}|{undefined}
-      */
-      profileProfile() {
-        if (!this.roastLog.profile) return undefined;
-        return  typeof this.roastLog.profile.profile === 'string'
-          ? JSON.parse(this.roastLog.profile.profile) : this.roastLog.profile.profile;
-      },
-      /**
       * Return profile of the steps unencripted.
       * this can be found here.
       * profile -> profile(encripted) -> profile(encripted).
@@ -601,10 +589,14 @@
       *
       * @return {object}|{undefined}
       */
-      profileProfileProfile() {
-        if (!this.profileProfile.profile) return undefined;
-        return (typeof this.profileProfile.profile === 'string')
-          ? JSON.parse(this.profileProfile.profile) : this.profileProfile.profile;
+      profile() {
+        if (!this.roastLog.profile) return undefined;
+        let profileProfile = typeof this.roastLog.profile.profile === 'string'
+          ? JSON.parse(this.roastLog.profile.profile) : this.roastLog.profile.profile;
+
+        if (!profileProfile.profile) return undefined;
+        return (typeof profileProfile.profile === 'string')
+          ? JSON.parse(profileProfile.profile) : profileProfile.profile;
       }
     },
     watch: {
@@ -640,9 +632,9 @@
         this.measurements = this.riseRate.measurements;
         this.slope = new Slope(this.measurements);
         this.measurements = this.slope.measurements;
-        if (this.profileProfileProfile && this.profileProfileProfile.steps) {
+        if (this.profile && this.profile.steps) {
           this.reference = new RoastReference();
-          this.calculatedReference = this.reference.normalizeSteps(this.profileProfileProfile.steps);
+          this.calculatedReference = this.reference.normalizeSteps(this.profile.steps);
         }
         this.drawCanvas();
       },
