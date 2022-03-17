@@ -108,7 +108,7 @@
           </li>
           <li v-if="showGraphRef && showTempRef && showRef" class="flex align-center">
             <span class="graph-type inline-block bg-primary"></span>
-            <small><strong>305° (Ref)</strong></small>
+            <small><strong>{{Math.round(this.tempRef)}}° (Ref)</strong></small>
           </li>
           <li v-if="showGraphRoR && showTempRoR && showRoR" class="flex align-center">
             <span class="graph-type inline-block bg-critical"></span>
@@ -580,6 +580,24 @@
       timeAxisInSeconds() {
         return this.timeXAxisInMinutes * 60;
       },
+      /**
+      * Return profile of the steps unencripted.
+      * this can be found here.
+      * profile -> profile(encripted) -> profile(encripted).
+      * it contains the steps as an array and preheat info.
+      * @since 1.0.19
+      *
+      * @return {object}|{undefined}
+      */
+      profile() {
+        if (!this.roastLog.profile) return undefined;
+        let profileProfile = typeof this.roastLog.profile.profile === 'string'
+          ? JSON.parse(this.roastLog.profile.profile) : this.roastLog.profile.profile;
+
+        if (!profileProfile.profile) return undefined;
+        return (typeof profileProfile.profile === 'string')
+          ? JSON.parse(profileProfile.profile) : profileProfile.profile;
+      }
     },
     watch: {
       'roastLog.measurements': {
@@ -614,11 +632,9 @@
         this.measurements = this.riseRate.measurements;
         this.slope = new Slope(this.measurements);
         this.measurements = this.slope.measurements;
-        if (this.roastLog.profile && this.roastLog.profile.profile) {
+        if (this.profile && this.profile.steps) {
           this.reference = new RoastReference();
-          this.calculatedReference = typeof this.roastLog.profile.profile === 'string'
-            ? this.reference.normalizeSteps(JSON.parse(this.roastLog.measurements))
-            : this.reference.normalizeSteps(this.roastLog.profile.profile);
+          this.calculatedReference = this.reference.normalizeSteps(this.profile.steps);
         }
         this.drawCanvas();
       },
@@ -734,6 +750,14 @@
                 if ( this.measurements[measurement].time === currentTime ) {
                   this.tempRoR = this.measurements[measurement].riseRate;
                 }
+              }
+
+            }
+            if (this.showGraphRef) {
+              for ( let point in this.calculatedReference ) {
+                if ( this.calculatedReference[point].time <= currentTime ) {
+                  this.tempRef = this.calculatedReference[point].temp;
+                } else break;
               }
             }
           }
