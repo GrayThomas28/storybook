@@ -1,50 +1,7 @@
 <script>
 import _ from "lodash";
 import Popper from "popper.js";
-import { scaleTime, scaleLinear, scaleOrdinal } from "d3-scale";
-import { line } from "d3-shape";
-import { select, selectAll, mouse } from "d3-selection";
-import { bisector, extent, max } from "d3-array";
-import { axisBottom, axisLeft } from "d3-axis";
-import { schemeCategory10 } from "d3-scale-chromatic";
-import { transition } from "d3-transition";
-import { timeParse, timeFormat } from "d3-time-format";
-import { format as d3format } from "d3-format";
-import {
-  timeSecond,
-  timeMinute,
-  timeHour,
-  timeDay,
-  timeMonth,
-  timeWeek,
-  timeYear,
-} from "d3-time";
-const d3 = {
-  select,
-  selectAll,
-  mouse,
-  bisector,
-  extent,
-  max,
-  axisBottom,
-  axisLeft,
-  transition,
-  timeParse,
-  timeFormat,
-  timeSecond,
-  timeMinute,
-  timeHour,
-  timeDay,
-  timeMonth,
-  timeWeek,
-  timeYear,
-  line,
-  schemeCategory10,
-  scaleTime,
-  scaleLinear,
-  scaleOrdinal,
-  format: d3format,
-};
+import * as d3 from "d3";
 import BtnPrevious from "../BtnPrevious/BtnPrevious.vue";
 import Popover from "../Popover/Popover.vue";
 import Icon from "./../Icon/Icon.vue";
@@ -493,7 +450,7 @@ export default {
      * @since 1.0.185
      */
     saveState(state) {
-      const newState = _.cloneDeep(state)
+      const newState = _.cloneDeep(state);
       if (this.historyIndex < this.history.length - 1) {
         this.history.splice(this.historyIndex + 1);
       }
@@ -616,7 +573,7 @@ export default {
        * remove previously rendered, if any
        * @since 1.0.185
        */
-      d3.select(`#${chartId} svg`).remove();
+      d3.select(`#${chartId} svg.roast-profile-editor-content`).remove();
       d3.select(`#${chartId} div`).remove();
       tooltip.html("");
 
@@ -753,7 +710,8 @@ export default {
         .append("path")
         .attr("class", "roast-profile-editor-line")
         .attr("d", (d) => drawLine(d))
-        .style("stroke", "#00C5FF");
+        .style("stroke", "#000000")
+        .style("stroke-width", "1.5px");
 
       /**
        * Tooltip reference point
@@ -764,8 +722,102 @@ export default {
         .append("div")
         .attr("class", "roast-profile-editor-tooltip-ref");
 
-      /* init once, reuse popper */
-      let tooltipPopper;
+      /**
+       * @private
+       * Drag Events
+       */
+      const dragPoint = d3.drag().on("end", dragEnded).on("drag", dragged);
+
+      /**
+       * @private
+       * Dragging Event
+       */
+      function dragged(event, d) {
+        const isRendered =
+          event.sourceEvent.srcElement.classList.value.includes(
+            "roast-profile-editor-overlay"
+          );
+        const newPosX = isRendered ? event.x - 60 : event.x;
+        const newValue = _.cloneDeep(c.value);
+
+        if (c.isPointSelected) {
+          // The first and last points in the graph shouldn't be moved.
+          if (
+            c.currentPointIndex === 0 ||
+            c.currentPointIndex === newValue[0].values.length - 1
+          )
+            return;
+          // The minimum time interval between two points is 10 seconds
+          if (
+            newValue[0].values[c.currentPointIndex + 1].time - 10 >
+              xScale.invert(newPosX) &&
+            10 + Number(newValue[0].values[c.currentPointIndex - 1].time) <
+              xScale.invert(newPosX)
+          ) {
+            newValue[0].values[c.currentPointIndex].time = xScale
+              .invert(newPosX)
+              .toFixed(0);
+            const newPosY = yScale(newValue[0].values[c.currentPointIndex].value);  // y value is fixed because it's only horizontal scrolling
+            c.$emit("input", newValue);
+            c.currentPoint = newValue[0].values[c.currentPointIndex];
+            drawSelectedDot(newPosX, newPosY)
+          }
+        }
+      }
+      /**
+       * @private
+       * Drag End Event
+       */
+      function dragEnded(event) {
+        // Remove existing drag render
+        d3.selectAll(`#${chartId} svg.roast-profile-editor-content-drag-render`).remove();
+        // Save event only when there is a time value change
+        if (event.x - event.subject.x > 0) {
+          c.isPointSelected = false;
+          const newValue = _.cloneDeep(c.value);
+          c.saveState(newValue);
+        }
+      }
+
+      /**
+        * Draw selected dot
+        * @since 1.0.185
+        */
+      function drawSelectedDot(x, y) {
+        // Remove existing drag renders
+        d3.select(`#${chartId} svg.roast-profile-editor-content-drag-render`).remove();
+        d3.select(`#${chartId} g.roast-profile-editor-graph-drag-render`).remove();
+        /**
+        * Set SVG for Drag function
+        * @since 1.0.185
+        */
+        const svg = d3
+          .select(`#${chartId}`)
+          .append("svg")
+          .attr("width", width + margin.left + margin.right + "px")
+          .attr("height", height + margin.top + margin.bottom + "px")
+          .attr("class", "roast-profile-editor-content-drag-render");
+
+        /**
+        * position Drag g element
+        * @since 1.0.185
+        */
+        const gr = svg
+          .append("g")
+          .attr("id", "roast-profile-editor-graph-drag-render")
+          .attr("transform", `translate(${margin.left}, ${margin.top})`);
+        /**
+        * Render Drag point
+        * @since 1.0.185
+        */
+        gr.append('g').append("circle")
+          .attr("class", "roast-profile-editor-dot-drag")
+          .attr("cx", x)
+          .attr("cy", y)
+          .attr("r", circleRadius + 1.9)
+          .attr("fill", "#000000")
+          .style("cursor", "pointer")
+      }
 
       /**
        * @private
@@ -792,6 +844,7 @@ export default {
       let addPointValueX;
       let addPointValueY;
       let addPointIndex;
+      let tooltipPopper;
       overlay
         .attr("class", "roast-profile-editor-overlay")
         .attr("width", width)
@@ -801,7 +854,7 @@ export default {
          * Mouse move event
          */
         .on("mousemove", function () {
-          const [mouseX, mouseY] = d3.mouse(this);
+          const [mouseX, mouseY] = d3.pointer(event, g.node());
           const xPoint = xScale.invert(mouseX);
           const yPoint = yScale.invert(mouseY);
           const focusDataPoints = []; /* all dots on focused xAxis */
@@ -859,8 +912,7 @@ export default {
              * @since 1.0.185
              */
             g.selectAll(".roast-profile-editor-add-point-hover").remove();
-            g.append("g")
-              .append("circle")
+            g.append("circle")
               .attr("class", "roast-profile-editor-add-point-hover")
               .attr("cx", xScale(xPoint))
               .attr("cy", yScale(yPoint))
@@ -869,9 +921,10 @@ export default {
               .style("stroke", "black") // border color black
               .style("stroke-width", "1.93139px") // Border width
               .style("cursor", "pointer") // cursor
-              .on("click", function (event) {
+              .on("click", function () {
                 onAddPoint();
-              });
+              })
+              .call(dragPoint);
           }
 
           /**
@@ -890,8 +943,7 @@ export default {
              * Draw a circle on focus point
              * @since 1.0.185
              */
-            g.append("g")
-              .append("circle")
+            g.append("circle")
               .attr("class", "roast-profile-editor-dot-hover")
               .attr("cx", xScale(d.x))
               .attr("cy", yScale(d.y))
@@ -900,10 +952,10 @@ export default {
               .style("stroke", "black") // border color
               .style("stroke-width", "1.93139px") // Border width
               .style("cursor", "pointer") // cursor
+              .call(dragPoint)
               .on("click", function (event) {
                 c.isPointSelected = true;
-                const [mouseX, mouseY] = d3.mouse(this);
-                const yPoint = yScale.invert(mouseY);
+                const [mouseX, mouseY] = d3.pointer(event, g.node());
                 const index = series.values.findIndex(
                   (value) => value.x === d.x
                 );
@@ -922,19 +974,6 @@ export default {
                 g.selectAll(
                   ".roast-profile-editor-select-option-scope"
                 ).remove();
-
-                /**
-                 * Fill the selected circle when clicking it
-                 * @since 1.0.185
-                 */
-                g.append("g")
-                  .append("circle")
-                  .attr("class", "roast-profile-editor-dot-selected")
-                  .attr("cx", xScale(d.x))
-                  .attr("cy", yScale(d.y))
-                  .attr("r", circleRadius + 1.9)
-                  .attr("fill", "#000000")
-                  .style("cursor", "pointer");
 
                 /**
                  * Draw the possible point scope
@@ -956,9 +995,15 @@ export default {
                   .attr("rx", 12)
                   .style("opacity", ".2")
                   .style("cursor", "pointer")
-                  .on("click", function () {
-                    const [mouseX, mouseY] = d3.mouse(this);
+                  .style("pointer-events", "all")
+                  .on("click", function (event) {
+                    /**
+                     * Click event on selection scope rect
+                     * @since 1.0.185
+                     */
+                    const [mouseX, mouseY] = d3.pointer(event, g.node());
                     const yPoint = yScale.invert(mouseY);
+                    const xPoint = xScale.invert(mouseX);
                     const index = series.values.findIndex(
                       (value) => value.x === d.x
                     );
@@ -968,6 +1013,20 @@ export default {
                     c.isPointSelected = false;
                     c.$emit("input", newValue);
                   });
+
+                /**
+                 * Fill the selected circle when clicking it
+                 * @since 1.0.185
+                 */
+                g.append("circle")
+                  .attr("class", "roast-profile-editor-dot-selected")
+                  .attr("cx", xScale(d.x))
+                  .attr("cy", yScale(d.y))
+                  .attr("r", circleRadius + 1.9)
+                  .attr("fill", "#000000")
+                  .style("cursor", "pointer")
+                  .style("pointer-events", "all")
+                  .call(dragPoint);
               });
 
             /**
@@ -1052,7 +1111,7 @@ export default {
          * Mouse out event
          */
         .on("mouseout", function () {
-          const [mouseX, mouseY] = d3.mouse(this);
+          const [mouseX, mouseY] = d3.pointer(event, g.node());
           const maxWidth = overlay.node().getAttribute("width");
           const maxHeight = overlay.node().getAttribute("height");
           /**
@@ -1092,6 +1151,10 @@ export default {
             onAddPoint();
           }
         });
+      /**
+       * @private
+       * Add point event
+       */
       function onAddPoint() {
         const newValue = _.cloneDeep(c.value);
         const addPointNewData = {
@@ -1115,19 +1178,21 @@ export default {
            * Fill the selected circle when clicking it
            * @since 1.0.185
            */
-          d3.select("#roast-profile-editor-graph")
+          const newG = d3.select("#roast-profile-editor-graph");
+          newG
             .append("circle")
             .attr("class", "roast-profile-editor-dot-selected")
             .attr("cx", xScale(addPointNewData.time))
             .attr("cy", yScale(addPointNewData.value))
             .attr("r", circleRadius + 1.9)
             .attr("fill", "#000000")
-            .style("cursor", "pointer");
+            .style("cursor", "pointer")
+            .style("pointer-events", "all");
           /**
            * Draw the possible point scope
            * @since 1.0.185
            */
-          d3.select("#roast-profile-editor-graph")
+          newG
             .append("rect")
             .attr("class", "roast-profile-editor-select-option-scope")
             .attr("fill", "#9E9E9E")
@@ -1144,8 +1209,8 @@ export default {
             .attr("rx", 12)
             .style("opacity", ".2")
             .style("cursor", "pointer")
-            .on("click", function () {
-              const [mouseX, mouseY] = d3.mouse(this);
+            .on("click", function (e) {
+              const [mouseX, mouseY] = d3.pointer(e, newG.node());
               const yPoint = yScale.invert(mouseY);
               const index = c.value[0].values.findIndex(
                 (value) => value.time === addPointNewData.time
@@ -1161,7 +1226,7 @@ export default {
   },
   mounted() {
     /**
-     * rerender chart
+     * rerender chart when the component mounted
      */
     this.renderChart();
     if (this.value[0] && this.value[0].values) {
@@ -1176,6 +1241,9 @@ export default {
     }
   },
   watch: {
+    /**
+     * setup intial values and rerender chart when the value is changed
+     */
     value() {
       this.chargeTemp = this.value[0].values[0].value;
       const lastIndex = this.value[0].values.length - 1;
@@ -1589,7 +1657,7 @@ export default {
   stroke: #eeeeee;
 }
 .roast-profile-editor-line-chart .axis .tick text {
-  font-family: Avenir Next;
+  font-family: AvenirNext;
   font-style: normal;
   font-weight: 600;
   font-size: 14px;
@@ -1622,7 +1690,7 @@ export default {
 }
 
 .roast-profile-editor-tooltip-point-data {
-  font-family: Avenir Next;
+  font-family: AvenirNext;
   font-style: normal;
   font-weight: 600;
   font-size: 14px;
@@ -1641,7 +1709,7 @@ export default {
 }
 
 .roast-profile-editor-bottom-tooltip-text {
-  font-family: Avenir Next;
+  font-family: AvenirNext;
   font-style: normal;
   font-weight: 600;
   font-size: 14px;
@@ -1667,5 +1735,11 @@ export default {
 .roast-profile-editor-disabled {
   cursor: not-allowed;
   color: #9e9e9e;
+}
+.roast-profile-editor-content-drag-render {
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 0;
 }
 </style>
