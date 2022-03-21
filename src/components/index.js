@@ -14,6 +14,7 @@ export { FlavorPills } from './FlavorPills';
 export { FlavorWheel } from './FlavorWheel';
 export { Icon } from './Icon';
 export { ListItem } from './ListItem';
+export { LineChart } from './LineChart';
 export { Loader } from './Loader';
 export { Modal } from './Modal';
 export { NavMenu } from './NavMenu';

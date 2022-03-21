@@ -1,5 +1,5 @@
 <template>
-  <i :class="classes"></i>
+  <i :class="classes" @click="$emit('click')"></i>
 </template>
 
 <script>
@@ -33,6 +33,7 @@
             'secondary',
             'success',
             'tertiary',
+            '',
           ].indexOf(value) !== -1;
         },
       },
