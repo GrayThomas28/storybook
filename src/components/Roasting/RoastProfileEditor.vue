@@ -256,9 +256,9 @@ export default {
      */
     validateTemperature() {
       const originPoint = this.originValues[this.currentPointIndex];
-      if (this.currentPoint.value > originPoint?.value + 50) {
+      if (this.currentPoint.value > originPoint.value + 50) {
         this.currentPoint.value = originPoint.value;
-      } else if (this.currentPoint.value < originPoint?.value - 50) {
+      } else if (this.currentPoint.value < originPoint.value - 50) {
         this.currentPoint.value = originPoint.value;
       }
     },
