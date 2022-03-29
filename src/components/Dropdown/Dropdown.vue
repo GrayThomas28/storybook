@@ -186,7 +186,7 @@
       /**
        * Returns list of DOM CSS classes to apply to component.
        * @since 1.0.19
-       * 
+       *
        * @return {array}
        */
       css() {
@@ -200,7 +200,7 @@
       /**
        * Returns DOM id.
        * @since 1.0.19
-       * 
+       *
        * @return {string}
        */
       domId() {
@@ -209,7 +209,7 @@
       /**
        * Returns DOM name.
        * @since 1.0.19
-       * 
+       *
        * @return {string}
        */
       domName() {
@@ -218,7 +218,7 @@
       /**
        * Returns current item object.
        * @since 1.0.19
-       * 
+       *
        * @return {object}
        */
       item() {
@@ -230,7 +230,7 @@
       /**
        * Returns the list of item components found.
        * @since 1.0.19
-       * 
+       *
        * @return {array}
        */
       items() {
@@ -241,7 +241,7 @@
       /**
        * Returns DOM styles to apply to items.
        * @since 1.0.19
-       * 
+       *
        * @return {object}
        */
       itemsStyle() {
@@ -282,7 +282,7 @@
       /**
        * Selects an item and emits events.
        * @since 1.0.19
-       * 
+       *
        * @param {object} item
        * @param {object} event
        */
@@ -335,9 +335,19 @@
       blur() {
         this.isActive = false;
       },
+      /**
+       * Check if item is selected to add the selectedText.
+       * @since 1.0.19
+       */
+      checkForItemSelectedText(item) {
+        if(!this.selectedText && item.value === this.value) {
+          this.selectedText = item.text
+        }
+      },
     },
     mounted() {
       this.checkForSelection();
+      this.$on('childMounted', this.checkForItemSelectedText);
     },
   };
 </script>

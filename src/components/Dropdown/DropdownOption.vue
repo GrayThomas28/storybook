@@ -84,7 +84,7 @@
       /**
        * Returns item object.
        * @since 1.0.19
-       * 
+       *
        * @return {object}
        */
       item() {
@@ -98,7 +98,7 @@
       /**
        * Activates if values match.
        * @since 1.0.19
-       * 
+       *
        * @param {mixed} value
        */
       activateIf(value) {
@@ -107,7 +107,7 @@
       /**
        * Handles click event.
        * @since 1.0.19
-       * 
+       *
        * @param {event}
        */
       onClick(event) {
@@ -120,5 +120,8 @@
         this.$parent.select(this.item, event);
       },
     },
+    mounted() {
+      this.$parent.$emit('childMounted', this.item);
+    }
   };
 </script>
