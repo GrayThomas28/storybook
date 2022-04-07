@@ -9,10 +9,10 @@
     padding: 1.2rem 1.6rem;
   }
   .dropdown-option-component.active {
-    background-color: #92D2E6;
+    background-color: #E9F6FA;
   }
   .dropdown-option-component:hover {
-    background-color: #92D2E6;
+    background-color: #E9F6FA;
   }
   .roaster-theme .dropdown-option-component {
     background-color: #222327;
