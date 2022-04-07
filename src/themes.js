@@ -12,6 +12,7 @@ export const breakpoints = {
 export const colors = {
   blue: {
     b200: '#92D2E6',
+    b290: '#19CBFF',
     b300: '#00C5FF',
     b700: '#2B7FA4',
   },
@@ -31,6 +32,7 @@ export const colors = {
   },
   green: {
     g200: '#B3C95D',
+    g290: '#7DBF27',
     g300: '#6FB80F',
     g700: '#41864D',
   },
@@ -39,13 +41,20 @@ export const colors = {
     o300: '#FF7A00',
     o700: '#B15118',
   },
+  copper: {
+    c200: '#F07C4A',
+    c300: '#C76136',
+    c700: '#B04B20',
+  },
   red: {
     r200: '#E56655',
+    r290: '#ED593C',
     r300: '#EB4626',
     r700: '#963F3B',
   },
   yellow: {
     y200: '#F3BE5C',
+    y290: '#F2BC18',
     y300: '#FCC419',
     y700: '#C38717',
   },
