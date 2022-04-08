@@ -14,7 +14,7 @@
         background-color: #F5F5F5;
     }
     .web-theme .list-item:active {
-        background-color: #92D2E6;
+        background-color: #E9F6FA;
     }
 </style>
 
