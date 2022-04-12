@@ -34,6 +34,15 @@ export default {
   }),
   props: {
     /**
+     * all label strings
+     * @since 1.0.1828
+     * @var {string}
+     */
+    labels: {
+      type: Object,
+      default: () => ({}),
+    },
+    /**
      * Unique chart id.
      * @since 1.0.185
      * @var {string}
@@ -76,7 +85,7 @@ export default {
      */
     terminationCriteria: {
       type: Number,
-    }
+    },
   },
   computed: {
     /**
@@ -397,7 +406,9 @@ export default {
       if (this.endTime !== this.originValues[lastIndex].time) {
         terminationCriteriaValue = 0;
       }
-      if (this.endTemp !== Number(this.originValues[lastIndex].value).toFixed(1)) {
+      if (
+        this.endTemp !== Number(this.originValues[lastIndex].value).toFixed(1)
+      ) {
         terminationCriteriaValue = 1;
       }
       const newValue = _.cloneDeep(this.value);
@@ -1202,7 +1213,7 @@ export default {
             .append("rect")
             .attr("class", "roast-profile-editor-select-option-scope")
             .attr("fill", "#9E9E9E")
-            .attr("x", xScale(addPointNewData.time - 12))
+            .attr("x", xScale(addPointNewData.time) - 12)
             .attr(
               "y",
               yScale(
@@ -1210,7 +1221,7 @@ export default {
                   tempChangeOptionScope / 2
               )
             )
-            .attr("width", xScale(24))
+            .attr("width", 24)
             .attr("height", yScale(0) - yScale(tempChangeOptionScope))
             .attr("rx", 12)
             .style("opacity", ".2")
@@ -1289,7 +1300,9 @@ export default {
       <div class="roast-profile-editor-panel" :style="chartStyle">
         <div class="roast-profile-editor-panel-top">
           <div class="roast-profile-editor-charge-temp" id="chargeTemp">
-            <span class="roast-profile-editor-action-label">Charge Temp</span>
+            <span class="roast-profile-editor-action-label">{{
+              labels.chargeTemp || "Charge Temp"
+            }}</span>
             <icon name="ri-temp-cold-line" color="secondary" />
             <span class="roast-profile-editor-action-value"
               >{{ chargeTemp }} °F</span
@@ -1306,7 +1319,7 @@ export default {
           >
             <div class="roast-profile-editor-charge-temp-modal">
               <div>
-                <h3>Charge Temp</h3>
+                <h3>{{ labels.chargeTemp || "Charge Temp" }}</h3>
                 <div class="roast-profile-editor-input-wrapper">
                   <input
                     type="number"
@@ -1316,13 +1329,15 @@ export default {
                   <span>°F</span>
                 </div>
               </div>
-              <cta type="secondary" @click="applyTempChange">Apply</cta>
+              <cta type="secondary" @click="applyTempChange">{{
+                labels.apply || "Apply"
+              }}</cta>
             </div>
           </popover>
           <div class="roast-profile-editor-charge-temp" id="completionCriteria">
-            <span class="roast-profile-editor-action-label"
-              >Completion Criteria</span
-            >
+            <span class="roast-profile-editor-action-label">{{
+              labels.completionCriteria || "Completion Criteria"
+            }}</span>
             <icon name="ri-temp-cold-line" color="secondary" />
             <span class="roast-profile-editor-action-value"
               >{{ endTemp }} °F</span
@@ -1345,23 +1360,23 @@ export default {
           :mobile-breakpoint="425"
         >
           <div class="roast-profile-editor-completion-criteria-modal">
-            <h3>Completion Criteria</h3>
+            <h3>{{ labels.completionCriteria || "Completion Criteria" }}</h3>
             <div class="roast-profile-editor-completion-criteria-content">
               <div>
                 <div class="roast-profile-editor-completion-criteria-temp-box">
                   <icon name="ri-temp-cold-line" color="secondary" />
-                  <span>Temp</span>
+                  <span>{{ labels.temp || "Temp" }}</span>
                 </div>
                 <div class="roast-profile-editor-completion-criteria-time-box">
                   <icon name="ri-time-line" color="primary" />
-                  <span>Time</span>
+                  <span>{{ labels.time || "Time" }}</span>
                 </div>
               </div>
               <div
                 class="roast-profile-editor-completion-criteria-value-section"
               >
                 <div>
-                  <p>End temp</p>
+                  <p>{{ labels.endTemp || "End temp" }}</p>
                   <div class="roast-profile-editor-input-wrapper">
                     <input
                       type="number"
@@ -1372,7 +1387,7 @@ export default {
                   </div>
                 </div>
                 <div>
-                  <p>End time</p>
+                  <p>{{ labels.endTime || "End time" }}</p>
                   <div class="roast-profile-editor-input-wrapper">
                     <input
                       type="number"
@@ -1389,7 +1404,9 @@ export default {
                 </div>
               </div>
             </div>
-            <cta type="secondary" @click="applyCompletionCriteria">Apply</cta>
+            <cta type="secondary" @click="applyCompletionCriteria">{{
+              labels.apply || "Apply"
+            }}</cta>
           </div>
         </popover>
         <div class="roast-profile-editor-panel-bottom">
@@ -1399,7 +1416,9 @@ export default {
             @click="addPoint()"
           >
             <icon name="ri-add-line" color="primary" />
-            <span class="roast-profile-editor-action-value">Add Point</span>
+            <span class="roast-profile-editor-action-value">{{
+              labels.addPoint || "Add Point"
+            }}</span>
           </div>
           <div v-if="isPointSelected" class="roast-profile-editor-edit-value">
             <icon
@@ -1458,7 +1477,9 @@ export default {
                   history.length === 1 || historyIndex < 1 ? '' : 'primary'
                 "
               />
-              <span class="roast-profile-editor-action-value">Undo</span>
+              <span class="roast-profile-editor-action-value">{{
+                labels.undo || "Undo"
+              }}</span>
             </div>
             <div
               v-bind:class="{
@@ -1475,7 +1496,9 @@ export default {
                     : 'primary'
                 "
               />
-              <span class="roast-profile-editor-action-value">Redo</span>
+              <span class="roast-profile-editor-action-value">{{
+                labels.redo || "Redo"
+              }}</span>
             </div>
           </div>
         </div>

@@ -12,6 +12,21 @@ export default {
       type: Array,
       defaultValue: MockChartData.steps,
     },
+    labels: {
+      type: Object,
+      defaultValue: {
+        addPoint: "Add Point",
+        chargeTemp: "Charge Temp",
+        completionCriteria: "Completion Criteria",
+        undo: "Undo",
+        redo: "Redo",
+        temp: "Temp",
+        time: "Time",
+        endTemp: "End temp",
+        endTime: "End time",
+        apply: "Apply"
+      },
+    },
     terminationCriteria: {
       type: Number,
       defaultValue: 0,
@@ -60,6 +75,7 @@ export const Example = (args, { argTypes }) => ({
         xKey: this.xKey,
         yKey: this.yKey,
         minWidth: this.minWidth,
+        labels: this.labels,
       };
     },
   },
