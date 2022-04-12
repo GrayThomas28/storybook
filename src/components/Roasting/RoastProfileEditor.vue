@@ -30,8 +30,18 @@ export default {
     originValues: [],
     history: [],
     historyIndex: 0,
+    resizeId: "",
   }),
   props: {
+    /**
+     * all label strings
+     * @since 1.0.1828
+     * @var {string}
+     */
+    labels: {
+      type: Object,
+      default: () => ({}),
+    },
     /**
      * Unique chart id.
      * @since 1.0.185
@@ -46,27 +56,9 @@ export default {
      * @since 1.0.185
      * @var {string}
      */
-    width: { type: String, default: "690px" },
+    minWidth: { type: [String, Number], default: 640 },
     /**
      * Chart height in pixels.
-     * @since 1.0.185
-     * @var {string}
-     */
-    height: { type: String, default: "446px" },
-    /**
-     * x-Axis label.
-     * @since 1.0.185
-     * @var {string}
-     */
-    xAxisLabel: { type: String, default: null },
-    /**
-     * y-Axis label.
-     * @since 1.0.185
-     * @var {string}
-     */
-    yAxisLabel: { type: String, default: null },
-    /**
-     * x-Axis data value key.
      * @since 1.0.185
      * @var {string}
      */
@@ -85,6 +77,14 @@ export default {
     value: {
       type: Array,
       default: () => [],
+    },
+    /**
+     * Initial Termination criteria value
+     * @since 1.0.1828
+     * @var {Number}
+     */
+    terminationCriteria: {
+      type: Number,
     },
   },
   computed: {
@@ -158,8 +158,7 @@ export default {
      */
     chartStyle() {
       return {
-        width: this.width,
-        height: this.height,
+        minWidth: this.minWidth + "px",
       };
     },
     /**
@@ -388,6 +387,7 @@ export default {
     applyCompletionCriteria() {
       const lastIndex = this.value[0].values.length - 1;
       const maxTime = 60 * 20; // max 20 mins
+      let terminationCriteriaValue = this.terminationCriteria;
       if (
         this.endTemp > this.originValues[lastIndex].value + 50 ||
         this.endTemp < this.originValues[lastIndex].value - 50
@@ -403,7 +403,16 @@ export default {
       } else {
         this.value[0].values[lastIndex].time = Number(this.endTime);
       }
+      if (this.endTime !== this.originValues[lastIndex].time) {
+        terminationCriteriaValue = 0;
+      }
+      if (
+        this.endTemp !== Number(this.originValues[lastIndex].value).toFixed(1)
+      ) {
+        terminationCriteriaValue = 1;
+      }
       const newValue = _.cloneDeep(this.value);
+      this.$emit("update:terminationCriteria", terminationCriteriaValue);
       this.$emit("input", newValue);
       this.saveState(newValue);
       this.$refs.completionCriteriaRef.toggle();
@@ -512,12 +521,10 @@ export default {
         chartData: data,
         isChartOptionsValid,
         chartId,
-        chartWidth,
+        // chartWidth,
         chartHeight,
         getDatumInSeries,
         longestSeries,
-        xAxisLabel,
-        yAxisLabel,
         tooltipEl,
         initTooltipPopper,
         composeTooltipHTML,
@@ -531,8 +538,9 @@ export default {
         top: 0,
         left: 0,
         right: 0,
-        bottom: 30 + (xAxisLabel ? labelOffset : 0),
+        bottom: 30,
       };
+      const chartWidth = this.$refs.chart.clientWidth - 50;
       const width = chartWidth - margin.left - margin.right;
       const height = chartHeight - margin.top - margin.bottom;
       const circleRadius = 6;
@@ -757,10 +765,12 @@ export default {
             newValue[0].values[c.currentPointIndex].time = xScale
               .invert(newPosX)
               .toFixed(0);
-            const newPosY = yScale(newValue[0].values[c.currentPointIndex].value);  // y value is fixed because it's only horizontal scrolling
+            const newPosY = yScale(
+              newValue[0].values[c.currentPointIndex].value
+            ); // y value is fixed because it's only horizontal scrolling
             c.$emit("input", newValue);
             c.currentPoint = newValue[0].values[c.currentPointIndex];
-            drawSelectedDot(newPosX, newPosY)
+            drawSelectedDot(newPosX, newPosY);
           }
         }
       }
@@ -770,7 +780,9 @@ export default {
        */
       function dragEnded(event) {
         // Remove existing drag render
-        d3.selectAll(`#${chartId} svg.roast-profile-editor-content-drag-render`).remove();
+        d3.selectAll(
+          `#${chartId} svg.roast-profile-editor-content-drag-render`
+        ).remove();
         // Save event only when there is a time value change
         if (event.x - event.subject.x > 0) {
           c.isPointSelected = false;
@@ -780,17 +792,21 @@ export default {
       }
 
       /**
-        * Draw selected dot
-        * @since 1.0.185
-        */
+       * Draw selected dot
+       * @since 1.0.185
+       */
       function drawSelectedDot(x, y) {
         // Remove existing drag renders
-        d3.select(`#${chartId} svg.roast-profile-editor-content-drag-render`).remove();
-        d3.select(`#${chartId} g.roast-profile-editor-graph-drag-render`).remove();
+        d3.select(
+          `#${chartId} svg.roast-profile-editor-content-drag-render`
+        ).remove();
+        d3.select(
+          `#${chartId} g.roast-profile-editor-graph-drag-render`
+        ).remove();
         /**
-        * Set SVG for Drag function
-        * @since 1.0.185
-        */
+         * Set SVG for Drag function
+         * @since 1.0.185
+         */
         const svg = d3
           .select(`#${chartId}`)
           .append("svg")
@@ -799,24 +815,25 @@ export default {
           .attr("class", "roast-profile-editor-content-drag-render");
 
         /**
-        * position Drag g element
-        * @since 1.0.185
-        */
+         * position Drag g element
+         * @since 1.0.185
+         */
         const gr = svg
           .append("g")
           .attr("id", "roast-profile-editor-graph-drag-render")
           .attr("transform", `translate(${margin.left}, ${margin.top})`);
         /**
-        * Render Drag point
-        * @since 1.0.185
-        */
-        gr.append('g').append("circle")
+         * Render Drag point
+         * @since 1.0.185
+         */
+        gr.append("g")
+          .append("circle")
           .attr("class", "roast-profile-editor-dot-drag")
-          .attr("cx", x)
+          .attr("cx", x + 50)
           .attr("cy", y)
           .attr("r", circleRadius + 1.9)
           .attr("fill", "#000000")
-          .style("cursor", "pointer")
+          .style("cursor", "pointer");
       }
 
       /**
@@ -982,7 +999,7 @@ export default {
                 g.append("rect")
                   .attr("class", "roast-profile-editor-select-option-scope")
                   .attr("fill", "#9E9E9E")
-                  .attr("x", xScale(d.x - 12))
+                  .attr("x", xScale(d.x) - 12)
                   .attr(
                     "y",
                     yScale(
@@ -990,7 +1007,7 @@ export default {
                         tempChangeOptionScope / 2
                     )
                   )
-                  .attr("width", xScale(24))
+                  .attr("width", 24)
                   .attr("height", yScale(0) - yScale(tempChangeOptionScope))
                   .attr("rx", 12)
                   .style("opacity", ".2")
@@ -1196,7 +1213,7 @@ export default {
             .append("rect")
             .attr("class", "roast-profile-editor-select-option-scope")
             .attr("fill", "#9E9E9E")
-            .attr("x", xScale(addPointNewData.time - 12))
+            .attr("x", xScale(addPointNewData.time) - 12)
             .attr(
               "y",
               yScale(
@@ -1204,7 +1221,7 @@ export default {
                   tempChangeOptionScope / 2
               )
             )
-            .attr("width", xScale(24))
+            .attr("width", 24)
             .attr("height", yScale(0) - yScale(tempChangeOptionScope))
             .attr("rx", 12)
             .style("opacity", ".2")
@@ -1223,31 +1240,53 @@ export default {
         }, 10);
       }
     },
+    /**
+     * Function that handle resize of the window.
+     * @since 1.0.18
+     */
+    handleResize() {
+      clearTimeout(this.resizeId);
+      this.resizeId = setTimeout(() => {
+        this.renderChart();
+      }, 500);
+    },
   },
   mounted() {
     /**
-     * rerender chart when the component mounted
+     * render chart when the component mounted
      */
     this.renderChart();
     if (this.value[0] && this.value[0].values) {
       this.originValues = _.cloneDeep(this.value[0].values);
       const lastIndex = this.value[0].values.length - 1;
-      this.chargeTemp = this.value[0].values[0].value;
-      this.endTemp = this.value[0].values[lastIndex].value;
+      this.chargeTemp = Number(this.value[0].values[0].value).toFixed(1);
+      this.endTemp = Number(this.value[0].values[lastIndex].value).toFixed(1);
       this.endTime = this.value[0].values[lastIndex].time;
       const initialHistoryValue = _.cloneDeep(this.value);
       this.history.push(initialHistoryValue);
       this.historyIndex = 0;
     }
   },
+  created() {
+    window.addEventListener("resize", this.handleResize);
+  },
+  destroyed() {
+    window.removeEventListener("resize", this.handleResize);
+  },
   watch: {
+    /**
+     * rerender chart when the minWidth value is changed
+     */
+    minWidth() {
+      this.handleResize();
+    },
     /**
      * setup intial values and rerender chart when the value is changed
      */
     value() {
-      this.chargeTemp = this.value[0].values[0].value;
+      this.chargeTemp = Number(this.value[0].values[0].value).toFixed(1);
       const lastIndex = this.value[0].values.length - 1;
-      this.endTemp = this.value[0].values[lastIndex].value;
+      this.endTemp = Number(this.value[0].values[lastIndex].value).toFixed(1);
       this.endTime = this.value[0].values[lastIndex].time;
       this.renderChart();
     },
@@ -1256,224 +1295,259 @@ export default {
 </script>
 
 <template>
-  <section data-root>
-    <div class="roast-profile-editor-panel">
-      <div class="roast-profile-editor-panel-top">
-        <div class="roast-profile-editor-charge-temp" id="chargeTemp">
-          <span class="roast-profile-editor-action-label">Charge Temp</span>
-          <icon name="ri-temp-cold-line" color="secondary" />
-          <span class="roast-profile-editor-action-value"
-            >{{ chargeTemp }} °F</span
-          >
-          <icon name="ri-arrow-drop-down-line" color="secondary" />
-        </div>
-        <popover
-          ref="chargeTempRef"
-          target="chargeTemp"
-          placement="bottom-start"
-          trigger="click"
-          type="light"
-          :mobile-breakpoint="425"
-        >
-          <div class="roast-profile-editor-charge-temp-modal">
-            <div>
-              <h3>Charge Temp</h3>
-              <div class="roast-profile-editor-input-wrapper">
-                <input
-                  type="number"
-                  v-model="chargeTemp"
-                  class="roast-profile-editor-temp-input"
-                />
-                <span>°F</span>
-              </div>
-            </div>
-            <cta type="secondary" @click="applyTempChange">Apply</cta>
+  <section class="roast-profile-editor-container" data-root>
+    <div class="roast-profile-editor-subcontainer">
+      <div class="roast-profile-editor-panel" :style="chartStyle">
+        <div class="roast-profile-editor-panel-top">
+          <div class="roast-profile-editor-charge-temp" id="chargeTemp">
+            <span class="roast-profile-editor-action-label">{{
+              labels.chargeTemp || "Charge Temp"
+            }}</span>
+            <icon name="ri-temp-cold-line" color="secondary" />
+            <span class="roast-profile-editor-action-value"
+              >{{ chargeTemp }} °F</span
+            >
+            <icon name="ri-arrow-drop-down-line" color="secondary" />
           </div>
-        </popover>
-        <div class="roast-profile-editor-charge-temp" id="completionCriteria">
-          <span class="roast-profile-editor-action-label"
-            >Completion Criteria</span
+          <popover
+            ref="chargeTempRef"
+            target="chargeTemp"
+            placement="bottom-start"
+            trigger="click"
+            type="light"
+            :mobile-breakpoint="425"
           >
-          <icon name="ri-temp-cold-line" color="secondary" />
-          <span class="roast-profile-editor-action-value"
-            >{{ endTemp }} °F</span
-          >
-          <icon name="ri-time-line" color="secondary" />
-          <span class="roast-profile-editor-action-value"
-            >{{ Math.floor(endTime / 60) }}:{{
-              (endTime % 60).toString().padStart(2, "0")
-            }}</span
-          >
-          <icon name="ri-arrow-drop-down-line" color="secondary" />
-        </div>
-      </div>
-      <popover
-        ref="completionCriteriaRef"
-        target="completionCriteria"
-        placement="bottom-end"
-        trigger="click"
-        type="light"
-        :mobile-breakpoint="425"
-      >
-        <div class="roast-profile-editor-completion-criteria-modal">
-          <h3>Completion Criteria</h3>
-          <div class="roast-profile-editor-completion-criteria-content">
-            <div>
-              <div class="roast-profile-editor-completion-criteria-temp-box">
-                <icon name="ri-temp-cold-line" color="secondary" />
-                <span>Temp</span>
-              </div>
-              <div class="roast-profile-editor-completion-criteria-time-box">
-                <icon name="ri-time-line" color="primary" />
-                <span>Time</span>
-              </div>
-            </div>
-            <div class="roast-profile-editor-completion-criteria-value-section">
+            <div class="roast-profile-editor-charge-temp-modal">
               <div>
-                <p>End temp</p>
+                <h3>{{ labels.chargeTemp || "Charge Temp" }}</h3>
                 <div class="roast-profile-editor-input-wrapper">
                   <input
                     type="number"
-                    v-model="endTemp"
+                    v-model="chargeTemp"
                     class="roast-profile-editor-temp-input"
                   />
                   <span>°F</span>
                 </div>
               </div>
+              <cta type="secondary" @click="applyTempChange">{{
+                labels.apply || "Apply"
+              }}</cta>
+            </div>
+          </popover>
+          <div class="roast-profile-editor-charge-temp" id="completionCriteria">
+            <span class="roast-profile-editor-action-label">{{
+              labels.completionCriteria || "Completion Criteria"
+            }}</span>
+            <icon name="ri-temp-cold-line" color="secondary" />
+            <span class="roast-profile-editor-action-value"
+              >{{ endTemp }} °F</span
+            >
+            <icon name="ri-time-line" color="secondary" />
+            <span class="roast-profile-editor-action-value"
+              >{{ Math.floor(endTime / 60) }}:{{
+                (endTime % 60).toString().padStart(2, "0")
+              }}</span
+            >
+            <icon name="ri-arrow-drop-down-line" color="secondary" />
+          </div>
+        </div>
+        <popover
+          ref="completionCriteriaRef"
+          target="completionCriteria"
+          placement="bottom-end"
+          trigger="click"
+          type="light"
+          :mobile-breakpoint="425"
+        >
+          <div class="roast-profile-editor-completion-criteria-modal">
+            <h3>{{ labels.completionCriteria || "Completion Criteria" }}</h3>
+            <div class="roast-profile-editor-completion-criteria-content">
               <div>
-                <p>End time</p>
-                <div class="roast-profile-editor-input-wrapper">
-                  <input
-                    type="number"
-                    v-model="lastPointMinutes"
-                    class="roast-profile-editor-minute-input"
-                  />
-                  <span class="roast-profile-editor-time-divider">:</span>
-                  <input
-                    type="number"
-                    v-model="lastPointSeconds"
-                    class="roast-profile-editor-second-input"
-                  />
+                <div class="roast-profile-editor-completion-criteria-temp-box">
+                  <icon name="ri-temp-cold-line" color="secondary" />
+                  <span>{{ labels.temp || "Temp" }}</span>
+                </div>
+                <div class="roast-profile-editor-completion-criteria-time-box">
+                  <icon name="ri-time-line" color="primary" />
+                  <span>{{ labels.time || "Time" }}</span>
+                </div>
+              </div>
+              <div
+                class="roast-profile-editor-completion-criteria-value-section"
+              >
+                <div>
+                  <p>{{ labels.endTemp || "End temp" }}</p>
+                  <div class="roast-profile-editor-input-wrapper">
+                    <input
+                      type="number"
+                      v-model="endTemp"
+                      class="roast-profile-editor-temp-input"
+                    />
+                    <span>°F</span>
+                  </div>
+                </div>
+                <div>
+                  <p>{{ labels.endTime || "End time" }}</p>
+                  <div class="roast-profile-editor-input-wrapper">
+                    <input
+                      type="number"
+                      v-model="lastPointMinutes"
+                      class="roast-profile-editor-minute-input"
+                    />
+                    <span class="roast-profile-editor-time-divider">:</span>
+                    <input
+                      type="number"
+                      v-model="lastPointSeconds"
+                      class="roast-profile-editor-second-input"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
+            <cta type="secondary" @click="applyCompletionCriteria">{{
+              labels.apply || "Apply"
+            }}</cta>
           </div>
-          <cta type="secondary" @click="applyCompletionCriteria">Apply</cta>
-        </div>
-      </popover>
-      <div class="roast-profile-editor-panel-bottom">
-        <div
-          v-if="!isPointSelected"
-          class="roast-profile-editor-add-point"
-          @click="addPoint()"
-        >
-          <icon name="ri-add-line" color="primary" />
-          <span class="roast-profile-editor-action-value">Add Point</span>
-        </div>
-        <div v-if="isPointSelected" class="roast-profile-editor-edit-value">
-          <icon
-            name="ri-subtract-line"
-            color="primary"
-            @click="temperatureMinus"
-          />
-          <div class="roast-profile-editor-input-wrapper">
-            <input
-              type="number"
-              v-model="currentPoint.value"
-              @change="updateTemperature($event)"
-              v-on:keyup.enter="updateTemperature($event)"
-              class="roast-profile-editor-temp-input"
-            />
-            <span>°F</span>
-          </div>
-          <icon name="ri-add-line" color="primary" @click="temperaturePlus" />
-          <icon name="ri-subtract-line" color="primary" @click="timeMinus" />
-          <div class="roast-profile-editor-input-wrapper">
-            <input
-              type="number"
-              v-model="currentPointMinutes"
-              @change="updateTemperature($event)"
-              v-on:keyup.enter="updateTemperature($event)"
-              class="roast-profile-editor-minute-input"
-            />
-            <span class="roast-profile-editor-time-divider">:</span>
-            <input
-              type="number"
-              v-model="currentPointSeconds"
-              @change="updateTemperature($event)"
-              v-on:keyup.enter="updateTemperature($event)"
-              class="roast-profile-editor-second-input"
-            />
-          </div>
-          <icon name="ri-add-line" color="primary" @click="timePlus" />
-          <div class="roast-profile-editor-delete-point" @click="deletePoint">
-            <icon name="ri-delete-bin-line" color="primary" />
-            <span class="roast-profile-editor-action-value">Delete Point</span>
-          </div>
-        </div>
-        <div class="roast-profile-editor-undo-redo">
+        </popover>
+        <div class="roast-profile-editor-panel-bottom">
           <div
-            :class="{
-              'roast-profile-editor-disabled':
-                history.length === 1 || historyIndex < 1,
-            }"
-            @click="onUndo"
+            v-if="!isPointSelected"
+            class="roast-profile-editor-add-point"
+            @click="addPoint()"
           >
-            <icon
-              name="ri-arrow-go-back-line"
-              :color="history.length === 1 || historyIndex < 1 ? '' : 'primary'"
-            />
-            <span class="roast-profile-editor-action-value">Undo</span>
+            <icon name="ri-add-line" color="primary" />
+            <span class="roast-profile-editor-action-value">{{
+              labels.addPoint || "Add Point"
+            }}</span>
           </div>
-          <div
-            v-bind:class="{
-              'roast-profile-editor-disabled':
-                !history.length || historyIndex === history.length - 1,
-            }"
-            @click="onRedo"
-          >
+          <div v-if="isPointSelected" class="roast-profile-editor-edit-value">
             <icon
-              name="ri-arrow-go-forward-line"
-              :color="
-                !history.length || historyIndex === history.length - 1
-                  ? ''
-                  : 'primary'
-              "
+              name="ri-subtract-line"
+              color="primary"
+              @click="temperatureMinus"
             />
-            <span class="roast-profile-editor-action-value">Redo</span>
+            <div class="roast-profile-editor-input-wrapper">
+              <input
+                type="number"
+                v-model="currentPoint.value"
+                @change="updateTemperature($event)"
+                v-on:keyup.enter="updateTemperature($event)"
+                class="roast-profile-editor-temp-input"
+              />
+              <span>°F</span>
+            </div>
+            <icon name="ri-add-line" color="primary" @click="temperaturePlus" />
+            <icon name="ri-subtract-line" color="primary" @click="timeMinus" />
+            <div class="roast-profile-editor-input-wrapper">
+              <input
+                type="number"
+                v-model="currentPointMinutes"
+                @change="updateTemperature($event)"
+                v-on:keyup.enter="updateTemperature($event)"
+                class="roast-profile-editor-minute-input"
+              />
+              <span class="roast-profile-editor-time-divider">:</span>
+              <input
+                type="number"
+                v-model="currentPointSeconds"
+                @change="updateTemperature($event)"
+                v-on:keyup.enter="updateTemperature($event)"
+                class="roast-profile-editor-second-input"
+              />
+            </div>
+            <icon name="ri-add-line" color="primary" @click="timePlus" />
+            <div class="roast-profile-editor-delete-point" @click="deletePoint">
+              <icon name="ri-delete-bin-line" color="primary" />
+              <span class="roast-profile-editor-action-value"
+                >Delete Point</span
+              >
+            </div>
+          </div>
+          <div class="roast-profile-editor-undo-redo">
+            <div
+              :class="{
+                'roast-profile-editor-disabled':
+                  history.length === 1 || historyIndex < 1,
+              }"
+              @click="onUndo"
+            >
+              <icon
+                name="ri-arrow-go-back-line"
+                :color="
+                  history.length === 1 || historyIndex < 1 ? '' : 'primary'
+                "
+              />
+              <span class="roast-profile-editor-action-value">{{
+                labels.undo || "Undo"
+              }}</span>
+            </div>
+            <div
+              v-bind:class="{
+                'roast-profile-editor-disabled':
+                  !history.length || historyIndex === history.length - 1,
+              }"
+              @click="onRedo"
+            >
+              <icon
+                name="ri-arrow-go-forward-line"
+                :color="
+                  !history.length || historyIndex === history.length - 1
+                    ? ''
+                    : 'primary'
+                "
+              />
+              <span class="roast-profile-editor-action-value">{{
+                labels.redo || "Redo"
+              }}</span>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-    <div
-      class="roast-profile-editor-line-chart"
-      :id="chartId"
-      ref="chart"
-      :style="chartStyle"
-    >
       <div
-        v-if="!isChartOptionsValid"
-        class="roast-profile-editor-invalid-options"
+        class="roast-profile-editor-line-chart"
+        :id="chartId"
+        ref="chart"
+        :style="chartStyle"
       >
-        <div>Line Chart</div>
-        <div v-if="!hasData">No chart data provided</div>
-        <div v-if="!hasXKey">No x-axis key defined for data</div>
-        <div v-if="!hasYKey">No y-axis key defined for data</div>
+        <div
+          v-if="!isChartOptionsValid"
+          class="roast-profile-editor-invalid-options"
+        >
+          <div>Line Chart</div>
+          <div v-if="!hasData">No chart data provided</div>
+          <div v-if="!hasXKey">No x-axis key defined for data</div>
+          <div v-if="!hasYKey">No y-axis key defined for data</div>
+        </div>
       </div>
+      <div
+        class="roast-profile-editor-line-chart-tooltip"
+        :data-tooltip="chartId"
+      ></div>
     </div>
-    <div
-      class="roast-profile-editor-line-chart-tooltip"
-      :data-tooltip="chartId"
-    ></div>
   </section>
 </template>
 
 <style>
+.roast-profile-editor-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.roast-profile-editor-subcontainer {
+  padding: 10px;
+}
+
+@media only screen and (max-width: 690px) {
+  .roast-profile-editor-subcontainer {
+    width: fit-content;
+  }
+}
+
 .roast-profile-editor-panel {
   display: flex;
   flex-direction: column;
-  width: 692px;
-  margin-left: 50px;
+  width: 100%;
+  padding-left: 50px;
 }
 .roast-profile-editor-panel-top {
   display: flex;
@@ -1639,7 +1713,9 @@ export default {
 .roast-profile-editor-line-chart {
   font-size: 0.875rem;
   position: relative;
-  margin-left: 50px;
+  padding-left: 50px;
+  height: 500px;
+  flex: 1;
 }
 .roast-profile-editor-invalid-options {
   border: 1px solid red;

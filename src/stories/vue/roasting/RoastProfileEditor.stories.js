@@ -12,16 +12,24 @@ export default {
       type: Array,
       defaultValue: MockChartData.steps,
     },
-    /**
-     * Props
-     */
-    xAxisLabel: {
-      type: String,
-      defaultValue: "Timeline",
+    labels: {
+      type: Object,
+      defaultValue: {
+        addPoint: "Add Point",
+        chargeTemp: "Charge Temp",
+        completionCriteria: "Completion Criteria",
+        undo: "Undo",
+        redo: "Redo",
+        temp: "Temp",
+        time: "Time",
+        endTemp: "End temp",
+        endTime: "End time",
+        apply: "Apply"
+      },
     },
-    yAxisLabel: {
-      type: String,
-      defaultValue: "Temperature",
+    terminationCriteria: {
+      type: Number,
+      defaultValue: 0,
     },
     xKey: {
       type: String,
@@ -31,13 +39,11 @@ export default {
       type: String,
       defaultValue: "value",
     },
-    width: {
-      type: String, 
-      defaultValue: "690px"
-    },
-    height: {
-      type: String, 
-      defaultValue: "446px"
+    minWidth: {
+      description: 'Number that indicates container canvas min width',
+      control: {
+        type: 'text',
+      },
     },
   },
   args: {
@@ -50,24 +56,34 @@ export const Example = (args, { argTypes }) => ({
   components: { RoastProfileEditor },
   template: `
     <div id="app">
-      <roast-profile-editor v-bind="lineChartProps" v-model="exampleData"></roast-profile-editor>
+      <roast-profile-editor
+        v-bind="lineChartProps"
+        :terminationCriteria.sync="options.terminationCriteria"
+        v-model="exampleData"
+      ></roast-profile-editor>
     </div>
   `,
   data: () => ({
     exampleData: [],
+    options: {
+      terminationCriteria: 0,
+    },
   }),
   computed: {
     lineChartProps() {
       return {
-        xAxisLabel: this.xAxisLabel,
-        yAxisLabel: this.yAxisLabel,
         xKey: this.xKey,
         yKey: this.yKey,
+        minWidth: this.minWidth,
+        labels: this.labels,
       };
     },
   },
   created() {
     this.resetExampleData();
+    this.options = {
+      terminationCriteria: this.terminationCriteria,
+    };
   },
   methods: {
     resetExampleData() {
@@ -86,13 +102,11 @@ export const Example = (args, { argTypes }) => ({
     data() {
       this.resetExampleData();
     },
+    'terminationCriteria'() {
+      this.options = {
+        ...this.options,
+        terminationCriteria: this.terminationCriteria,
+      };
+    }
   },
-});
-
-export const Import = () => ({
-  template: `
-    <code>
-      <span class="code-pink">import</span> <span class="code-yellow">{</span> RoastProfileEditor <span class="code-yellow">}</span> <span class="code-pink">from</span> <span class="code-yellow">'@bellwethercoffee/roasted-vue'</span>;
-    </code>
-  `,
 });
