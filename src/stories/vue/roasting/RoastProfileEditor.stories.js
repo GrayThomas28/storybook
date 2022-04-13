@@ -80,7 +80,7 @@ export const Example = (args, { argTypes }) => ({
     },
   },
   created() {
-    this.resetExampleData();
+    //this.resetExampleData();
     this.options = {
       terminationCriteria: this.terminationCriteria,
     };
