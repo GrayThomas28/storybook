@@ -90,7 +90,7 @@ export const Example = (args, { argTypes }) => ({
       this.exampleData = [
         {
           name: "Roast Profile Editor",
-          values: this.data.map((step) => ({
+          values: this.data.steps.map((step) => ({
             time: step.time,
             value: step.temp,
           })),
