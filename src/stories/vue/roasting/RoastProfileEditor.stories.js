@@ -10,7 +10,7 @@ export default {
      */
     data: {
       type: Array,
-      defaultValue: MockChartData.steps,
+      defaultValue: MockChartData,
     },
     labels: {
       type: Object,
@@ -64,7 +64,7 @@ export const Example = (args, { argTypes }) => ({
     </div>
   `,
   data: () => ({
-    exampleData: [],
+    exampleData: MockChartData,
     options: {
       terminationCriteria: 0,
     },

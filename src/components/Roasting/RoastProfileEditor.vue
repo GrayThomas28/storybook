@@ -19,19 +19,6 @@ export default {
     Popover,
     Cta,
   },
-  data: () => ({
-    isPointSelected: false,
-    chargeTemp: 0,
-    currentPoint: {},
-    currentPointIndex: -1,
-    addPointClicked: false,
-    endTemp: 0,
-    endTime: 0,
-    originValues: [],
-    history: [],
-    historyIndex: 0,
-    resizeId: "",
-  }),
   props: {
     /**
      * all label strings
@@ -75,19 +62,73 @@ export default {
      * @var {string}
      */
     value: {
-      type: Array,
-      default: () => [],
-    },
-    /**
-     * Initial Termination criteria value
-     * @since 1.0.1828
-     * @var {Number}
-     */
-    terminationCriteria: {
-      type: Number,
+      type: Object,
+      default: () => {steps:[]},
     },
   },
+  data() {
+    return {
+      isPointSelected: false,
+      chargeTemp: 0,
+      currentPoint: {},
+      currentPointIndex: -1,
+      addPointClicked: false,
+      endTemp: 0,
+      endTime: 0,
+      originValues: [],
+      profile: this.value,
+      history: [],
+      historyIndex: 0,
+      resizeId: "",
+    };
+  },
   computed: {
+    /**
+     * Profile steps.
+     * @since 1.0.186
+     */
+    steps: {
+      /**
+       * Returns profile steps.
+       * @return {array}
+       */
+      get() {
+        return this.profile && this.profile.steps ? this.profile.steps : [];
+      },
+      /**
+       * Sets profile steps.
+       * @param {array} value
+       */
+      set(value) {
+        if (this.profile === undefined)
+          this.profile = {};
+        this.profile.steps = value;
+      },
+    },
+    /**
+     * Termination criteria.
+     * @since 1.0.186
+     */
+    terminationCriteria: {
+      /**
+       * Returns termination criteria.
+       * @return {number}|{undefined}
+       */
+      get() {
+        return this.profile && this.profile.terminationCriteria !== undefined
+          ? this.profile.terminationCriteria
+          : undefined;
+      },
+      /**
+       * Sets termination criteria.
+       * @return {number} value
+       */
+      set(value) {
+        if (this.profile === undefined)
+          this.profile = {};
+        this.profile.terminationCriteria = value;
+      },
+    },
     /**
      * Update minute value format in action panel
      * @since 1.0.185
@@ -121,7 +162,7 @@ export default {
           Math.floor(this.currentPoint.time / 60) * 60 +
           (+value.substr(-2) % 60);
         this.currentPoint = currentPoint;
-        this.value[0].values[this.currentPointIndex] = this.currentPoint;
+        this.steps[0].values[this.currentPointIndex] = this.currentPoint;
       },
     },
     /**
@@ -167,7 +208,7 @@ export default {
      * @return {bool}
      */
     hasData() {
-      return this.value.length !== 0;
+      return this.steps.length !== 0;
     },
     /**
      * Flag that incicates if there is x-Axis data key or not.
@@ -199,7 +240,7 @@ export default {
      * @return {object}
      */
     chartData() {
-      return _.map(this.value, (o) => ({
+      return _.map(this.steps, (o) => ({
         ...o,
         values: _.map(o.values, (d) => ({
           x: d[this.xKey],
@@ -288,7 +329,7 @@ export default {
     updateTemperature(e) {
       this.validateTemperature();
       this.validateTime();
-      this.$emit("input", this.value);
+      this.$emit("input", this.profile);
       this.renderChart();
     },
     /**
@@ -303,12 +344,12 @@ export default {
      * @since 1.0.185
      */
     updateChart() {
-      const series = this.value[0].values;
+      const series = this.steps[0].values;
       const index = series.findIndex(
         (value) => value.time === this.currentPoint.time
       );
-      this.value[0].values[index].value = this.currentPoint.value;
-      this.$emit("input", this.value);
+      this.steps[0].values[index].value = this.currentPoint.value;
+      this.$emit("input", this.profile);
       this.renderChart();
     },
     /**
@@ -352,15 +393,17 @@ export default {
      * @since 1.0.185
      */
     deletePoint() {
-      const series = this.value[0].values;
+      const series = this.steps[0].values;
       const index = series.findIndex(
         (value) => value.time === this.currentPoint.time
       );
-      this.value[0].values.splice(index, 1);
-      const newHistoryValue = _.cloneDeep(this.value);
+      this.steps[0].values.splice(index, 1);
+      const newHistoryValue = _.cloneDeep(this.steps);
       this.saveState(newHistoryValue);
       this.originValues.splice(index, 1);
-      this.$emit("input", newHistoryValue);
+      let newProfile = this.profile;
+      newProfile.steps = newHistoryValue;
+      this.$emit("input", newProfile);
       this.isPointSelected = false;
     },
     /**
@@ -374,10 +417,12 @@ export default {
       ) {
         this.chargeTemp = this.originValues[0].value;
       }
-      this.value[0].values[0].value = Number(this.chargeTemp);
-      const newValue = _.cloneDeep(this.value);
+      this.steps[0].values[0].value = Number(this.chargeTemp);
+      const newValue = _.cloneDeep(this.steps);
       this.saveState(newValue);
-      this.$emit("input", newValue);
+      let newProfile = this.profile;
+      newProfile.steps = newValue;
+      this.$emit("input", newProfile);
       this.$refs.chargeTempRef.toggle();
     },
     /**
@@ -385,9 +430,8 @@ export default {
      * @since 1.0.185
      */
     applyCompletionCriteria() {
-      const lastIndex = this.value[0].values.length - 1;
+      const lastIndex = this.steps[0].values.length - 1;
       const maxTime = 60 * 20; // max 20 mins
-      let terminationCriteriaValue = this.terminationCriteria;
       if (
         this.endTemp > this.originValues[lastIndex].value + 50 ||
         this.endTemp < this.originValues[lastIndex].value - 50
@@ -395,25 +439,25 @@ export default {
         this.endTemp = this.originValues[lastIndex].value;
         return;
       } else {
-        this.value[0].values[lastIndex].value = Number(this.endTemp);
+        this.steps[0].values[lastIndex].value = Number(this.endTemp);
       }
       if (this.endTime > maxTime) {
         this.endTime = this.originValues[lastIndex].time;
         return;
       } else {
-        this.value[0].values[lastIndex].time = Number(this.endTime);
+        this.steps[0].values[lastIndex].time = Number(this.endTime);
       }
       if (this.endTime !== this.originValues[lastIndex].time) {
-        terminationCriteriaValue = 0;
+        this.terminationCriteria = 0;
       }
       if (
         this.endTemp !== Number(this.originValues[lastIndex].value).toFixed(1)
       ) {
-        terminationCriteriaValue = 1;
+        this.terminationCriteria = 1;
       }
-      const newValue = _.cloneDeep(this.value);
-      this.$emit("update:terminationCriteria", terminationCriteriaValue);
-      this.$emit("input", newValue);
+      const newValue = _.cloneDeep(this.steps);
+      let newProfile = this.profile;
+      newProfile.steps = newValue;
       this.saveState(newValue);
       this.$refs.completionCriteriaRef.toggle();
     },
@@ -472,11 +516,11 @@ export default {
      */
     onUndo() {
       if (this.historyIndex < 1) {
-        this.value = this.history[0];
+        this.steps = this.history[0];
         this.renderChart();
       } else {
         this.historyIndex -= 1;
-        this.value = this.history[this.historyIndex];
+        this.steps = this.history[this.historyIndex];
       }
     },
     /**
@@ -488,7 +532,7 @@ export default {
         return;
       } else {
         this.historyIndex += 1;
-        this.value = this.history[this.historyIndex];
+        this.steps = this.history[this.historyIndex];
       }
     },
     /**
@@ -1256,13 +1300,13 @@ export default {
      * render chart when the component mounted
      */
     this.renderChart();
-    if (this.value[0] && this.value[0].values) {
-      this.originValues = _.cloneDeep(this.value[0].values);
-      const lastIndex = this.value[0].values.length - 1;
-      this.chargeTemp = Number(this.value[0].values[0].value).toFixed(1);
-      this.endTemp = Number(this.value[0].values[lastIndex].value).toFixed(1);
-      this.endTime = this.value[0].values[lastIndex].time;
-      const initialHistoryValue = _.cloneDeep(this.value);
+    if (this.steps[0] && this.steps[0].values) {
+      this.originValues = _.cloneDeep(this.steps[0].values);
+      const lastIndex = this.steps[0].values.length - 1;
+      this.chargeTemp = Number(this.steps[0].values[0].value).toFixed(1);
+      this.endTemp = Number(this.steps[0].values[lastIndex].value).toFixed(1);
+      this.endTime = this.steps[0].values[lastIndex].time;
+      const initialHistoryValue = _.cloneDeep(this.steps);
       this.history.push(initialHistoryValue);
       this.historyIndex = 0;
     }
@@ -1275,19 +1319,21 @@ export default {
   },
   watch: {
     /**
-     * rerender chart when the minWidth value is changed
+     * Rerender chart when the minWidth value is changed
      */
     minWidth() {
       this.handleResize();
     },
     /**
-     * setup intial values and rerender chart when the value is changed
+     * Setup intial values and rerender chart when the value is changed.
+     * Update profile variable to prevent mutation.
      */
     value() {
-      this.chargeTemp = Number(this.value[0].values[0].value).toFixed(1);
-      const lastIndex = this.value[0].values.length - 1;
-      this.endTemp = Number(this.value[0].values[lastIndex].value).toFixed(1);
-      this.endTime = this.value[0].values[lastIndex].time;
+      this.profile = this.value;
+      this.chargeTemp = Number(this.steps[0].values[0].value).toFixed(1);
+      const lastIndex = this.steps[0].values.length - 1;
+      this.endTemp = Number(this.steps[0].values[lastIndex].value).toFixed(1);
+      this.endTime = this.steps[0].values[lastIndex].time;
       this.renderChart();
     },
   },
