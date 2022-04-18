@@ -37,7 +37,7 @@ export default {
     },
     yKey: {
       type: String,
-      defaultValue: "value",
+      defaultValue: "temp",
     },
     minWidth: {
       description: 'Number that indicates container canvas min width',
@@ -80,28 +80,11 @@ export const Example = (args, { argTypes }) => ({
     },
   },
   created() {
-    //this.resetExampleData();
     this.options = {
       terminationCriteria: this.terminationCriteria,
     };
   },
-  methods: {
-    resetExampleData() {
-      this.exampleData = [
-        {
-          name: "Roast Profile Editor",
-          values: this.data.steps.map((step) => ({
-            time: step.time,
-            value: step.temp,
-          })),
-        },
-      ];
-    },
-  },
   watch: {
-    data() {
-      this.resetExampleData();
-    },
     'terminationCriteria'() {
       this.options = {
         ...this.options,

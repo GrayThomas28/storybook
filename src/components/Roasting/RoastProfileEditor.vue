@@ -162,7 +162,7 @@ export default {
           Math.floor(this.currentPoint.time / 60) * 60 +
           (+value.substr(-2) % 60);
         this.currentPoint = currentPoint;
-        this.steps[0].values[this.currentPointIndex] = this.currentPoint;
+        this.steps[this.currentPointIndex] = this.currentPoint;
       },
     },
     /**
@@ -241,11 +241,8 @@ export default {
      */
     chartData() {
       return _.map(this.steps, (o) => ({
-        ...o,
-        values: _.map(o.values, (d) => ({
-          x: d[this.xKey],
-          y: +d[this.yKey],
-        })),
+        x: o[this.xKey],
+        y: o[this.yKey],
       }));
     },
     /**
@@ -278,7 +275,7 @@ export default {
      * @return {number}
      */
     xAxisMax() {
-      return _.max(this.chartData.map(({ values }) => values.length));
+      return this.steps.length;
     },
     /**
      * Get the last y-Axis value
@@ -286,7 +283,7 @@ export default {
      * @return {number}
      */
     longestSeries() {
-      return _.find(this.chartData, (d) => d.values.length === this.xAxisMax);
+      return this.chartData
     },
   },
   methods: {
@@ -296,10 +293,10 @@ export default {
      */
     validateTemperature() {
       const originPoint = this.originValues[this.currentPointIndex];
-      if (this.currentPoint.value > originPoint.value + 50) {
-        this.currentPoint.value = originPoint.value;
-      } else if (this.currentPoint.value < originPoint.value - 50) {
-        this.currentPoint.value = originPoint.value;
+      if (this.currentPoint.temp > originPoint.temp + 50) {
+        this.currentPoint.temp = originPoint.temp;
+      } else if (this.currentPoint.temp < originPoint.temp - 50) {
+        this.currentPoint.temp = originPoint.temp;
       }
     },
     /**
@@ -313,6 +310,7 @@ export default {
         this.currentPointIndex === this.originValues.length - 1
       ) {
         this.currentPoint.time = originPoint.time;
+        return;
       }
       const prevPointTime = this.originValues[this.currentPointIndex - 1].time;
       const nextPointTime = this.originValues[this.currentPointIndex + 1].time;
@@ -344,11 +342,11 @@ export default {
      * @since 1.0.185
      */
     updateChart() {
-      const series = this.steps[0].values;
+      const series = this.steps;
       const index = series.findIndex(
         (value) => value.time === this.currentPoint.time
       );
-      this.steps[0].values[index].value = this.currentPoint.value;
+      this.steps[index].value = this.currentPoint.temp;
       this.$emit("input", this.profile);
       this.renderChart();
     },
@@ -358,7 +356,7 @@ export default {
      */
     temperaturePlus() {
       this.validateTemperature();
-      this.currentPoint.value++;
+      this.currentPoint.temp++;
       this.updateChart();
     },
     /**
@@ -385,7 +383,7 @@ export default {
      */
     temperatureMinus() {
       this.validateTemperature();
-      this.currentPoint.value--;
+      this.currentPoint.temp--;
       this.updateChart();
     },
     /**
@@ -393,15 +391,15 @@ export default {
      * @since 1.0.185
      */
     deletePoint() {
-      const series = this.steps[0].values;
+      const series = this.steps;
       const index = series.findIndex(
         (value) => value.time === this.currentPoint.time
       );
-      this.steps[0].values.splice(index, 1);
+      this.steps.splice(index, 1);
       const newHistoryValue = _.cloneDeep(this.steps);
       this.saveState(newHistoryValue);
       this.originValues.splice(index, 1);
-      let newProfile = this.profile;
+      let newProfile = _.cloneDeep(this.profile);
       newProfile.steps = newHistoryValue;
       this.$emit("input", newProfile);
       this.isPointSelected = false;
@@ -412,15 +410,16 @@ export default {
      */
     applyTempChange() {
       if (
-        this.chargeTemp > this.originValues[0].value + 50 ||
-        this.chargeTemp < this.originValues[0].value - 50
+        this.chargeTemp > this.originValues[0].temp + 50 ||
+        this.chargeTemp < this.originValues[0].temp - 50
       ) {
-        this.chargeTemp = this.originValues[0].value;
+        this.chargeTemp = this.originValues[0].temp;
+        return;
       }
-      this.steps[0].values[0].value = Number(this.chargeTemp);
+      this.steps[0].temp = Number(this.chargeTemp);
       const newValue = _.cloneDeep(this.steps);
       this.saveState(newValue);
-      let newProfile = this.profile;
+      let newProfile = _.cloneDeep(this.profile);
       newProfile.steps = newValue;
       this.$emit("input", newProfile);
       this.$refs.chargeTempRef.toggle();
@@ -430,46 +429,47 @@ export default {
      * @since 1.0.185
      */
     applyCompletionCriteria() {
-      const lastIndex = this.steps[0].values.length - 1;
+      const lastIndex = this.steps.length - 1;
       const maxTime = 60 * 20; // max 20 mins
       if (
-        this.endTemp > this.originValues[lastIndex].value + 50 ||
-        this.endTemp < this.originValues[lastIndex].value - 50
+        this.endTemp > this.originValues[lastIndex].temp + 50 ||
+        this.endTemp < this.originValues[lastIndex].temp - 50
       ) {
-        this.endTemp = this.originValues[lastIndex].value;
+        this.endTemp = this.originValues[lastIndex].temp;
         return;
       } else {
-        this.steps[0].values[lastIndex].value = Number(this.endTemp);
+        this.steps[lastIndex].temp = Number(this.endTemp);
       }
       if (this.endTime > maxTime) {
         this.endTime = this.originValues[lastIndex].time;
         return;
       } else {
-        this.steps[0].values[lastIndex].time = Number(this.endTime);
+        this.steps[lastIndex].time = Number(this.endTime);
       }
       if (this.endTime !== this.originValues[lastIndex].time) {
         this.terminationCriteria = 0;
       }
       if (
-        this.endTemp !== Number(this.originValues[lastIndex].value).toFixed(1)
+        this.endTemp !== Number(this.originValues[lastIndex].temp).toFixed(1)
       ) {
         this.terminationCriteria = 1;
       }
       const newValue = _.cloneDeep(this.steps);
-      let newProfile = this.profile;
+      let newProfile = _.cloneDeep(this.profile);
       newProfile.steps = newValue;
       this.saveState(newValue);
       this.$refs.completionCriteriaRef.toggle();
+      this.$emit("input", newProfile);
     },
     /**
      * Get the updated data as series
      * @since 1.0.185
      */
-    getDatumInSeries({ series: { values }, xPoint, focusPoint }) {
+    getDatumInSeries({ series, xPoint, focusPoint }) {
       const bisectDate = d3.bisector((d) => d.x).left;
-      const i = bisectDate(values, xPoint, 1);
-      const d0 = values[i - 1];
-      const d1 = values[i] || {};
+      const i = bisectDate(series, xPoint, 1);
+      const d0 =  series[i - 1];
+      const d1 = series[i] || {};
       const closestD = xPoint - d0.x > d1.x - xPoint ? d1 : d0;
       const xPointMinusClosestD = Math.abs(xPoint - closestD.x);
       const focusPointMinusXPoint = Math.abs(xPoint - focusPoint);
@@ -517,11 +517,13 @@ export default {
     onUndo() {
       if (this.historyIndex < 1) {
         this.steps = this.history[0];
-        this.renderChart();
       } else {
         this.historyIndex -= 1;
         this.steps = this.history[this.historyIndex];
       }
+      let newProfile = _.cloneDeep(this.profile);
+      newProfile.steps = _.cloneDeep(this.steps);
+      this.$emit("input", newProfile);
     },
     /**
      * Redo event
@@ -534,6 +536,9 @@ export default {
         this.historyIndex += 1;
         this.steps = this.history[this.historyIndex];
       }
+      let newProfile = _.cloneDeep(this.profile);
+      newProfile.steps = _.cloneDeep(this.steps);
+      this.$emit("input", newProfile);
     },
     /**
      * Return tooltip content as html
@@ -565,7 +570,6 @@ export default {
         chartData: data,
         isChartOptionsValid,
         chartId,
-        // chartWidth,
         chartHeight,
         getDatumInSeries,
         longestSeries,
@@ -596,7 +600,7 @@ export default {
        */
       const xScale = d3
         .scaleLinear()
-        .domain(d3.extent(longestSeries.values, (d) => d.x))
+        .domain(d3.extent(longestSeries, (d) => d.x))
         .range([0, width]);
 
       /**
@@ -609,7 +613,7 @@ export default {
         .range([height - 0, 0]);
 
       /* draw line fn for each series */
-      const drawLine = ({ values }) =>
+      const drawLine = (values) =>
         d3
           .line()
           .x((d) => xScale(d.x))
@@ -748,9 +752,10 @@ export default {
        * draw the line-group
        * @since 1.0.185
        */
+      
       const series = lines
         .selectAll(".line-group")
-        .data(data)
+        .data([data])
         .enter()
         .append("g")
         .attr("class", "line-group");
@@ -790,30 +795,32 @@ export default {
             "roast-profile-editor-overlay"
           );
         const newPosX = isRendered ? event.x - 60 : event.x;
-        const newValue = _.cloneDeep(c.value);
+        const newValue = _.cloneDeep(c.steps);
 
         if (c.isPointSelected) {
           // The first and last points in the graph shouldn't be moved.
           if (
             c.currentPointIndex === 0 ||
-            c.currentPointIndex === newValue[0].values.length - 1
+            c.currentPointIndex === newValue.length - 1
           )
             return;
           // The minimum time interval between two points is 10 seconds
           if (
-            newValue[0].values[c.currentPointIndex + 1].time - 10 >
+            newValue[c.currentPointIndex + 1].time - 10 >
               xScale.invert(newPosX) &&
-            10 + Number(newValue[0].values[c.currentPointIndex - 1].time) <
+            10 + Number(newValue[c.currentPointIndex - 1].time) <
               xScale.invert(newPosX)
           ) {
-            newValue[0].values[c.currentPointIndex].time = xScale
+            newValue[c.currentPointIndex].time = xScale
               .invert(newPosX)
               .toFixed(0);
             const newPosY = yScale(
-              newValue[0].values[c.currentPointIndex].value
+              newValue[c.currentPointIndex].temp
             ); // y value is fixed because it's only horizontal scrolling
-            c.$emit("input", newValue);
-            c.currentPoint = newValue[0].values[c.currentPointIndex];
+            let newProfile = _.cloneDeep(c.profile);
+            newProfile.steps = newValue;
+            c.$emit("input", newProfile);
+            c.currentPoint = newValue[c.currentPointIndex];
             drawSelectedDot(newPosX, newPosY);
           }
         }
@@ -830,7 +837,7 @@ export default {
         // Save event only when there is a time value change
         if (event.x - event.subject.x > 0) {
           c.isPointSelected = false;
-          const newValue = _.cloneDeep(c.value);
+          const newValue = _.cloneDeep(c.steps);
           c.saveState(newValue);
         }
       }
@@ -885,7 +892,7 @@ export default {
        * Draw the circles for each point
        */
       g.selectAll("myCircles")
-        .data(data[0].values)
+        .data(data)
         .enter()
         .append("circle")
         .attr("class", "roast-profile-editor-dot")
@@ -940,7 +947,7 @@ export default {
            * @since 1.0.185
            */
           if (c.addPointClicked) {
-            const values = data[0].values;
+            const values = data;
             const focusedIndex = values.findIndex((v) => v.x === focusPoint);
             /**
              * Calculate y position on the graph
@@ -951,14 +958,14 @@ export default {
               const rate =
                 (values[focusedIndex + 1].y - values[focusedIndex].y) /
                 (values[focusedIndex + 1].x - values[focusedIndex].x);
-              yPoint = values[focusedIndex].y + (xPoint - focusPoint) * rate;
+              yPoint = Number(values[focusedIndex].y) + (xPoint - focusPoint) * rate;
               addPointIndex = focusedIndex;
             } else {
               const rate =
                 (values[focusedIndex].y - values[focusedIndex - 1].y) /
                 (values[focusedIndex].x - values[focusedIndex - 1].x);
               yPoint =
-                values[focusedIndex - 1].y +
+                Number(values[focusedIndex - 1].y) +
                 (values[focusedIndex].x -
                   values[focusedIndex - 1].x -
                   focusPoint +
@@ -990,149 +997,149 @@ export default {
 
           /**
            * @private
-           * for each series, render dot, vertical line, and bottom tooltip
+           * render dot, vertical line, and bottom tooltip
            */
-          data.forEach((series, i) => {
-            const d = getDatumInSeries({ series, xPoint, focusPoint });
-            if (!d) return; /* skip if not focus point */
-            focusDataPoints.push({
-              ...d,
-              series: series.name,
+          const series = data;
+          const d = getDatumInSeries({ series, xPoint, focusPoint });
+          if (!d) return; /* skip if not focus point */
+          focusDataPoints.push({
+            ...d,
+            series: series.name,
+          });
+
+          /**
+            * Draw a circle on focus point
+            * @since 1.0.185
+            */
+          g.append("circle")
+            .attr("class", "roast-profile-editor-dot-hover")
+            .attr("cx", xScale(d.x))
+            .attr("cy", yScale(d.y))
+            .attr("r", circleRadius)
+            .attr("fill", "#FFFFFF") // background color
+            .style("stroke", "black") // border color
+            .style("stroke-width", "1.93139px") // Border width
+            .style("cursor", "pointer") // cursor
+            .call(dragPoint)
+            .on("click", function (event) {
+              c.isPointSelected = true;
+              const [mouseX, mouseY] = d3.pointer(event, g.node());
+              const index = series.findIndex(
+                (value) => value.x === d.x
+              );
+              const newValue = [...c.steps];
+              c.currentPoint = newValue[index];
+              c.currentPointIndex = index;
+              c.currentPoint.temp = Number(
+                newValue[index].temp
+              ).toFixed(0);
+              /**
+                * Initially remove selected dot and select option scope
+                * @since 1.0.185
+                */
+              g.selectAll(".roast-profile-editor-dot-selected").remove();
+              g.selectAll(
+                ".roast-profile-editor-select-option-scope"
+              ).remove();
+
+              /**
+                * Draw the possible point scope
+                * @since 1.0.185
+                */
+              g.append("rect")
+                .attr("class", "roast-profile-editor-select-option-scope")
+                .attr("fill", "#9E9E9E")
+                .attr("x", xScale(d.x) - 12)
+                .attr(
+                  "y",
+                  yScale(
+                    parseInt(c.originValues[index].temp) +
+                      tempChangeOptionScope / 2
+                  )
+                )
+                .attr("width", 24)
+                .attr("height", yScale(0) - yScale(tempChangeOptionScope))
+                .attr("rx", 12)
+                .style("opacity", ".2")
+                .style("cursor", "pointer")
+                .style("pointer-events", "all")
+                .on("click", function (event) {
+                  /**
+                    * Click event on selection scope rect
+                    * @since 1.0.185
+                    */
+                  const [mouseX, mouseY] = d3.pointer(event, g.node());
+                  const yPoint = yScale.invert(mouseY);
+                  const xPoint = xScale.invert(mouseX);
+                  const index = series.findIndex(
+                    (value) => value.x === d.x
+                  );
+                  const newValue = _.cloneDeep(c.steps);
+                  newValue[index].temp = Number(yPoint).toFixed(0);
+                  c.saveState(newValue);
+                  c.isPointSelected = false;
+                  let newProfile = _.cloneDeep(c.profile);
+                  newProfile.steps = newValue;
+                  c.$emit("input", newProfile);
+                });
+
+              /**
+                * Fill the selected circle when clicking it
+                * @since 1.0.185
+                */
+              g.append("circle")
+                .attr("class", "roast-profile-editor-dot-selected")
+                .attr("cx", xScale(d.x))
+                .attr("cy", yScale(d.y))
+                .attr("r", circleRadius + 1.9)
+                .attr("fill", "#000000")
+                .style("cursor", "pointer")
+                .style("pointer-events", "all")
+                .call(dragPoint);
             });
 
-            /**
-             * Draw a circle on focus point
-             * @since 1.0.185
-             */
-            g.append("circle")
-              .attr("class", "roast-profile-editor-dot-hover")
-              .attr("cx", xScale(d.x))
-              .attr("cy", yScale(d.y))
-              .attr("r", circleRadius)
-              .attr("fill", "#FFFFFF") // background color
-              .style("stroke", "black") // border color
-              .style("stroke-width", "1.93139px") // Border width
-              .style("cursor", "pointer") // cursor
-              .call(dragPoint)
-              .on("click", function (event) {
-                c.isPointSelected = true;
-                const [mouseX, mouseY] = d3.pointer(event, g.node());
-                const index = series.values.findIndex(
-                  (value) => value.x === d.x
-                );
-                const newValue = [...c.value];
-                c.currentPoint = newValue[0].values[index];
-                c.currentPointIndex = index;
-                c.currentPoint.value = Number(
-                  newValue[0].values[index].value
-                ).toFixed(0);
+          /**
+            * Draw dashed vertical line on focus point
+            * @since 1.0.185
+            */
+          g.append("line")
+            .attr("class", "roast-profile-editor-hover-vertical-line shown")
+            .style("stroke-dasharray", "5, 5") // dashed line style
+            .style("stroke", "#BDBDBD") // colour the line
+            .style("stroke-width", "2px") // colour the line
+            .attr("x1", xScale(d.x)) // x position of the first end of the line
+            .attr("y1", 0) // y position of the first end of the line
+            .attr("x2", xScale(d.x)) // x position of the second end of the line
+            .attr("y2", height);
 
-                /**
-                 * Initially remove selected dot and select option scope
-                 * @since 1.0.185
-                 */
-                g.selectAll(".roast-profile-editor-dot-selected").remove();
-                g.selectAll(
-                  ".roast-profile-editor-select-option-scope"
-                ).remove();
+          /**
+            * Get the bottom tooltip width and height
+            * @since 1.0.185
+            */
+          const rectHeight = tooltipXText.node().getBBox().height;
+          const rectWidth = tooltipXText.node().getBBox().width;
 
-                /**
-                 * Draw the possible point scope
-                 * @since 1.0.185
-                 */
-                g.append("rect")
-                  .attr("class", "roast-profile-editor-select-option-scope")
-                  .attr("fill", "#9E9E9E")
-                  .attr("x", xScale(d.x) - 12)
-                  .attr(
-                    "y",
-                    yScale(
-                      parseInt(c.originValues[index].value) +
-                        tempChangeOptionScope / 2
-                    )
-                  )
-                  .attr("width", 24)
-                  .attr("height", yScale(0) - yScale(tempChangeOptionScope))
-                  .attr("rx", 12)
-                  .style("opacity", ".2")
-                  .style("cursor", "pointer")
-                  .style("pointer-events", "all")
-                  .on("click", function (event) {
-                    /**
-                     * Click event on selection scope rect
-                     * @since 1.0.185
-                     */
-                    const [mouseX, mouseY] = d3.pointer(event, g.node());
-                    const yPoint = yScale.invert(mouseY);
-                    const xPoint = xScale.invert(mouseX);
-                    const index = series.values.findIndex(
-                      (value) => value.x === d.x
-                    );
-                    const newValue = _.cloneDeep(c.value);
-                    newValue[0].values[index].value = Number(yPoint).toFixed(0);
-                    c.saveState(newValue);
-                    c.isPointSelected = false;
-                    c.$emit("input", newValue);
-                  });
+          /**
+            * Add the bottom tooltip text
+            * @since 1.0.185
+            */
+          tooltipXText
+            .text(`< ${formatTimeToMinutes(focusPoint)} >`)
+            .attr("x", xScale(d.x) - rectWidth / 2)
+            .attr("y", height + rectHeight - 2)
+            .attr("class", "roast-profile-editor-bottom-tooltip-text shown");
 
-                /**
-                 * Fill the selected circle when clicking it
-                 * @since 1.0.185
-                 */
-                g.append("circle")
-                  .attr("class", "roast-profile-editor-dot-selected")
-                  .attr("cx", xScale(d.x))
-                  .attr("cy", yScale(d.y))
-                  .attr("r", circleRadius + 1.9)
-                  .attr("fill", "#000000")
-                  .style("cursor", "pointer")
-                  .style("pointer-events", "all")
-                  .call(dragPoint);
-              });
-
-            /**
-             * Draw dashed vertical line on focus point
-             * @since 1.0.185
-             */
-            g.append("line")
-              .attr("class", "roast-profile-editor-hover-vertical-line shown")
-              .style("stroke-dasharray", "5, 5") // dashed line style
-              .style("stroke", "#BDBDBD") // colour the line
-              .style("stroke-width", "2px") // colour the line
-              .attr("x1", xScale(d.x)) // x position of the first end of the line
-              .attr("y1", 0) // y position of the first end of the line
-              .attr("x2", xScale(d.x)) // x position of the second end of the line
-              .attr("y2", height);
-
-            /**
-             * Get the bottom tooltip width and height
-             * @since 1.0.185
-             */
-            const rectHeight = tooltipXText.node().getBBox().height;
-            const rectWidth = tooltipXText.node().getBBox().width;
-
-            /**
-             * Add the bottom tooltip text
-             * @since 1.0.185
-             */
-            tooltipXText
-              .text(`< ${formatTimeToMinutes(focusPoint)} >`)
-              .attr("x", xScale(d.x) - rectWidth / 2)
-              .attr("y", height + rectHeight - 2)
-              .attr("class", "roast-profile-editor-bottom-tooltip-text shown");
-
-            /**
-             * Add the bottom tooltip container
-             * @since 1.0.185
-             */
-            tooltipXRect
-              .attr("x", xScale(d.x) - rectWidth / 2 - 4)
-              .attr("y", height)
-              .attr("height", rectHeight + 4)
-              .attr("width", rectWidth + 8)
-              .style("fill", "#EEEEEE")
-              .attr("class", "roast-profile-editor-bottom-tooltip-rect shown");
-          });
+          /**
+            * Add the bottom tooltip container
+            * @since 1.0.185
+            */
+          tooltipXRect
+            .attr("x", xScale(d.x) - rectWidth / 2 - 4)
+            .attr("y", height)
+            .attr("height", rectHeight + 4)
+            .attr("width", rectWidth + 8)
+            .style("fill", "#EEEEEE")
+            .attr("class", "roast-profile-editor-bottom-tooltip-rect shown");
 
           /**
            * update tooltip reference position
@@ -1217,12 +1224,12 @@ export default {
        * Add point event
        */
       function onAddPoint() {
-        const newValue = _.cloneDeep(c.value);
+        const newValue = _.cloneDeep(c.steps);
         const addPointNewData = {
           time: parseInt(addPointValueX),
-          value: parseInt(addPointValueY),
+          temp: parseInt(addPointValueY),
         };
-        newValue[0].values.splice(addPointIndex + 1, 0, addPointNewData);
+        newValue.splice(addPointIndex + 1, 0, addPointNewData);
         c.originValues.splice(
           addPointIndex + 1,
           0,
@@ -1232,8 +1239,10 @@ export default {
         c.currentPointIndex = addPointIndex + 1;
         c.isPointSelected = true;
         c.addPointClicked = false;
+        let newProfile = _.cloneDeep(c.profile);
+        newProfile.steps = newValue;
         c.saveState(newValue);
-        c.$emit("input", newValue);
+        c.$emit("input", newProfile);
         setTimeout(() => {
           /**
            * Fill the selected circle when clicking it
@@ -1244,7 +1253,7 @@ export default {
             .append("circle")
             .attr("class", "roast-profile-editor-dot-selected")
             .attr("cx", xScale(addPointNewData.time))
-            .attr("cy", yScale(addPointNewData.value))
+            .attr("cy", yScale(addPointNewData.temp))
             .attr("r", circleRadius + 1.9)
             .attr("fill", "#000000")
             .style("cursor", "pointer")
@@ -1261,7 +1270,7 @@ export default {
             .attr(
               "y",
               yScale(
-                parseInt(c.originValues[addPointIndex + 1].value) +
+                parseInt(c.originValues[addPointIndex + 1].temp) +
                   tempChangeOptionScope / 2
               )
             )
@@ -1273,13 +1282,15 @@ export default {
             .on("click", function (e) {
               const [mouseX, mouseY] = d3.pointer(e, newG.node());
               const yPoint = yScale.invert(mouseY);
-              const index = c.value[0].values.findIndex(
+              const index = c.steps.findIndex(
                 (value) => value.time === addPointNewData.time
               );
-              const newValue = [...c.value];
-              newValue[0].values[index].value = Number(yPoint).toFixed(0);
+              const newValue = [...c.steps];
+              newValue[index].temp = Number(yPoint).toFixed(0);
               c.isPointSelected = false;
-              c.$emit("input", newValue);
+              let newProfile = _.cloneDeep(c.profile);
+              newProfile.steps = newValue;
+              c.$emit("input", newProfile);
             });
         }, 10);
       }
@@ -1300,12 +1311,12 @@ export default {
      * render chart when the component mounted
      */
     this.renderChart();
-    if (this.steps[0] && this.steps[0].values) {
-      this.originValues = _.cloneDeep(this.steps[0].values);
-      const lastIndex = this.steps[0].values.length - 1;
-      this.chargeTemp = Number(this.steps[0].values[0].value).toFixed(1);
-      this.endTemp = Number(this.steps[0].values[lastIndex].value).toFixed(1);
-      this.endTime = this.steps[0].values[lastIndex].time;
+    if (this.steps && this.steps[0]) {
+      this.originValues = _.cloneDeep(this.steps);
+      const lastIndex = this.steps.length - 1;
+      this.chargeTemp = Number(this.steps[0].temp).toFixed(1);
+      this.endTemp = Number(this.steps[lastIndex].temp).toFixed(1);
+      this.endTime = this.steps[lastIndex].time;
       const initialHistoryValue = _.cloneDeep(this.steps);
       this.history.push(initialHistoryValue);
       this.historyIndex = 0;
@@ -1330,10 +1341,10 @@ export default {
      */
     value() {
       this.profile = this.value;
-      this.chargeTemp = Number(this.steps[0].values[0].value).toFixed(1);
-      const lastIndex = this.steps[0].values.length - 1;
-      this.endTemp = Number(this.steps[0].values[lastIndex].value).toFixed(1);
-      this.endTime = this.steps[0].values[lastIndex].time;
+      this.chargeTemp = Number(this.steps[0].temp).toFixed(1);
+      const lastIndex = this.steps.length - 1;
+      this.endTemp = Number(this.steps[lastIndex].temp).toFixed(1);
+      this.endTime = this.steps[lastIndex].time;
       this.renderChart();
     },
   },
@@ -1475,7 +1486,7 @@ export default {
             <div class="roast-profile-editor-input-wrapper">
               <input
                 type="number"
-                v-model="currentPoint.value"
+                v-model="currentPoint.temp"
                 @change="updateTemperature($event)"
                 v-on:keyup.enter="updateTemperature($event)"
                 class="roast-profile-editor-temp-input"
@@ -1807,8 +1818,11 @@ export default {
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  padding: 4px 12px;
   background: #eeeeee;
+}
+
+.roast-profile-editor-series-container {
+  padding: 4px 12px;
 }
 
 .roast-profile-editor-tooltip-point-data {
